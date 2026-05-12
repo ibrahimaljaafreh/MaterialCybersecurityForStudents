@@ -1,165 +1,1130 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-theme="light">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>الأمن السيبراني للطلاب - دليل شامل</title>
-    <link rel="stylesheet" href="css/style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الأمن السيبراني للطلاب</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
 </head>
 <body>
 
-<!-- HEADER -->
-<header class="header">
-    <button class="menu-toggle" onclick="toggleSidebar()">&#9776;</button>
-    <div class="header-logo">
-        <div class="shield">&#128737;</div>
-        <span>الأمن السيبراني للطلاب</span>
+<!-- ══════════ TOPBAR ══════════ -->
+<header class="topbar">
+  <button class="topbar-btn menu-toggle" aria-label="القائمة">☰</button>
+  <div class="topbar-brand">
+    <span>🛡️</span>
+    <span>الأمن السيبراني للطلاب</span>
+  </div>
+  <div class="topbar-search">
+    <span class="search-icon">🔍</span>
+    <input type="text" class="search-input" placeholder="ابحث في المادة التعليمية...">
+    <div class="search-results"></div>
+  </div>
+  <div class="topbar-actions">
+    <div class="progress-bar-container">
+      <span class="progress-label">تقدم القراءة</span>
+      <div class="progress-bar"><div class="progress-fill"></div></div>
+      <span class="progress-pct">0%</span>
     </div>
-    <div class="header-search">
-        <span class="search-icon">&#128269;</span>
-        <input type="text" id="searchInput" placeholder="ابحث في المادة التعليمية..." oninput="handleSearch(this.value)">
-    </div>
-    <div class="font-controls">
-        <button class="font-btn" onclick="changeFontSize(-1)" title="تصغير الخط">أ-</button>
-        <button class="font-btn" onclick="changeFontSize(1)" title="تكبير الخط">أ+</button>
-    </div>
-    <div class="header-progress">
-        <span id="progressText">0%</span>
-        <div class="progress-bar">
-            <div class="progress-fill" id="progressFill"></div>
-        </div>
-        <span>تقدم القراءة</span>
-    </div>
+    <button class="topbar-btn theme-toggle" aria-label="تبديل المظهر">🌙</button>
+  </div>
 </header>
 
-<!-- SIDEBAR -->
-<div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
-<nav class="sidebar" id="sidebar">
-    <div class="sidebar-section">المحتوى التعليمي</div>
-    <a class="nav-item active" data-section="home" onclick="showSection('home')">
-        <div class="nav-icon" style="background:#e8f0fe;color:#1a73e8;">&#127968;</div>
-        <span>الصفحة الرئيسية</span>
-        <span class="check-mark">&#10003;</span>
-    </a>
-    <a class="nav-item" data-section="sec1" onclick="showSection('sec1')">
-        <div class="nav-icon" style="background:#e8f0fe;color:#1a73e8;">&#128274;</div>
-        <span>ما هو الأمن السيبراني؟</span>
-        <span class="check-mark">&#10003;</span>
-    </a>
-    <a class="nav-item" data-section="sec2" onclick="showSection('sec2')">
-        <div class="nav-icon" style="background:#fef2f2;color:#ea4335;">&#9888;</div>
-        <span>أنواع التهديدات الإلكترونية</span>
-        <span class="check-mark">&#10003;</span>
-    </a>
-    <a class="nav-item" data-section="sec3" onclick="showSection('sec3')">
-        <div class="nav-icon" style="background:#f0fdf4;color:#34a853;">&#128737;</div>
-        <span>كيف نحمي أنفسنا؟</span>
-        <span class="check-mark">&#10003;</span>
-    </a>
-    <a class="nav-item" data-section="sec4" onclick="showSection('sec4')">
-        <div class="nav-icon" style="background:#faf5ff;color:#7c3aed;">&#128065;</div>
-        <span>الخصوصية على الإنترنت</span>
-        <span class="check-mark">&#10003;</span>
-    </a>
-    <a class="nav-item" data-section="sec5" onclick="showSection('sec5')">
-        <div class="nav-icon" style="background:#ecfdf5;color:#0d9488;">&#127760;</div>
-        <span>الأمان أثناء التصفح</span>
-        <span class="check-mark">&#10003;</span>
-    </a>
-    <a class="nav-item" data-section="sec6" onclick="showSection('sec6')">
-        <div class="nav-icon" style="background:#fff7ed;color:#f97316;">&#127917;</div>
-        <span>الهندسة الاجتماعية</span>
-        <span class="check-mark">&#10003;</span>
-    </a>
-    <a class="nav-item" data-section="sec7" onclick="showSection('sec7')">
-        <div class="nav-icon" style="background:#fef2f2;color:#ea4335;">&#9878;</div>
-        <span>الجرائم الإلكترونية والقانون</span>
-        <span class="check-mark">&#10003;</span>
-    </a>
-    <a class="nav-item" data-section="sec8" onclick="showSection('sec8')">
-        <div class="nav-icon" style="background:#f0f7ff;color:#1557b0;">&#129302;</div>
-        <span>مستقبل الأمن السيبراني</span>
-        <span class="check-mark">&#10003;</span>
-    </a>
+<!-- ══════════ SIDEBAR OVERLAY ══════════ -->
+<div class="sidebar-overlay"></div>
 
-    <div class="sidebar-section">محاور إضافية</div>
-    <a class="nav-item" data-section="sec9" onclick="showSection('sec9')">
-        <div class="nav-icon" style="background:#fce7f3;color:#ec4899;">&#128241;</div>
-        <span>أمن الأجهزة المحمولة</span>
-        <span class="check-mark">&#10003;</span>
-    </a>
-    <a class="nav-item" data-section="sec10" onclick="showSection('sec10')">
-        <div class="nav-icon" style="background:#fef9c3;color:#ca8a04;">&#127918;</div>
-        <span>أمان الألعاب الإلكترونية</span>
-        <span class="check-mark">&#10003;</span>
-    </a>
-    <a class="nav-item" data-section="sec11" onclick="showSection('sec11')">
-        <div class="nav-icon" style="background:#e0f2fe;color:#0284c7;">&#128295;</div>
-        <span>التصرف عند الاختراق</span>
-        <span class="check-mark">&#10003;</span>
-    </a>
-    <a class="nav-item" data-section="sec12" onclick="showSection('sec12')">
-        <div class="nav-icon" style="background:#f0fdf4;color:#15803d;">&#127793;</div>
-        <span>الصحة الرقمية والمواطنة</span>
-        <span class="check-mark">&#10003;</span>
-    </a>
-    <a class="nav-item" data-section="sec13" onclick="showSection('sec13')">
-        <div class="nav-icon" style="background:#fef2f2;color:#dc2626;">&#127758;</div>
-        <span>إنترنت الأشياء (IoT)</span>
-        <span class="check-mark">&#10003;</span>
-    </a>
-    <a class="nav-item" data-section="sec14" onclick="showSection('sec14')">
-        <div class="nav-icon" style="background:#ede9fe;color:#7c3aed;">&#128218;</div>
-        <span>التفكير النقدي والأخبار الكاذبة</span>
-        <span class="check-mark">&#10003;</span>
-    </a>
+<!-- ══════════ SIDEBAR ══════════ -->
+<aside class="sidebar">
+  <div class="sidebar-title">المحتوى التعليمي</div>
 
-    <div class="sidebar-section">مستويات التطبيق العملي</div>
-    <a class="nav-item" data-section="levels" onclick="showSection('levels')">
-        <div class="nav-icon" style="background:#fef3c7;color:#d97706;">&#127942;</div>
-        <span>المستويات التطبيقية الخمسة</span>
-        <span class="check-mark">&#10003;</span>
-    </a>
+  <a class="nav-item active" data-section="home">
+    <span class="nav-icon" style="background:#6c5ce720;color:#6c5ce7">🏠</span>
+    <span class="nav-text">الصفحة الرئيسية</span>
+    <span class="check-mark">✓</span>
+  </a>
 
-    <div class="sidebar-section">ملحقات</div>
-    <a class="nav-item" data-section="glossary" onclick="showSection('glossary')">
-        <div class="nav-icon" style="background:#f0f7ff;color:#1a73e8;">&#128214;</div>
-        <span>قاموس المصطلحات</span>
-        <span class="check-mark">&#10003;</span>
-    </a>
-</nav>
+  <div class="sidebar-divider"></div>
+  <div class="level-header"><span class="level-dot" style="background:#b2bec3"></span> المستوى الأول — مبتدئ</div>
 
-<!-- SEARCH RESULTS -->
-<div class="search-results" id="searchResults">
-    <h2>&#128269; نتائج البحث</h2>
-    <p id="searchCount" style="color:var(--text-light);margin-bottom:20px;"></p>
-    <div id="searchResultsList"></div>
-</div>
+  <a class="nav-item" data-section="topic1">
+    <span class="nav-icon" style="background:#dfe6e920;color:#636e72">🔐</span>
+    <span class="nav-text">ما هو الأمن السيبراني؟</span>
+    <span class="check-mark">✓</span>
+  </a>
+  <a class="nav-item" data-section="topic2">
+    <span class="nav-icon" style="background:#dfe6e920;color:#636e72">🔺</span>
+    <span class="nav-text">مثلث CIA</span>
+    <span class="check-mark">✓</span>
+  </a>
+  <a class="nav-item" data-section="topic3">
+    <span class="nav-icon" style="background:#dfe6e920;color:#636e72">🎣</span>
+    <span class="nav-text">التصيد الاحتيالي</span>
+    <span class="check-mark">✓</span>
+  </a>
+  <a class="nav-item" data-section="topic4">
+    <span class="nav-icon" style="background:#dfe6e920;color:#636e72">💰</span>
+    <span class="nav-text">برامج الفدية</span>
+    <span class="check-mark">✓</span>
+  </a>
 
-<!-- MAIN CONTENT -->
-<main class="main" id="mainContent">
-    <div class="section active" id="home"></div>
-    <div class="section" id="sec1"></div>
-    <div class="section" id="sec2"></div>
-    <div class="section" id="sec3"></div>
-    <div class="section" id="sec4"></div>
-    <div class="section" id="sec5"></div>
-    <div class="section" id="sec6"></div>
-    <div class="section" id="sec7"></div>
-    <div class="section" id="sec8"></div>
-    <div class="section" id="sec9"></div>
-    <div class="section" id="sec10"></div>
-    <div class="section" id="sec11"></div>
-    <div class="section" id="sec12"></div>
-    <div class="section" id="sec13"></div>
-    <div class="section" id="sec14"></div>
-    <div class="section" id="levels"></div>
-    <div class="section" id="glossary"></div>
+  <div class="sidebar-divider"></div>
+  <div class="level-header"><span class="level-dot" style="background:#00cec9"></span> المستوى الثاني — أساسي</div>
+
+  <a class="nav-item" data-section="topic5">
+    <span class="nav-icon" style="background:#00cec920;color:#00b894">🔑</span>
+    <span class="nav-text">كلمات المرور القوية</span>
+    <span class="check-mark">✓</span>
+  </a>
+  <a class="nav-item" data-section="topic6">
+    <span class="nav-icon" style="background:#00cec920;color:#00b894">📱</span>
+    <span class="nav-text">التحقق الثنائي (2FA)</span>
+    <span class="check-mark">✓</span>
+  </a>
+  <a class="nav-item" data-section="topic7">
+    <span class="nav-icon" style="background:#00cec920;color:#00b894">🌐</span>
+    <span class="nav-text">التصفح الآمن</span>
+    <span class="check-mark">✓</span>
+  </a>
+  <a class="nav-item" data-section="topic8">
+    <span class="nav-icon" style="background:#00cec920;color:#00b894">🎮</span>
+    <span class="nav-text">أمان الألعاب الأونلاين</span>
+    <span class="check-mark">✓</span>
+  </a>
+
+  <div class="sidebar-divider"></div>
+  <div class="level-header"><span class="level-dot" style="background:#fdcb6e"></span> المستوى الثالث — متوسط</div>
+
+  <a class="nav-item" data-section="topic9">
+    <span class="nav-icon" style="background:#fdcb6e20;color:#d35400">😤</span>
+    <span class="nav-text">التنمر الإلكتروني</span>
+    <span class="check-mark">✓</span>
+  </a>
+  <a class="nav-item" data-section="topic10">
+    <span class="nav-icon" style="background:#fdcb6e20;color:#d35400">👁️</span>
+    <span class="nav-text">حماية الخصوصية</span>
+    <span class="check-mark">✓</span>
+  </a>
+
+  <div class="sidebar-divider"></div>
+  <div class="level-header"><span class="level-dot" style="background:#e17055"></span> المستوى الرابع — متقدم</div>
+
+  <a class="nav-item" data-section="topic11">
+    <span class="nav-icon" style="background:#e1705520;color:#c0392b">🔄</span>
+    <span class="nav-text">تحديث الأنظمة</span>
+    <span class="check-mark">✓</span>
+  </a>
+  <a class="nav-item" data-section="topic12">
+    <span class="nav-icon" style="background:#e1705520;color:#c0392b">💾</span>
+    <span class="nav-text">النسخ الاحتياطي</span>
+    <span class="check-mark">✓</span>
+  </a>
+  <a class="nav-item" data-section="topic13">
+    <span class="nav-icon" style="background:#e1705520;color:#c0392b">📡</span>
+    <span class="nav-text">أمان الشبكات</span>
+    <span class="check-mark">✓</span>
+  </a>
+
+  <div class="sidebar-divider"></div>
+  <div class="level-header"><span class="level-dot" style="background:#6c5ce7"></span> المستوى الخامس — محترف</div>
+
+  <a class="nav-item" data-section="topic14">
+    <span class="nav-icon" style="background:#a29bfe20;color:#5a4bd1">🚨</span>
+    <span class="nav-text">الاستجابة للحوادث</span>
+    <span class="check-mark">✓</span>
+  </a>
+</aside>
+
+<!-- ══════════ MAIN CONTENT ══════════ -->
+<main class="main-content">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-content">
+      <div class="hero-badge">📘 دليل تعليمي شامل</div>
+      <h1><span class="emoji">🛡️</span> الأمن السيبراني للطلاب</h1>
+      <p>دليل شامل ومبسّط لفهم العالم الرقمي بأمان. تعلم كيف تحمي نفسك وأجهزتك وحساباتك من المخاطر الإلكترونية بأسلوب سهل ومشوّق يناسب طلاب المدارس.</p>
+      <div class="hero-stats">
+        <div class="stat-card"><div class="stat-number">+14</div><div class="stat-label">موضوع تعليمي</div></div>
+        <div class="stat-card"><div class="stat-number">+50</div><div class="stat-label">مفهوم أساسي</div></div>
+        <div class="stat-card"><div class="stat-number">+30</div><div class="stat-label">قصة وتشبيه</div></div>
+        <div class="stat-card"><div class="stat-number">+40</div><div class="stat-label">مصطلح تقني</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="content-area">
+
+    <!-- ══════════ HOME ══════════ -->
+    <div id="home" class="section active">
+      <div class="content-block intro-block">
+        <h3><span class="block-icon" style="background:#6c5ce720;color:#6c5ce7">👋</span> مرحباً بك في رحلة الأمان الرقمي</h3>
+        <p>نحن نعيش اليوم في عالم رقمي. الهواتف، الألعاب، الإنترنت، وسائل التواصل الاجتماعي، الدراسة الإلكترونية، وحتى التسوق... كلها أصبحت جزءاً من حياتنا اليومية. لكن كما يوجد في الحياة الواقعية أشخاص جيدون وأشخاص سيئون، يوجد أيضاً في الإنترنت مخاطر وأشخاص يحاولون خداع الآخرين أو سرقة معلوماتهم.</p>
+        <p>هذا الدليل سيعلّمك كيف تحمي نفسك وتتصفح الإنترنت بأمان. كل موضوع فيه قصص واقعية، أمثلة من حياتك اليومية، ونقاط مهمة للحفظ.</p>
+      </div>
+
+      <h3 style="margin: 28px 0 16px; font-size: 1.2rem;">📚 مستويات التعلم</h3>
+      <div class="level-progress-card" data-goto="topic1">
+        <div class="lp-icon" style="background:#dfe6e9;color:#636e72">🟡</div>
+        <div class="lp-info">
+          <h4>المستوى الأول — مبتدئ</h4>
+          <p>أساسيات الوعي السيبراني • 4 مواضيع</p>
+          <div class="lp-bar"><div class="lp-fill" style="width:0%;background:#b2bec3"></div></div>
+        </div>
+      </div>
+      <div class="level-progress-card" data-goto="topic5">
+        <div class="lp-icon" style="background:#e0f7fa;color:#00796b">🟢</div>
+        <div class="lp-info">
+          <h4>المستوى الثاني — أساسي</h4>
+          <p>أدوات الحماية الشخصية • 4 مواضيع</p>
+          <div class="lp-bar"><div class="lp-fill" style="width:0%;background:#00cec9"></div></div>
+        </div>
+      </div>
+      <div class="level-progress-card" data-goto="topic9">
+        <div class="lp-icon" style="background:#fff8e1;color:#e65100">🟠</div>
+        <div class="lp-info">
+          <h4>المستوى الثالث — متوسط</h4>
+          <p>الحماية الاجتماعية والرقمية • موضوعان</p>
+          <div class="lp-bar"><div class="lp-fill" style="width:0%;background:#fdcb6e"></div></div>
+        </div>
+      </div>
+      <div class="level-progress-card" data-goto="topic11">
+        <div class="lp-icon" style="background:#fce4ec;color:#c62828">🔴</div>
+        <div class="lp-info">
+          <h4>المستوى الرابع — متقدم</h4>
+          <p>الصيانة والوقاية المتقدمة • 3 مواضيع</p>
+          <div class="lp-bar"><div class="lp-fill" style="width:0%;background:#e17055"></div></div>
+        </div>
+      </div>
+      <div class="level-progress-card" data-goto="topic14">
+        <div class="lp-icon" style="background:#ede7f6;color:#4a148c">🟣</div>
+        <div class="lp-info">
+          <h4>المستوى الخامس — محترف</h4>
+          <p>الاستجابة والتحليل • موضوع واحد</p>
+          <div class="lp-bar"><div class="lp-fill" style="width:0%;background:#a29bfe"></div></div>
+        </div>
+      </div>
+
+      <h3 style="margin: 32px 0 16px; font-size: 1.2rem;">🚀 ابدأ التعلم الآن</h3>
+      <div class="welcome-grid">
+        <div class="welcome-card" data-goto="topic1">
+          <div class="card-icon" style="background:#6c5ce715;color:#6c5ce7">🔐</div>
+          <h4>ما هو الأمن السيبراني؟</h4>
+          <p>تعرّف على أساسيات حماية العالم الرقمي ولماذا يهمّك</p>
+        </div>
+        <div class="welcome-card" data-goto="topic3">
+          <div class="card-icon" style="background:#e1705515;color:#e17055">🎣</div>
+          <h4>التصيد الاحتيالي</h4>
+          <p>تعلّم كيف تكتشف الرسائل المزيفة ولا تقع في الفخ</p>
+        </div>
+        <div class="welcome-card" data-goto="topic5">
+          <div class="card-icon" style="background:#00b89415;color:#00b894">🔑</div>
+          <h4>كلمات المرور</h4>
+          <p>اصنع كلمة مرور لا يستطيع أحد اختراقها</p>
+        </div>
+        <div class="welcome-card" data-goto="topic8">
+          <div class="card-icon" style="background:#fdcb6e15;color:#d35400">🎮</div>
+          <h4>أمان الألعاب</h4>
+          <p>احمِ حساباتك في Fortnite وRoblox وغيرها</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════ TOPIC 1 ══════════ -->
+    <div id="topic1" class="section">
+      <div class="section-header">
+        <span class="section-level-tag tag-beginner">🟡 المستوى الأول — مبتدئ</span>
+        <h2 class="section-title">🔐 ما هو الأمن السيبراني؟ ولماذا يهمّك أنت بالذات؟</h2>
+      </div>
+
+      <div class="content-block intro-block">
+        <p>تخيّل أنك تعيش في بيت جميل، لكن بدون أبواب ولا أقفال ولا نوافذ... أي شخص يقدر يدخل ويأخذ أغراضك أو يعبث بها! هذا بالضبط ما يحصل لو استخدمت الإنترنت بدون أي حماية.</p>
+        <p>كل يوم، أنت تفتح هاتفك، تتصفح الإنترنت، تلعب أونلاين، ترسل رسائل لأصدقائك. كل هذه الأنشطة تحتاج حماية — تماماً مثل ما تحتاج قفل لباب بيتك.</p>
+      </div>
+
+      <div class="content-block">
+        <h3><span class="block-icon" style="background:#6c5ce720;color:#6c5ce7">📖</span> ما هو الأمن السيبراني (Cybersecurity)؟</h3>
+        <p><strong>الأمن السيبراني</strong> هو مجموعة من الطرق والأدوات والممارسات التي نستخدمها لحماية:</p>
+        <ul>
+          <li><strong>أجهزتنا</strong> (هواتف، حواسيب، أجهزة لوحية)</li>
+          <li><strong>بياناتنا</strong> (صور، رسائل، كلمات مرور، ملفات مدرسية)</li>
+          <li><strong>شبكاتنا</strong> (الواي فاي في البيت أو المدرسة)</li>
+          <li><strong>هويتنا الرقمية</strong> (حساباتنا على الإنترنت)</li>
+        </ul>
+        <p>كلمة <strong>"سيبراني" (Cyber)</strong> تعني ببساطة "رقمي" أو "متعلق بالإنترنت والتكنولوجيا".</p>
+      </div>
+
+      <div class="content-block">
+        <h3><span class="block-icon" style="background:#e1705520;color:#e17055">⚠️</span> لماذا يهمّك الأمن السيبراني؟</h3>
+        <p>قد تقول: "أنا طالب، ما عندي شيء مهم يُسرق!" لكن فكّر في هذا:</p>
+        <ul>
+          <li><strong>صورك الشخصية</strong> — ماذا لو نشرها أحد بدون إذنك؟</li>
+          <li><strong>حساب لعبتك المفضلة</strong> — ماذا لو سرقه أحد بعد ما لعبت أشهراً وجمعت مستويات عالية؟</li>
+          <li><strong>واجباتك المدرسية</strong> — ماذا لو اختفت كلها فجأة؟</li>
+          <li><strong>رسائلك الخاصة</strong> — ماذا لو قرأها شخص غريب؟</li>
+        </ul>
+      </div>
+
+      <div class="content-block">
+        <h3><span class="block-icon" style="background:#fd79a820;color:#fd79a8">🦠</span> أنواع التهديدات السيبرانية</h3>
+        <table class="content-table">
+          <thead><tr><th>نوع التهديد</th><th>الوصف</th><th>مثال بسيط</th></tr></thead>
+          <tbody>
+            <tr><td><strong>الفيروسات (Viruses)</strong></td><td>برامج ضارة تدخل جهازك وتخربه</td><td>تحميل لعبة من موقع مشبوه</td></tr>
+            <tr><td><strong>الاختراق (Hacking)</strong></td><td>شخص يدخل حسابك بدون إذنك</td><td>سرقة حساب الإنستقرام</td></tr>
+            <tr><td><strong>التصيد (Phishing)</strong></td><td>رسائل مزيفة تحاول تخدعك</td><td>إيميل يقول "ربحت آيفون!"</td></tr>
+            <tr><td><strong>برامج الفدية (Ransomware)</strong></td><td>تقفل ملفاتك وتطلب فلوس</td><td>"ادفع 500$ لفتح ملفاتك"</td></tr>
+            <tr><td><strong>التجسس (Spyware)</strong></td><td>برامج تراقبك سراً</td><td>تطبيق يسجل كل ما تكتبه</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="content-block story-block">
+        <div class="story-label">📖 قصة واقعية</div>
+        <h3>قصة سعد والحساب المسروق</h3>
+        <p>سعد طالب في الصف الثامن، كان يحب لعبة Fortnite وعنده حساب فيه سكنات (Skins) كثيرة. يوماً ما، وصلته رسالة على الإيميل:</p>
+        <div class="story-quote">"مبروك! حسابك تم اختياره للحصول على 10,000 V-Bucks مجاناً! اضغط هنا وسجل دخولك."</div>
+        <p>سعد فرح وضغط على الرابط وكتب اسم المستخدم وكلمة المرور. بعد ساعة، حاول يدخل حسابه... ما قدر! شخص غيّر كلمة المرور وسرق الحساب بكل السكنات.</p>
+        <div class="info-box tip">
+          <span class="box-icon">💡</span>
+          <p><strong>الدرس:</strong> لو كان سعد يعرف أساسيات الأمن السيبراني، كان عرف إن هذي رسالة تصيد (Phishing) وما كان ضغط على الرابط.</p>
+        </div>
+      </div>
+
+      <div class="content-block">
+        <h3><span class="block-icon" style="background:#00b89420;color:#00b894">💼</span> من يعمل في مجال الأمن السيبراني؟</h3>
+        <ul>
+          <li><strong>محلل أمن سيبراني (Security Analyst):</strong> يراقب الأنظمة ويكتشف محاولات الاختراق</li>
+          <li><strong>مختبر اختراق (Penetration Tester):</strong> يحاول يخترق الأنظمة بطريقة قانونية لاكتشاف الثغرات</li>
+          <li><strong>محقق جرائم رقمية (Digital Forensics):</strong> يحقق في الجرائم الإلكترونية</li>
+          <li><strong>مهندس أمن شبكات (Network Security Engineer):</strong> يحمي الشبكات من الهجمات</li>
+        </ul>
+      </div>
+
+      <div class="content-block keypoints-block">
+        <div class="kp-label">📌 نقاط رئيسية للحفظ</div>
+        <div class="key-point"><span class="kp-num">1</span><p><strong>الأمن السيبراني</strong> هو حماية أجهزتك وبياناتك وحساباتك من التهديدات الرقمية</p></div>
+        <div class="key-point"><span class="kp-num">2</span><p><strong>كل شخص</strong> يستخدم الإنترنت يحتاج يعرف أساسيات الأمن السيبراني</p></div>
+        <div class="key-point"><span class="kp-num">3</span><p><strong>التهديدات</strong> حقيقية ومتنوعة: فيروسات، اختراق، تصيد، فدية، تجسس</p></div>
+        <div class="key-point"><span class="kp-num">4</span><p><strong>المعرفة</strong> هي خط الدفاع الأول — لو تعرف الخطر، تقدر تتجنبه</p></div>
+        <div class="key-point"><span class="kp-num">5</span><p><strong>الأمن السيبراني</strong> من أهم وأكثر المهن طلباً في المستقبل</p></div>
+      </div>
+
+      <div class="content-block didyouknow-block">
+        <div class="dyk-label">💡 هل تعلم؟</div>
+        <p>في كل <strong>39 ثانية</strong> يحدث هجوم إلكتروني في مكان ما حول العالم! هذا يعني أكثر من <strong>2,200 هجوم يومياً</strong>. وتُقدّر خسائر الجرائم السيبرانية عالمياً بأكثر من <strong>8 تريليون دولار</strong> سنوياً!</p>
+      </div>
+    </div>
+
+    <!-- ══════════ TOPIC 2 ══════════ -->
+    <div id="topic2" class="section">
+      <div class="section-header">
+        <span class="section-level-tag tag-beginner">🟡 المستوى الأول — مبتدئ</span>
+        <h2 class="section-title">🔺 مثلث CIA — الأعمدة الثلاثة للأمن السيبراني</h2>
+      </div>
+
+      <div class="content-block intro-block">
+        <p>هل سبق وحاولت تفتح تطبيق البنك على هاتف أبوك أو أمك وشفت إنه يطلب بصمة أو كلمة مرور؟ السبب هو إن هناك ثلاث قواعد ذهبية يقوم عليها كل نظام حماية في العالم الرقمي. يسميها خبراء الأمن السيبراني <strong>"مثلث CIA"</strong> — وهو ليس وكالة المخابرات الأمريكية!</p>
+      </div>
+
+      <div class="cia-visual">
+        <div class="cia-pillar conf">
+          <div class="pillar-icon">🔒</div>
+          <h4>السرية</h4>
+          <div class="pillar-en">Confidentiality</div>
+          <p>المعلومات يشوفها بس الأشخاص المسموح لهم</p>
+        </div>
+        <div class="cia-pillar integ">
+          <div class="pillar-icon">✅</div>
+          <h4>السلامة</h4>
+          <div class="pillar-en">Integrity</div>
+          <p>المعلومات تبقى صحيحة وبدون تعديل غير مصرح</p>
+        </div>
+        <div class="cia-pillar avail">
+          <div class="pillar-icon">⚡</div>
+          <h4>التوافر</h4>
+          <div class="pillar-en">Availability</div>
+          <p>المعلومات والخدمات متاحة وقت الحاجة</p>
+        </div>
+      </div>
+
+      <div class="content-block">
+        <h3><span class="block-icon" style="background:#6c5ce720;color:#6c5ce7">🔒</span> السرية — Confidentiality</h3>
+        <p>تخيّل إن عندك يوميّات تكتب فيها أسرارك. هل تبي أي شخص يقرأه؟ <strong>السرية</strong> تعني إن معلوماتك الخاصة تبقى خاصة.</p>
+        <ul>
+          <li>كلمة مرور حسابك — أنت بس تعرفها</li>
+          <li>رسائلك على واتساب — محمية بالتشفير (Encryption)</li>
+          <li>درجاتك المدرسية — ما يشوفها إلا أنت وأهلك والمعلم</li>
+        </ul>
+        <p><strong>أدوات تحقيق السرية:</strong> التشفير (Encryption)، كلمات المرور القوية، صلاحيات الوصول (Access Control)، VPN.</p>
+      </div>
+
+      <div class="content-block">
+        <h3><span class="block-icon" style="background:#00b89420;color:#00b894">✅</span> السلامة — Integrity</h3>
+        <p>تخيّل إنك كتبت بحث مدرسي من 10 صفحات. لو جاء أخوك الصغير وحذف نصف البحث، هذا يعني إن <strong>سلامة</strong> البيانات انكسرت.</p>
+        <ul>
+          <li>درجتك في الاختبار 95 — لازم تبقى 95 وما أحد يغيّرها</li>
+          <li>رسالتك لصديقك — لازم توصل نفس الكلام اللي كتبته</li>
+          <li>تحويل بنكي 100 ريال — لازم يبقى 100 وما يتغير لـ 1000</li>
+        </ul>
+        <p><strong>أدوات تحقيق السلامة:</strong> التوقيع الرقمي (Digital Signature)، التجزئة (Hashing)، النسخ الاحتياطي (Backup)، سجلات التتبع.</p>
+      </div>
+
+      <div class="content-block">
+        <h3><span class="block-icon" style="background:#e1705520;color:#e17055">⚡</span> التوافر — Availability</h3>
+        <p>تخيّل تبي تسلّم واجبك أونلاين قبل الساعة 12 الليل، وفجأة الموقع المدرسي ما يشتغل! هذا معناه إن <strong>التوافر</strong> مفقود.</p>
+        <ul>
+          <li>موقع المدرسة لازم يشتغل وقت تسليم الواجبات</li>
+          <li>سيرفرات الألعاب لازم تكون شغالة عشان تقدر تلعب</li>
+          <li>ملفاتك في Google Drive لازم تقدر توصلها في أي وقت</li>
+        </ul>
+        <p><strong>أدوات تحقيق التوافر:</strong> السيرفرات الاحتياطية، موزّع الأحمال (Load Balancer)، أنظمة الطاقة الاحتياطية.</p>
+      </div>
+
+      <div class="content-block">
+        <h3><span class="block-icon" style="background:#fdcb6e20;color:#d35400">🎮</span> كيف يعمل المثلث معاً؟ — حسابك على لعبة أونلاين</h3>
+        <table class="content-table">
+          <thead><tr><th>المبدأ</th><th>التطبيق</th></tr></thead>
+          <tbody>
+            <tr><td><strong>السرية</strong></td><td>كلمة مرورك وبياناتك الشخصية ما يشوفها أحد غيرك</td></tr>
+            <tr><td><strong>السلامة</strong></td><td>مستواك ونقاطك وأغراضك ما يقدر أحد يغيّرها</td></tr>
+            <tr><td><strong>التوافر</strong></td><td>السيرفر شغّال وتقدر تدخل تلعب في أي وقت</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="content-block keypoints-block">
+        <div class="kp-label">📌 نقاط رئيسية للحفظ</div>
+        <div class="key-point"><span class="kp-num">1</span><p><strong>مثلث CIA</strong> هو أساس كل نظام أمني: السرية، السلامة، التوافر</p></div>
+        <div class="key-point"><span class="kp-num">2</span><p><strong>السرية</strong> = المعلومات يشوفها بس المسموح لهم</p></div>
+        <div class="key-point"><span class="kp-num">3</span><p><strong>السلامة</strong> = المعلومات تبقى صحيحة بدون تعديل</p></div>
+        <div class="key-point"><span class="kp-num">4</span><p><strong>التوافر</strong> = المعلومات والخدمات متاحة وقت الحاجة</p></div>
+        <div class="key-point"><span class="kp-num">5</span><p><strong>كسر أي ضلع</strong> من المثلث يعني وجود مشكلة أمنية</p></div>
+      </div>
+
+      <div class="content-block didyouknow-block">
+        <div class="dyk-label">💡 هل تعلم؟</div>
+        <p>في عام 2016، تعرضت شركة <strong>Yahoo</strong> لأكبر اختراق في التاريخ: تسريب بيانات <strong>3 مليارات حساب</strong>! وفي 2021، تعطلت خدمات <strong>فيسبوك وواتساب وإنستقرام</strong> لمدة 6 ساعات — أثّر على أكثر من 3.5 مليار مستخدم!</p>
+      </div>
+    </div>
+
+    <!-- ══════════ TOPIC 3 ══════════ -->
+    <div id="topic3" class="section">
+      <div class="section-header">
+        <span class="section-level-tag tag-beginner">🟡 المستوى الأول — مبتدئ</span>
+        <h2 class="section-title">🎣 التصيد الاحتيالي (Phishing) — لا تأخذ الطُعم!</h2>
+      </div>
+      <div class="content-block intro-block">
+        <p>هل سبق وشفت صياد سمك؟ يرمي الطُعم في الماء وينتظر السمكة. <strong>التصيد الاحتيالي (Phishing)</strong> هو نفس الفكرة، لكن بدل السمك... أنت الهدف! والطُعم هو رسالة مزيفة أو رابط خادع.</p>
+      </div>
+      <div class="content-block">
+        <h3><span class="block-icon" style="background:#e1705520;color:#e17055">📧</span> أنواع التصيد الاحتيالي</h3>
+        <table class="content-table">
+          <thead><tr><th>النوع</th><th>الوسيلة</th><th>مثال</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Email Phishing</strong></td><td>بريد إلكتروني</td><td>"حسابك في Apple سيتم إغلاقه!"</td></tr>
+            <tr><td><strong>Smishing</strong></td><td>رسائل SMS</td><td>"شحنتك من أمازون — تتبعها هنا"</td></tr>
+            <tr><td><strong>Vishing</strong></td><td>مكالمة هاتفية</td><td>"أنا من البنك، أحتاج رقم بطاقتك"</td></tr>
+            <tr><td><strong>Spear Phishing</strong></td><td>هجوم مخصص لشخص معين</td><td>"مرحبا أحمد، أنا مدرّسك الجديد..."</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="content-block">
+        <h3><span class="block-icon" style="background:#fd79a820;color:#fd79a8">🔍</span> كيف تكتشف رسالة التصيد؟ — العلامات الحمراء</h3>
+        <ul>
+          <li><strong>العنوان المشبوه:</strong> <code>support@apple-security-update.com</code> بدل <code>support@apple.com</code></li>
+          <li><strong>الاستعجال والتخويف:</strong> "حسابك سيُغلق خلال 24 ساعة!"</li>
+          <li><strong>الأخطاء اللغوية:</strong> أخطاء إملائية كثيرة وترجمة سيئة</li>
+          <li><strong>الروابط المشبوهة:</strong> <code>www.app1e-verify.com</code> (رقم 1 بدل حرف l)</li>
+          <li><strong>طلب معلومات حساسة:</strong> "أدخل كلمة مرورك" — لا شركة محترمة تطلب هذا</li>
+          <li><strong>عروض خيالية:</strong> "ربحت مليون دولار!" — لو أحلى من إنه حقيقي... فهو مزيف</li>
+        </ul>
+      </div>
+      <div class="content-block story-block">
+        <div class="story-label">📖 قصة واقعية</div>
+        <h3>قصة منيرة والرسالة المزيفة</h3>
+        <p>منيرة تحب التسوق أونلاين. وصلتها رسالة من "أمازون":</p>
+        <div class="story-quote">من: orders@amazzon-support.net<br>"مشكلة في طلبك الأخير — تصرّف فوراً! حدّث معلومات الدفع خلال 12 ساعة."</div>
+        <p>منيرة انتبهت لـ 4 علامات: <strong>amazzon</strong> بحرفين z، الدومين <strong>.net</strong>، خطأ إملائي، واستعجال وتهديد. ما ضغطت على الرابط — وحمت نفسها!</p>
+      </div>
+      <div class="content-block">
+        <h3><span class="block-icon" style="background:#00b89420;color:#00b894">🛡️</span> ماذا تفعل لو شككت في رسالة؟</h3>
+        <ol>
+          <li><strong>لا تضغط</strong> على أي رابط</li>
+          <li><strong>لا تحمّل</strong> أي مرفق</li>
+          <li><strong>لا ترد</strong> على الرسالة</li>
+          <li><strong>تحقق</strong> من الموقع الرسمي يدوياً</li>
+          <li><strong>بلّغ</strong> عن الرسالة (Report Phishing)</li>
+          <li><strong>أخبر</strong> شخصاً كبيراً لو حسيت بالقلق</li>
+        </ol>
+      </div>
+      <div class="content-block keypoints-block">
+        <div class="kp-label">📌 نقاط رئيسية للحفظ</div>
+        <div class="key-point"><span class="kp-num">1</span><p>التصيد هو محاولة خداعك لسرقة معلوماتك عبر رسائل أو مواقع مزيفة</p></div>
+        <div class="key-point"><span class="kp-num">2</span><p>تحقق دائماً من عنوان المرسل والرابط قبل الضغط</p></div>
+        <div class="key-point"><span class="kp-num">3</span><p>الاستعجال والتهديد علامة واضحة على التصيد</p></div>
+        <div class="key-point"><span class="kp-num">4</span><p>لا شركة محترمة تطلب كلمة مرورك عبر الإيميل</p></div>
+        <div class="key-point"><span class="kp-num">5</span><p>لو شككت، لا تضغط — تحقق بنفسك</p></div>
+      </div>
+      <div class="content-block didyouknow-block">
+        <div class="dyk-label">💡 هل تعلم؟</div>
+        <p><strong>91%</strong> من الهجمات السيبرانية تبدأ برسالة تصيد! وGoogle تحظر أكثر من <strong>100 مليون</strong> رسالة تصيد يومياً.</p>
+      </div>
+    </div>
+
+    <!-- ══════════ TOPIC 4 ══════════ -->
+    <div id="topic4" class="section">
+      <div class="section-header">
+        <span class="section-level-tag tag-beginner">🟡 المستوى الأول — مبتدئ</span>
+        <h2 class="section-title">💰 برامج الفدية (Ransomware) — عندما تُحتجز ملفاتك رهينة!</h2>
+      </div>
+      <div class="content-block intro-block">
+        <p>تخيّل إنك فتحت الكمبيوتر عشان تكمّل مشروعك النهائي... وفجأة شاشة حمراء: <strong>"تم تشفير جميع ملفاتك! ادفع 500 دولار خلال 72 ساعة!"</strong> — هذا ما يحصل مع برامج الفدية.</p>
+      </div>
+      <div class="content-block">
+        <h3><span class="block-icon" style="background:#e1705520;color:#e17055">🔐</span> كيف تعمل برامج الفدية؟</h3>
+        <div class="flow-diagram">
+          <span class="flow-step">1️⃣ الدخول</span><span class="flow-arrow">←</span>
+          <span class="flow-step">2️⃣ الانتشار</span><span class="flow-arrow">←</span>
+          <span class="flow-step">3️⃣ التشفير</span><span class="flow-arrow">←</span>
+          <span class="flow-step">4️⃣ طلب الفدية</span><span class="flow-arrow">←</span>
+          <span class="flow-step">5️⃣ الدفع أو الخسارة</span>
+        </div>
+        <ul>
+          <li><strong>الدخول:</strong> عبر مرفق إيميل، رابط تصيد، برنامج "مكرك"، أو USB ملوث</li>
+          <li><strong>الانتشار:</strong> يبحث عن كل الملفات المهمة وينتشر بالشبكة</li>
+          <li><strong>التشفير:</strong> يحوّل ملفاتك لرموز غير مفهومة</li>
+          <li><strong>الفدية:</strong> يطلب مبلغ مالي (عادةً بالبيتكوين)</li>
+        </ul>
+        <div class="info-box warning">
+          <span class="box-icon">⚠️</span>
+          <p><strong>تحذير:</strong> حتى لو دفعت الفدية، ما فيه ضمان إن المهاجم يفك التشفير! كثير من الضحايا دفعوا وما حصلوا على شيء.</p>
+        </div>
+      </div>
+      <div class="content-block">
+        <h3><span class="block-icon" style="background:#6c5ce720;color:#6c5ce7">📊</span> أشهر هجمات الفدية</h3>
+        <table class="content-table">
+          <thead><tr><th>الهجمة</th><th>السنة</th><th>الأثر</th></tr></thead>
+          <tbody>
+            <tr><td><strong>WannaCry</strong></td><td>2017</td><td>200,000 جهاز في 150 دولة — أوقف مستشفيات!</td></tr>
+            <tr><td><strong>NotPetya</strong></td><td>2017</td><td>خسائر 10 مليارات دولار عالمياً</td></tr>
+            <tr><td><strong>Colonial Pipeline</strong></td><td>2021</td><td>أوقف أكبر خط أنابيب وقود في أمريكا</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="content-block story-block">
+        <div class="story-label">📖 قصة واقعية</div>
+        <h3>قصة ليلى ومشروع التخرج</h3>
+        <p>ليلى حمّلت "نسخة مجانية" من برنامج تعديل فيديو من موقع غير رسمي. بعد التثبيت ظهرت رسالة: <strong>"All your files have been encrypted."</strong></p>
+        <p>خسرت مشروع شهر كامل لأنها ما كان عندها نسخة احتياطية. لو كان عندها Backup، كانت رجّعت كل شيء بدقائق!</p>
+      </div>
+      <div class="content-block keypoints-block">
+        <div class="kp-label">📌 نقاط رئيسية للحفظ</div>
+        <div class="key-point"><span class="kp-num">1</span><p>برامج الفدية تشفّر ملفاتك وتطلب فلوس</p></div>
+        <div class="key-point"><span class="kp-num">2</span><p>النسخ الاحتياطي (Backup) هو أقوى سلاح ضدها</p></div>
+        <div class="key-point"><span class="kp-num">3</span><p>لا تحمّل برامج من مصادر غير موثوقة</p></div>
+        <div class="key-point"><span class="kp-num">4</span><p>لا تدفع الفدية — لا ضمان لاسترجاع ملفاتك</p></div>
+        <div class="key-point"><span class="kp-num">5</span><p>حدّث أنظمتك باستمرار لسد الثغرات</p></div>
+      </div>
+      <div class="content-block didyouknow-block">
+        <div class="dyk-label">💡 هل تعلم؟</div>
+        <p>كل <strong>11 ثانية</strong> تتعرض مؤسسة لهجوم فدية! ومتوسط الفدية ارتفع لأكثر من <strong>200,000 دولار</strong>. الخسائر تجاوزت <strong>20 مليار دولار</strong> سنوياً.</p>
+      </div>
+    </div>
+
+    <!-- ══════════ TOPIC 5 ══════════ -->
+    <div id="topic5" class="section">
+      <div class="section-header">
+        <span class="section-level-tag tag-basic">🟢 المستوى الثاني — أساسي</span>
+        <h2 class="section-title">🔑 كلمات المرور القوية — مفتاحك الرقمي الأول</h2>
+      </div>
+      <div class="content-block intro-block">
+        <p>كلمة المرور <code>123456</code> هي <strong>أكثر كلمة مرور استخداماً في العالم</strong>! ملايين الأشخاص يستخدمونها. كلمة المرور مثل مفتاح بيتك — لو ضعيف، أي حرامي يقدر يدخل.</p>
+      </div>
+      <div class="content-block">
+        <h3><span class="block-icon" style="background:#e1705520;color:#e17055">❌</span> كلمات مرور ضعيفة</h3>
+        <table class="content-table">
+          <thead><tr><th>كلمة المرور</th><th>لماذا ضعيفة؟</th><th>وقت الاختراق</th></tr></thead>
+          <tbody>
+            <tr><td><code>123456</code></td><td>تسلسل بسيط</td><td>أقل من ثانية</td></tr>
+            <tr><td><code>password</code></td><td>كلمة شائعة جداً</td><td>أقل من ثانية</td></tr>
+            <tr><td><code>ahmed2010</code></td><td>اسم + سنة ميلاد</td><td>دقائق</td></tr>
+            <tr><td><code>qwerty</code></td><td>أحرف متجاورة على الكيبورد</td><td>أقل من ثانية</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="content-block">
+        <h3><span class="block-icon" style="background:#00b89420;color:#00b894">✅</span> كيف تصنع كلمة مرور قوية؟</h3>
+        <p>كلمة المرور القوية تحتوي على:</p>
+        <ul>
+          <li><strong>12 حرف على الأقل</strong></li>
+          <li><strong>أحرف كبيرة (A-Z)</strong> وصغيرة (a-z)</li>
+          <li><strong>أرقام (0-9)</strong> و<strong>رموز (!@#$%^&*)</strong></li>
+          <li><strong>ليست</strong> كلمة من القاموس أو معلومة شخصية</li>
+        </ul>
+        <div class="info-box tip">
+          <span class="box-icon">💡</span>
+          <p><strong>طريقة الجملة السرية:</strong> "أحب ألعب فورتنايت يوم الجمعة" → خذ أول حرف + أرقام ورموز = <code>Aa!Fyjl@S5#</code></p>
+        </div>
+      </div>
+      <div class="content-block">
+        <h3><span class="block-icon" style="background:#fdcb6e20;color:#d35400">📋</span> القواعد الذهبية</h3>
+        <ul>
+          <li><strong>لا تستخدم نفس كلمة المرور</strong> لأكثر من حساب</li>
+          <li><strong>لا تشارك</strong> كلمة مرورك مع أي شخص — حتى أصدقائك</li>
+          <li><strong>لا تكتبها على ورقة</strong> بجانب الكمبيوتر</li>
+          <li><strong>غيّرها فوراً</strong> لو شكيت إنها انكشفت</li>
+          <li><strong>استخدم مدير كلمات مرور</strong> (Password Manager) مثل Bitwarden</li>
+        </ul>
+      </div>
+      <div class="content-block story-block">
+        <div class="story-label">📖 قصة واقعية</div>
+        <h3>قصة يوسف وكلمة المرور الموحدة</h3>
+        <p>يوسف استخدم <code>Youssef2008</code> لكل حساباته. لما اختُرق موقع ألعاب صغير، الهاكرز دخلوا إيميله، ثم إنستقرامه، ثم تواصلوا مع أصدقائه يطلبون فلوس باسمه! كل هذا لأنه استخدم <strong>كلمة مرور واحدة في كل مكان</strong>.</p>
+      </div>
+      <div class="content-block keypoints-block">
+        <div class="kp-label">📌 نقاط رئيسية للحفظ</div>
+        <div class="key-point"><span class="kp-num">1</span><p>كلمة المرور القوية: طويلة (12+) ومعقدة</p></div>
+        <div class="key-point"><span class="kp-num">2</span><p>لا تستخدم نفس كلمة المرور لأكثر من حساب</p></div>
+        <div class="key-point"><span class="kp-num">3</span><p>لا تشارك كلمة مرورك مع أي شخص</p></div>
+        <div class="key-point"><span class="kp-num">4</span><p>استخدم مدير كلمات مرور لحفظها بأمان</p></div>
+      </div>
+      <div class="content-block didyouknow-block">
+        <div class="dyk-label">💡 هل تعلم؟</div>
+        <p>برامج الاختراق تجرّب <strong>100 مليار</strong> احتمال في الثانية! كلمة مرور من 8 أحرف تُخترق في ثوانٍ، لكن 16 حرف متنوع قد تحتاج <strong>ملايين السنين</strong>!</p>
+      </div>
+    </div>
+
+    <!-- ══════════ TOPIC 6 ══════════ -->
+    <div id="topic6" class="section">
+      <div class="section-header">
+        <span class="section-level-tag tag-basic">🟢 المستوى الثاني — أساسي</span>
+        <h2 class="section-title">📱 التحقق الثنائي (2FA) — القفل المزدوج لحساباتك</h2>
+      </div>
+      <div class="content-block intro-block">
+        <p>تخيّل إن باب بيتك عليه قفل عادي. شخص قدر يقلّد المفتاح! الآن أضف قفل ثاني يحتاج بصمة إصبعك — حتى لو عنده نسخة المفتاح، ما يقدر يدخل! هذا هو <strong>التحقق الثنائي (2FA)</strong>.</p>
+      </div>
+      <div class="content-block">
+        <h3><span class="block-icon" style="background:#6c5ce720;color:#6c5ce7">🔐</span> أنواع العامل الثاني</h3>
+        <table class="content-table">
+          <thead><tr><th>النوع</th><th>الوصف</th><th>الأمان</th></tr></thead>
+          <tbody>
+            <tr><td><strong>رسالة SMS</strong></td><td>رمز من 6 أرقام على جوالك</td><td>متوسط</td></tr>
+            <tr><td><strong>تطبيق مصادقة</strong></td><td>Google Authenticator أو Authy</td><td>عالي</td></tr>
+            <tr><td><strong>مفتاح أمان فيزيائي</strong></td><td>YubiKey — جهاز صغير</td><td>عالي جداً</td></tr>
+            <tr><td><strong>البصمة أو الوجه</strong></td><td>Face ID, Touch ID</td><td>عالي</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="content-block story-block">
+        <div class="story-label">📖 قصة واقعية</div>
+        <h3>قصة عمر وصالح — نفس الموقف، نتيجتان مختلفتان</h3>
+        <p><strong>عمر</strong> (بدون 2FA): الهاكر دخل حسابه فوراً وسرق كل شيء.</p>
+        <p><strong>صالح</strong> (مع 2FA): الهاكر ما قدر يدخل — الرمز وصل هاتف صالح فعرف إن أحد يحاول يخترقه وغيّر كلمة مروره فوراً!</p>
+      </div>
+      <div class="content-block keypoints-block">
+        <div class="kp-label">📌 نقاط رئيسية للحفظ</div>
+        <div class="key-point"><span class="kp-num">1</span><p>2FA يمنع <strong>99.9%</strong> من محاولات الاختراق التلقائية</p></div>
+        <div class="key-point"><span class="kp-num">2</span><p>تطبيقات المصادقة أفضل من SMS</p></div>
+        <div class="key-point"><span class="kp-num">3</span><p>فعّل 2FA على كل حساباتك المهمة</p></div>
+        <div class="key-point"><span class="kp-num">4</span><p>احفظ رموز الاسترداد في مكان آمن</p></div>
+      </div>
+      <div class="content-block didyouknow-block">
+        <div class="dyk-label">💡 هل تعلم؟</div>
+        <p>لعبة <strong>Fortnite</strong> تعطيك رقصة "Boogiedown" مجاناً لو فعّلت 2FA! ورغم فعاليته، أقل من <strong>30%</strong> من المستخدمين يفعّلونه.</p>
+      </div>
+    </div>
+
+    <!-- ══════════ TOPIC 7 ══════════ -->
+    <div id="topic7" class="section">
+      <div class="section-header">
+        <span class="section-level-tag tag-basic">🟢 المستوى الثاني — أساسي</span>
+        <h2 class="section-title">🌐 التصفح الآمن — كيف تتنقل في الإنترنت بأمان</h2>
+      </div>
+      <div class="content-block intro-block">
+        <p>الإنترنت مثل مدينة ضخمة فيها أحياء جميلة وآمنة، وفيها أحياء خطيرة. لما تمشي في مدينة حقيقية، تعرف وين تروح ووين تتجنب. نفس الشيء على الإنترنت!</p>
+      </div>
+      <div class="content-block">
+        <h3><span class="block-icon" style="background:#00b89420;color:#00b894">🔒</span> علامات الموقع الآمن</h3>
+        <ul>
+          <li><strong>HTTPS</strong> في بداية الرابط (حرف S = Secure = آمن)</li>
+          <li><strong>رمز القفل 🔒</strong> بجانب الرابط في المتصفح</li>
+          <li><strong>رابط منطقي:</strong> <code>www.amazon.com</code> وليس <code>www.amaz0n-deals.com</code></li>
+        </ul>
+        <div class="info-box warning">
+          <span class="box-icon">⚠️</span>
+          <p>HTTPS يعني الاتصال مشفّر، لكن <strong>لا يعني</strong> إن الموقع صادق! موقع تصيد ممكن يكون HTTPS.</p>
+        </div>
+      </div>
+      <div class="content-block">
+        <h3><span class="block-icon" style="background:#e1705520;color:#e17055">📡</span> خطر شبكات Wi-Fi العامة</h3>
+        <ul>
+          <li><strong>هجمة الرجل في المنتصف:</strong> شخص يراقب كل ما ترسله</li>
+          <li><strong>شبكة وهمية (Evil Twin):</strong> شبكة باسم مشابه للمكان يديرها هاكر</li>
+          <li><strong>الحل:</strong> استخدم VPN أو بيانات الجوال للأمور الحساسة</li>
+        </ul>
+      </div>
+      <div class="content-block keypoints-block">
+        <div class="kp-label">📌 نقاط رئيسية للحفظ</div>
+        <div class="key-point"><span class="kp-num">1</span><p>تحقق من HTTPS ورمز القفل قبل إدخال أي معلومات</p></div>
+        <div class="key-point"><span class="kp-num">2</span><p>لا تضغط على روابط مشبوهة</p></div>
+        <div class="key-point"><span class="kp-num">3</span><p>تجنب شبكات Wi-Fi العامة أو استخدم VPN</p></div>
+        <div class="key-point"><span class="kp-num">4</span><p>حمّل البرامج من مصادر رسمية فقط</p></div>
+      </div>
+      <div class="content-block didyouknow-block">
+        <div class="dyk-label">💡 هل تعلم؟</div>
+        <p>جوجل تكتشف أكثر من <strong>10,000 موقع ضار جديد</strong> كل يوم! و<strong>46%</strong> من الاختراقات تحصل بسبب الضغط على رابط مشبوه.</p>
+      </div>
+    </div>
+
+    <!-- ══════════ TOPIC 8 ══════════ -->
+    <div id="topic8" class="section">
+      <div class="section-header">
+        <span class="section-level-tag tag-basic">🟢 المستوى الثاني — أساسي</span>
+        <h2 class="section-title">🎮 اللعب الآمن عبر الإنترنت — حماية حسابات الألعاب</h2>
+      </div>
+      <div class="content-block intro-block">
+        <p>Fortnite, Roblox, Minecraft, Valorant... عالم الألعاب واحد من أكثر الأماكن اللي يستهدفها الهاكرز! حسابات الألعاب فيها أغراض ثمينة وبعض اللاعبين يصرفون آلاف الريالات عليها.</p>
+      </div>
+      <div class="content-block">
+        <h3><span class="block-icon" style="background:#e1705520;color:#e17055">🚫</span> أشهر عمليات الاحتيال في الألعاب</h3>
+        <ul>
+          <li><strong>"V-Bucks / Robux مجاناً!"</strong> — مواقع تسرق حسابك</li>
+          <li><strong>"أعطني حسابك أجربه"</strong> — ما يرجع الحساب</li>
+          <li><strong>"برنامج هاك مجاني"</strong> — البرنامج نفسه فيروس</li>
+          <li><strong>"تبادل أغراض"</strong> خارج اللعبة — يأخذ أغراضك وما يعطيك شيء</li>
+          <li><strong>رسائل Discord المشبوهة</strong> — "ربحت Nitro مجاناً!"</li>
+        </ul>
+      </div>
+      <div class="content-block">
+        <h3><span class="block-icon" style="background:#00b89420;color:#00b894">🛡️</span> قواعد اللعب الآمن</h3>
+        <ul>
+          <li>كلمة مرور <strong>قوية وفريدة</strong> لكل لعبة</li>
+          <li><strong>فعّل 2FA</strong> على كل المنصات</li>
+          <li><strong>لا تشارك حسابك</strong> — حتى مع أصدقائك</li>
+          <li><strong>لا تحمّل هاكات أو غش</strong> — فيها فيروسات</li>
+          <li><strong>لا تعطي معلوماتك الشخصية</strong> في الألعاب</li>
+          <li>استخدم <strong>اسم مستعار</strong> وليس اسمك الحقيقي</li>
+        </ul>
+      </div>
+      <div class="content-block story-block">
+        <div class="story-label">📖 قصة واقعية</div>
+        <h3>قصة فهد والسكن النادر</h3>
+        <p>فهد دخل موقع <code>fortnite-free-skins.com</code> وكتب حسابه. النتيجة: سُرق حسابه، واشتُري V-Bucks بـ 2,000 ريال من بطاقته المربوطة!</p>
+      </div>
+      <div class="content-block keypoints-block">
+        <div class="kp-label">📌 نقاط رئيسية للحفظ</div>
+        <div class="key-point"><span class="kp-num">1</span><p>"المجاني" = احتيال غالباً</p></div>
+        <div class="key-point"><span class="kp-num">2</span><p>لا تشارك حسابك مع أي لاعب</p></div>
+        <div class="key-point"><span class="kp-num">3</span><p>فعّل 2FA على كل منصات الألعاب</p></div>
+        <div class="key-point"><span class="kp-num">4</span><p>لا تحمّل برامج غش — فيروسات + حظر</p></div>
+      </div>
+      <div class="content-block didyouknow-block">
+        <div class="dyk-label">💡 هل تعلم؟</div>
+        <p>صناعة الألعاب تتعرض لأكثر من <strong>12 مليار</strong> هجوم سنوياً! وقيمة الأغراض المسروقة تتجاوز <strong>مليار دولار</strong> سنوياً.</p>
+      </div>
+    </div>
+
+    <!-- ══════════ TOPIC 9 ══════════ -->
+    <div id="topic9" class="section">
+      <div class="section-header">
+        <span class="section-level-tag tag-intermediate">🟠 المستوى الثالث — متوسط</span>
+        <h2 class="section-title">😤 التنمر الإلكتروني (Cyberbullying) — الكلمات تجرح حتى عبر الشاشة</h2>
+      </div>
+      <div class="content-block intro-block">
+        <p>في المدرسة، لو شخص ضايقك تقدر تبتعد وتروح البيت. لكن مع <strong>التنمر الإلكتروني</strong>، المتنمر يوصلك حتى في غرفتك! على هاتفك، في تطبيقاتك، 24 ساعة في اليوم.</p>
+      </div>
+      <div class="content-block">
+        <h3><span class="block-icon" style="background:#e1705520;color:#e17055">📋</span> أشكال التنمر الإلكتروني</h3>
+        <ul>
+          <li><strong>الرسائل المؤذية:</strong> رسائل مسيئة أو تهديدية متكررة</li>
+          <li><strong>نشر الشائعات:</strong> معلومات كاذبة لتشويه السمعة</li>
+          <li><strong>الاستبعاد المتعمد:</strong> إخراج شخص من المجموعات عمداً</li>
+          <li><strong>انتحال الشخصية:</strong> حساب مزيف باسم شخص لنشر أشياء محرجة</li>
+          <li><strong>نشر محتوى خاص:</strong> مشاركة صور أو معلومات بدون إذن</li>
+          <li><strong>التشهير بالصور:</strong> تعديل صور بشكل مسيء</li>
+        </ul>
+      </div>
+      <div class="content-block">
+        <h3><span class="block-icon" style="background:#00b89420;color:#00b894">🛡️</span> ماذا تفعل لو تعرضت للتنمر؟</h3>
+        <ol>
+          <li><strong>لا ترد!</strong> — المتنمر يبي ردة فعلك</li>
+          <li><strong>احفظ الأدلة</strong> — لقطات شاشة لكل شيء</li>
+          <li><strong>حظر المتنمر</strong> (Block) على كل المنصات</li>
+          <li><strong>بلّغ عنه</strong> (Report) — كل منصة فيها نظام إبلاغ</li>
+          <li><strong>أخبر شخصاً تثق فيه</strong> — هذه أهم خطوة! طلب المساعدة <strong>قوة وليس ضعف</strong></li>
+        </ol>
+        <div class="info-box tip">
+          <span class="box-icon">💚</span>
+          <p><strong>لو شفت شخص يتعرض للتنمر:</strong> كن المتفرج الإيجابي (Upstander) — ادعم الضحية، لا تشارك المحتوى المسيء، وبلّغ عنه.</p>
+        </div>
+      </div>
+      <div class="content-block story-block">
+        <div class="story-label">📖 قصة واقعية</div>
+        <h3>قصة ريم والمجموعة</h3>
+        <p>ريم اكتشفت إن زميلاتها ينشرون صوراً لها مع تعليقات ساخرة في مجموعة واتساب. حست بحزن شديد لكنها تصرفت بذكاء: أخذت لقطات شاشة، أخبرت أمها، والمدرسة تصرفت وأوقفت التنمر.</p>
+        <div class="info-box info">
+          <span class="box-icon">⚖️</span>
+          <p>التنمر الإلكتروني <strong>جريمة يعاقب عليها القانون</strong> في أغلب الدول العربية بالسجن والغرامة.</p>
+        </div>
+      </div>
+      <div class="content-block keypoints-block">
+        <div class="kp-label">📌 نقاط رئيسية للحفظ</div>
+        <div class="key-point"><span class="kp-num">1</span><p>الكلمات تجرح حتى عبر الشاشة</p></div>
+        <div class="key-point"><span class="kp-num">2</span><p>لا ترد — احفظ الأدلة — احظر — بلّغ</p></div>
+        <div class="key-point"><span class="kp-num">3</span><p>أخبر شخصاً تثق فيه — طلب المساعدة قوة</p></div>
+        <div class="key-point"><span class="kp-num">4</span><p>كن متفرجاً إيجابياً — ادعم الضحية</p></div>
+      </div>
+      <div class="content-block didyouknow-block">
+        <div class="dyk-label">💡 هل تعلم؟</div>
+        <p><strong>37%</strong> من الطلاب تعرضوا للتنمر الإلكتروني. لكن فقط <strong>1 من كل 10</strong> يخبر شخصاً كبيراً. الدعم والمساعدة يصنعان فرقاً كبيراً!</p>
+      </div>
+    </div>
+
+    <!-- ══════════ TOPIC 10 ══════════ -->
+    <div id="topic10" class="section">
+      <div class="section-header">
+        <span class="section-level-tag tag-intermediate">🟠 المستوى الثالث — متوسط</span>
+        <h2 class="section-title">👁️ حماية الخصوصية على وسائل التواصل — ما تنشره يبقى للأبد!</h2>
+      </div>
+      <div class="content-block intro-block">
+        <p>هل فعلاً تختفي الصور والقصص (Stories) بعد 24 ساعة؟ <strong>الجواب: لا!</strong> ما تنشره على الإنترنت يمكن أن يبقى للأبد. حتى لو حذفته — شخص ممكن يكون سوّى Screenshot.</p>
+      </div>
+      <div class="content-block">
+        <h3><span class="block-icon" style="background:#e1705520;color:#e17055">🚫</span> معلومات لا تشاركها أبداً</h3>
+        <table class="content-table">
+          <thead><tr><th>المعلومة</th><th>لماذا خطيرة؟</th></tr></thead>
+          <tbody>
+            <tr><td>عنوان بيتك</td><td>شخص غريب يعرف وين تسكن</td></tr>
+            <tr><td>اسم مدرستك</td><td>يسهّل الوصول إليك</td></tr>
+            <tr><td>رقم هاتفك</td><td>رسائل مزعجة واحتيالية</td></tr>
+            <tr><td>خطط السفر</td><td>الحرامي يعرف البيت فاضي</td></tr>
+            <tr><td>موقعك الحالي</td><td>شخص يتبعك</td></tr>
+            <tr><td>صور خاصة</td><td>ممكن تُستخدم للابتزاز</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="content-block">
+        <h3><span class="block-icon" style="background:#6c5ce720;color:#6c5ce7">⚙️</span> اضبط إعدادات الخصوصية</h3>
+        <ul>
+          <li><strong>إنستقرام:</strong> حساب خاص، إخفاء حالة النشاط، تقييد التعليقات والرسائل</li>
+          <li><strong>تيك توك:</strong> حساب خاص، تعطيل الرسائل من الغرباء</li>
+          <li><strong>سناب شات:</strong> Ghost Mode في Snap Map، أصدقائي فقط</li>
+          <li><strong>واتساب:</strong> صورة الملف وآخر ظهور لجهات الاتصال فقط</li>
+        </ul>
+        <div class="info-box tip">
+          <span class="box-icon">👵</span>
+          <p><strong>قاعدة الجدة:</strong> قبل ما تنشر أي شيء، اسأل نفسك: "هل أقبل إن جدتي تشوف هذا؟" لو الجواب لا — لا تنشره!</p>
+        </div>
+      </div>
+      <div class="content-block keypoints-block">
+        <div class="kp-label">📌 نقاط رئيسية للحفظ</div>
+        <div class="key-point"><span class="kp-num">1</span><p>ما تنشره على الإنترنت يبقى للأبد</p></div>
+        <div class="key-point"><span class="kp-num">2</span><p>اضبط إعدادات الخصوصية — اجعل حساباتك خاصة</p></div>
+        <div class="key-point"><span class="kp-num">3</span><p>لا تشارك معلومات شخصية حساسة</p></div>
+        <div class="key-point"><span class="kp-num">4</span><p>راجع صلاحيات التطبيقات</p></div>
+      </div>
+      <div class="content-block didyouknow-block">
+        <div class="dyk-label">💡 هل تعلم؟</div>
+        <p><strong>70%</strong> من أصحاب العمل يبحثون عن المتقدمين على وسائل التواصل! و<strong>54%</strong> رفضوا متقدمين بسبب ما لقوه على حساباتهم.</p>
+      </div>
+    </div>
+
+    <!-- ══════════ TOPIC 11 ══════════ -->
+    <div id="topic11" class="section">
+      <div class="section-header">
+        <span class="section-level-tag tag-advanced">🔴 المستوى الرابع — متقدم</span>
+        <h2 class="section-title">🔄 تحديث الأنظمة والبرامج — لا تتجاهل إشعار التحديث!</h2>
+      </div>
+      <div class="content-block intro-block">
+        <p>"هل تريد تحديث النظام الآن؟" — كم مرة ضغطت "لاحقاً"؟ هذا التحديث اللي تتجاهله ممكن يكون الشيء الوحيد اللي يحمي جهازك من اختراق خطير!</p>
+      </div>
+      <div class="content-block">
+        <h3><span class="block-icon" style="background:#e1705520;color:#e17055">🐛</span> ثغرات اليوم صفر (Zero-Day)</h3>
+        <p>ثغرة يكتشفها الهاكرز <strong>قبل</strong> الشركة المصنعة. تُسمى "يوم صفر" لأن المطور عنده <strong>صفر أيام</strong> لإصلاحها. لما يطلع تحديث أمني عاجل — هذا غالباً لسد ثغرة يوم صفر!</p>
+      </div>
+      <div class="content-block">
+        <h3><span class="block-icon" style="background:#6c5ce720;color:#6c5ce7">📋</span> ماذا يجب أن تحدّث؟</h3>
+        <ul>
+          <li><strong>نظام التشغيل:</strong> Windows, macOS, iOS, Android</li>
+          <li><strong>المتصفح:</strong> Chrome, Firefox, Edge, Safari</li>
+          <li><strong>التطبيقات:</strong> خصوصاً تطبيقات التواصل والبنوك</li>
+          <li><strong>برنامج الحماية (Antivirus)</strong></li>
+          <li><strong>راوتر الإنترنت</strong> — نعم، حتى الراوتر!</li>
+          <li><strong>الألعاب</strong> وأجهزة إنترنت الأشياء (IoT)</li>
+        </ul>
+        <div class="info-box tip">
+          <span class="box-icon">✅</span>
+          <p><strong>فعّل التحديث التلقائي</strong> على كل أجهزتك وبرامجك — لا تعتمد على ذاكرتك!</p>
+        </div>
+      </div>
+      <div class="content-block keypoints-block">
+        <div class="kp-label">📌 نقاط رئيسية للحفظ</div>
+        <div class="key-point"><span class="kp-num">1</span><p>التحديثات حمايتك من الاختراق وليست مجرد ميزات جديدة</p></div>
+        <div class="key-point"><span class="kp-num">2</span><p>فعّل التحديث التلقائي على كل شيء</p></div>
+        <div class="key-point"><span class="kp-num">3</span><p>لا تتجاهل التحديثات الأمنية العاجلة</p></div>
+        <div class="key-point"><span class="kp-num">4</span><p>البرامج القديمة هدف سهل للهاكرز</p></div>
+      </div>
+      <div class="content-block didyouknow-block">
+        <div class="dyk-label">💡 هل تعلم؟</div>
+        <p><strong>60%</strong> من الاختراقات بسبب ثغرات معروفة ومتوفر لها تحديث! هجوم WannaCry (200,000 جهاز) كان ممكن يُمنع بتحديث صدر قبل <strong>شهرين</strong>.</p>
+      </div>
+    </div>
+
+    <!-- ══════════ TOPIC 12 ══════════ -->
+    <div id="topic12" class="section">
+      <div class="section-header">
+        <span class="section-level-tag tag-advanced">🔴 المستوى الرابع — متقدم</span>
+        <h2 class="section-title">💾 النسخ الاحتياطي (Backup) — خطة الإنقاذ لملفاتك</h2>
+      </div>
+      <div class="content-block intro-block">
+        <p>هاتفك وقع في الماء، جهازك انضرب بفيروس، هارد دسكك تعطّل، أو برنامج فدية شفّر ملفاتك... كل شيء <strong>راح!</strong> إلا لو عندك <strong>نسخة احتياطية</strong>.</p>
+      </div>
+      <div class="content-block">
+        <h3><span class="block-icon" style="background:#fdcb6e20;color:#d35400">⭐</span> قاعدة 3-2-1 الذهبية</h3>
+        <div class="terminal-block">
+3 نسخ من بياناتك
+2 نوعين مختلفين من وسائط التخزين
+1 نسخة على الأقل في مكان خارجي مختلف
+        </div>
+        <p><strong>مثال:</strong> النسخة الأصلية على كمبيوترك + هارد خارجي + Google Drive = حماية كاملة!</p>
+      </div>
+      <div class="content-block">
+        <h3><span class="block-icon" style="background:#6c5ce720;color:#6c5ce7">☁️</span> وسائل النسخ الاحتياطي</h3>
+        <table class="content-table">
+          <thead><tr><th>الخدمة</th><th>المساحة المجانية</th><th>الملاحظات</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Google Drive</strong></td><td>15 GB</td><td>متكامل مع Gmail</td></tr>
+            <tr><td><strong>OneDrive</strong></td><td>5 GB</td><td>متكامل مع Windows</td></tr>
+            <tr><td><strong>iCloud</strong></td><td>5 GB</td><td>لأجهزة Apple</td></tr>
+            <tr><td><strong>هارد خارجي</strong></td><td>حسب الحجم</td><td>ما يحتاج إنترنت</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="content-block story-block">
+        <div class="story-label">📖 قصة واقعية</div>
+        <h3>قصة ماجد وعادل</h3>
+        <p><strong>عادل</strong> (بدون Backup): تعطّل هارد دسكه — خسر مشاريع 3 سنوات وكل صوره.</p>
+        <p><strong>ماجد</strong> (مع Backup): نفس المشكلة — اشترى كمبيوتر جديد ورجّع كل شيء في <strong>ساعة واحدة</strong>!</p>
+      </div>
+      <div class="content-block keypoints-block">
+        <div class="kp-label">📌 نقاط رئيسية للحفظ</div>
+        <div class="key-point"><span class="kp-num">1</span><p>قاعدة 3-2-1: ثلاث نسخ، نوعان تخزين، نسخة خارجية</p></div>
+        <div class="key-point"><span class="kp-num">2</span><p>فعّل النسخ التلقائي — لا تعتمد على ذاكرتك</p></div>
+        <div class="key-point"><span class="kp-num">3</span><p>السحابة + هارد خارجي = أفضل توليفة</p></div>
+        <div class="key-point"><span class="kp-num">4</span><p>Backup يحميك من: أعطال، فيروسات، فدية، حذف بالخطأ</p></div>
+      </div>
+      <div class="content-block didyouknow-block">
+        <div class="dyk-label">💡 هل تعلم؟</div>
+        <p><strong>113 هاتف</strong> يُفقد أو يُسرق كل دقيقة حول العالم! وتكلفة استرجاع البيانات من هارد تالف تصل <strong>3,000 دولار</strong> — بينما النسخ الاحتياطي مجاني!</p>
+      </div>
+    </div>
+
+    <!-- ══════════ TOPIC 13 ══════════ -->
+    <div id="topic13" class="section">
+      <div class="section-header">
+        <span class="section-level-tag tag-advanced">🔴 المستوى الرابع — متقدم</span>
+        <h2 class="section-title">📡 أمان الشبكات — حماية بوابتك للإنترنت</h2>
+      </div>
+      <div class="content-block intro-block">
+        <p>الراوتر في بيتك مثل الباب الرئيسي — كل اتصال بالإنترنت يمر من خلاله. لو الباب ضعيف، أي شخص يقدر يدخل شبكتك ويشوف كل شيء!</p>
+      </div>
+      <div class="content-block">
+        <h3><span class="block-icon" style="background:#6c5ce720;color:#6c5ce7">🔒</span> تشفير شبكة Wi-Fi</h3>
+        <table class="content-table">
+          <thead><tr><th>نوع التشفير</th><th>الأمان</th><th>الحالة</th></tr></thead>
+          <tbody>
+            <tr><td>بدون تشفير (Open)</td><td>لا يوجد!</td><td style="color:#e17055;font-weight:700">لا تستخدمه أبداً</td></tr>
+            <tr><td>WEP</td><td>ضعيف جداً</td><td style="color:#e17055;font-weight:700">قديم ومهجور</td></tr>
+            <tr><td>WPA2</td><td>قوي</td><td style="color:#00b894;font-weight:700">الحد الأدنى المقبول</td></tr>
+            <tr><td>WPA3</td><td>قوي جداً</td><td style="color:#00b894;font-weight:700">الأفضل</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="content-block">
+        <h3><span class="block-icon" style="background:#e1705520;color:#e17055">⚙️</span> ضبط إعدادات الراوتر</h3>
+        <ul>
+          <li><strong>غيّر كلمة مرور الراوتر الافتراضية</strong> — <code>admin/admin</code> خطر!</li>
+          <li><strong>غيّر كلمة مرور Wi-Fi</strong> لكلمة قوية (12+ حرف)</li>
+          <li><strong>غيّر اسم الشبكة (SSID)</strong> لاسم لا يدل عليك</li>
+          <li><strong>حدّث برنامج الراوتر</strong> (Firmware)</li>
+          <li><strong>عطّل WPS</strong> — فيها ثغرات</li>
+          <li><strong>اعمل شبكة ضيوف</strong> منفصلة</li>
+        </ul>
+      </div>
+      <div class="content-block">
+        <h3><span class="block-icon" style="background:#fd79a820;color:#fd79a8">🦠</span> أنواع البرامج الضارة (Malware)</h3>
+        <table class="content-table">
+          <thead><tr><th>النوع</th><th>الوصف</th></tr></thead>
+          <tbody>
+            <tr><td><strong>الفيروسات (Viruses)</strong></td><td>تلتصق بملفات وتنتشر عند فتحها</td></tr>
+            <tr><td><strong>الديدان (Worms)</strong></td><td>تنتشر تلقائياً عبر الشبكة</td></tr>
+            <tr><td><strong>حصان طروادة (Trojan)</strong></td><td>يتنكّر كبرنامج سليم لكن داخله كود ضار</td></tr>
+            <tr><td><strong>التجسس (Spyware)</strong></td><td>تراقبك وتسجّل ضغطات المفاتيح</td></tr>
+            <tr><td><strong>الإعلانات (Adware)</strong></td><td>إعلانات مزعجة مستمرة</td></tr>
+            <tr><td><strong>الجذور الخفية (Rootkits)</strong></td><td>تختبئ في أعمق مستويات النظام</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="content-block">
+        <h3><span class="block-icon" style="background:#00b89420;color:#00b894">🛡️</span> علامات إصابة جهازك</h3>
+        <ul>
+          <li>بطء مفاجئ وغير طبيعي</li>
+          <li>نوافذ منبثقة وإعلانات كثيرة</li>
+          <li>برامج تشتغل من نفسها</li>
+          <li>الصفحة الرئيسية للمتصفح تغيّرت</li>
+          <li>أصدقاؤك يستقبلون رسائل غريبة منك</li>
+          <li>مروحة الجهاز تشتغل بصوت عالي بدون سبب</li>
+        </ul>
+      </div>
+      <div class="content-block keypoints-block">
+        <div class="kp-label">📌 نقاط رئيسية للحفظ</div>
+        <div class="key-point"><span class="kp-num">1</span><p>غيّر كلمة مرور الراوتر الافتراضية فوراً</p></div>
+        <div class="key-point"><span class="kp-num">2</span><p>استخدم تشفير WPA2 أو WPA3</p></div>
+        <div class="key-point"><span class="kp-num">3</span><p>حدّث الراوتر بانتظام</p></div>
+        <div class="key-point"><span class="kp-num">4</span><p>استخدم برنامج حماية محدّث + جدار ناري</p></div>
+      </div>
+      <div class="content-block didyouknow-block">
+        <div class="dyk-label">💡 هل تعلم؟</div>
+        <p>كل يوم يُكتشف أكثر من <strong>560,000 برنامج ضار جديد</strong>! والبيت المتوسط فيه حوالي <strong>25 جهاز</strong> متصل بالإنترنت.</p>
+      </div>
+    </div>
+
+    <!-- ══════════ TOPIC 14 ══════════ -->
+    <div id="topic14" class="section">
+      <div class="section-header">
+        <span class="section-level-tag tag-expert">🟣 المستوى الخامس — محترف</span>
+        <h2 class="section-title">🚨 الاستجابة للحوادث الأمنية (Incident Response)</h2>
+      </div>
+      <div class="content-block intro-block">
+        <p>السؤال ليس "هل سأتعرض لهجوم؟" بل <strong>"متى سأتعرض لهجوم؟"</strong> — ولهذا، كل مؤسسة وكل شخص يحتاج خطة استجابة واضحة. هذا المستوى المتقدم يعلّمك كيف يتعامل المحترفون مع الهجمات الحقيقية.</p>
+      </div>
+      <div class="content-block">
+        <h3><span class="block-icon" style="background:#6c5ce720;color:#6c5ce7">📋</span> إطار NIST — أربع مراحل للاستجابة</h3>
+        <div class="flow-diagram">
+          <span class="flow-step">1️⃣ التحضير</span><span class="flow-arrow">←</span>
+          <span class="flow-step">2️⃣ الاكتشاف والتحليل</span><span class="flow-arrow">←</span>
+          <span class="flow-step">3️⃣ الاحتواء والقضاء</span><span class="flow-arrow">←</span>
+          <span class="flow-step">4️⃣ الدروس المستفادة</span>
+        </div>
+      </div>
+
+      <div class="content-block">
+        <h3><span class="block-icon" style="background:#00b89420;color:#00b894">1️⃣</span> المرحلة 1: التحضير (Preparation)</h3>
+        <p><strong>"الاستعداد للمعركة قبل أن تبدأ"</strong></p>
+        <ul>
+          <li><strong>تشكيل فريق الاستجابة:</strong> محلل أمني، محقق جنائي رقمي، مسؤول أنظمة، مسؤول شبكات</li>
+          <li><strong>كتابة خطة استجابة مكتوبة</strong> بخطوات واضحة لكل نوع حادث</li>
+          <li><strong>تجهيز أدوات:</strong> SIEM (مثل Splunk)، Wireshark، أنظمة كشف التسلل (IDS/IPS)</li>
+          <li><strong>تدريب وتمارين محاكاة</strong> بشكل دوري</li>
+        </ul>
+      </div>
+
+      <div class="content-block">
+        <h3><span class="block-icon" style="background:#74b9ff20;color:#0984e3">2️⃣</span> المرحلة 2: الاكتشاف والتحليل</h3>
+        <p><strong>"اعرف عدوك"</strong> — عند اكتشاف حادث، المحلل يسأل:</p>
+        <ul>
+          <li><strong>ماذا حصل؟</strong> ما نوع الهجوم؟</li>
+          <li><strong>متى حصل؟</strong> متى بدأ ومتى اكتُشف؟</li>
+          <li><strong>كيف حصل؟</strong> ما الثغرة المستغلة؟</li>
+          <li><strong>من المتأثر؟</strong> أي أنظمة تأثرت؟</li>
+          <li><strong>هل لا زال مستمراً؟</strong></li>
+        </ul>
+        <table class="content-table">
+          <thead><tr><th>المستوى</th><th>الوصف</th><th>وقت الاستجابة</th></tr></thead>
+          <tbody>
+            <tr><td style="color:#e17055;font-weight:700">حرج (Critical)</td><td>هجوم فدية نشط، تسريب بيانات ضخم</td><td>فوري — 15 دقيقة</td></tr>
+            <tr><td style="color:#d35400;font-weight:700">عالي (High)</td><td>اختراق سيرفر، حساب مدير مخترق</td><td>خلال ساعة</td></tr>
+            <tr><td style="color:#fdcb6e;font-weight:700">متوسط (Medium)</td><td>إصابة جهاز واحد</td><td>خلال 4 ساعات</td></tr>
+            <tr><td style="color:#00b894;font-weight:700">منخفض (Low)</td><td>محاولة تصيد فاشلة</td><td>خلال 24 ساعة</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="content-block">
+        <h3><span class="block-icon" style="background:#e1705520;color:#e17055">3️⃣</span> المرحلة 3: الاحتواء والقضاء والاستعادة</h3>
+        <p><strong>الاحتواء — "أوقف النزيف!"</strong></p>
+        <ul>
+          <li>فصل الجهاز المصاب عن الشبكة فوراً</li>
+          <li><strong>لا تطفئ الجهاز!</strong> — الأدلة في الذاكرة تضيع</li>
+          <li>حظر عنوان IP المهاجم في الجدار الناري</li>
+          <li>تغيير كلمات المرور المخترقة</li>
+        </ul>
+        <p><strong>القضاء — "أزل التهديد بالكامل!"</strong></p>
+        <ul>
+          <li>تحديد السبب الجذري (Root Cause)</li>
+          <li>إزالة البرامج الضارة من كل الأنظمة</li>
+          <li>سد الثغرات بالتحديثات</li>
+          <li>فحص شامل للتأكد من عدم وجود أبواب خلفية (Backdoors)</li>
+        </ul>
+        <p><strong>الاستعادة — "ارجع للعمل!"</strong></p>
+        <ul>
+          <li>استعادة من النسخ الاحتياطية النظيفة</li>
+          <li>إعادة التشغيل تدريجياً مع مراقبة مكثفة</li>
+        </ul>
+      </div>
+
+      <div class="content-block">
+        <h3><span class="block-icon" style="background:#fdcb6e20;color:#d35400">4️⃣</span> المرحلة 4: الدروس المستفادة</h3>
+        <p><strong>"ما ننسى الدرس!"</strong> — الفريق يجتمع ويسأل:</p>
+        <ul>
+          <li>ماذا حصل بالضبط؟ (تسلسل زمني كامل)</li>
+          <li>هل الاكتشاف كان سريعاً بما فيه الكفاية؟</li>
+          <li>ما السبب الجذري؟</li>
+          <li>كيف نمنع تكراره؟</li>
+          <li>هل خطة الاستجابة تحتاج تحديث؟</li>
+        </ul>
+      </div>
+
+      <div class="content-block story-block">
+        <div class="story-label">📖 سيناريو محاكاة كامل</div>
+        <h3>هجوم فدية على "شركة المستقبل"</h3>
+        <p><strong>8:00 صباحاً:</strong> موظفة تفتح مرفق إيميل ضار (Emotet)</p>
+        <p><strong>8:00 - 14:00:</strong> البرنامج ينتشر بصمت ويجمع كلمات مرور</p>
+        <p><strong>14:00:</strong> المهاجم يحصل على صلاحيات Admin</p>
+        <p><strong>14:30:</strong> يبدأ تشفير الملفات ببرنامج فدية REvil</p>
+        <p><strong>15:15:</strong> رسالة الفدية: "ادفعوا 200,000$"</p>
+        <p><strong>15:20:</strong> تفعيل خطة الاستجابة!</p>
+        <div class="info-box tip">
+          <span class="box-icon">✅</span>
+          <p><strong>النتيجة:</strong> الشركة <strong>رفضت دفع الفدية</strong> لأن عندها نسخ احتياطية حديثة. خلال 3 أيام رجعت كل الأنظمة! ثم عملت تحسينات: فلترة إيميل، تدريب شهري، وتفعيل 2FA على كل الحسابات.</p>
+        </div>
+      </div>
+
+      <div class="content-block">
+        <h3><span class="block-icon" style="background:#6c5ce720;color:#6c5ce7">📊</span> مؤشرات الأداء</h3>
+        <table class="content-table">
+          <thead><tr><th>المؤشر</th><th>الوصف</th><th>الهدف</th></tr></thead>
+          <tbody>
+            <tr><td><strong>MTTD</strong></td><td>متوسط وقت الاكتشاف</td><td>أقل من ساعة</td></tr>
+            <tr><td><strong>MTTR</strong></td><td>متوسط وقت الاستجابة</td><td>أقل من 30 دقيقة</td></tr>
+            <tr><td><strong>MTTC</strong></td><td>متوسط وقت الاحتواء</td><td>أقل من 4 ساعات</td></tr>
+            <tr><td><strong>MTTRec</strong></td><td>متوسط وقت الاستعادة</td><td>أقل من 24 ساعة</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="content-block keypoints-block">
+        <div class="kp-label">📌 نقاط رئيسية للحفظ</div>
+        <div class="key-point"><span class="kp-num">1</span><p>4 مراحل: التحضير، الاكتشاف، الاحتواء/القضاء، الدروس المستفادة</p></div>
+        <div class="key-point"><span class="kp-num">2</span><p>التحضير المسبق هو المرحلة الأهم</p></div>
+        <div class="key-point"><span class="kp-num">3</span><p>الاحتواء أولاً — أوقف الانتشار ثم نظّف</p></div>
+        <div class="key-point"><span class="kp-num">4</span><p>وثّق كل شيء — قد تحتاجه قانونياً</p></div>
+        <div class="key-point"><span class="kp-num">5</span><p>تعلّم من كل حادث — لا تكرر نفس الخطأ</p></div>
+      </div>
+
+      <div class="content-block didyouknow-block">
+        <div class="dyk-label">💡 هل تعلم؟</div>
+        <p>متوسط وقت اكتشاف الاختراق <strong>197 يوماً</strong> — الهاكر ممكن يكون بشبكتك <strong>6 أشهر</strong> بدون ما تدري! الشركات اللي عندها خطة جاهزة توفّر <strong>2.66 مليون دولار</strong> مقارنة باللي ما عندها.</p>
+      </div>
+    </div>
+
+  </div><!-- end content-area -->
 </main>
 
-<button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">&#8593;</button>
-<button class="print-btn" onclick="window.print()" title="طباعة المادة">&#128424;</button>
+<!-- SCROLL TO TOP -->
+<button class="scroll-top" aria-label="العودة للأعلى">↑</button>
 
-<script src="js/app.js"></script>
+<script src="script.js"></script>
 </body>
 </html>
