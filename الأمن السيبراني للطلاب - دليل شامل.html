@@ -1,0 +1,2822 @@
+<!DOCTYPE html>
+<!-- saved from url=(0022)http://localhost:8000/ -->
+<html lang="ar" dir="rtl"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الأمن السيبراني للطلاب - دليل شامل</title>
+    <link rel="stylesheet" href="./الأمن السيبراني للطلاب - دليل شامل_files/style.css">
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+    <button class="menu-toggle" onclick="toggleSidebar()">☰</button>
+    <div class="header-logo">
+        <div class="shield">🛡</div>
+        <span>الأمن السيبراني للطلاب</span>
+    </div>
+    <div class="header-search">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="ابحث في المادة التعليمية..." oninput="handleSearch(this.value)">
+    </div>
+    <div class="font-controls">
+        <button class="font-btn" onclick="changeFontSize(-1)" title="تصغير الخط">أ-</button>
+        <button class="font-btn" onclick="changeFontSize(1)" title="تكبير الخط">أ+</button>
+    </div>
+    <div class="header-progress">
+        <span id="progressText">94%</span>
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill" style="width: 94%;"></div>
+        </div>
+        <span>تقدم القراءة</span>
+    </div>
+</header>
+
+<!-- SIDEBAR -->
+<div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
+<nav class="sidebar" id="sidebar">
+    <div class="sidebar-section">المحتوى التعليمي</div>
+    <a class="nav-item read active" data-section="home" onclick="showSection(&#39;home&#39;)">
+        <div class="nav-icon" style="background:#e8f0fe;color:#1a73e8;">🏠</div>
+        <span>الصفحة الرئيسية</span>
+        <span class="check-mark">✓</span>
+    </a>
+    <a class="nav-item read" data-section="sec1" onclick="showSection(&#39;sec1&#39;)">
+        <div class="nav-icon" style="background:#e8f0fe;color:#1a73e8;">🔒</div>
+        <span>ما هو الأمن السيبراني؟</span>
+        <span class="check-mark">✓</span>
+    </a>
+    <a class="nav-item read" data-section="sec2" onclick="showSection(&#39;sec2&#39;)">
+        <div class="nav-icon" style="background:#fef2f2;color:#ea4335;">⚠</div>
+        <span>أنواع التهديدات الإلكترونية</span>
+        <span class="check-mark">✓</span>
+    </a>
+    <a class="nav-item read" data-section="sec3" onclick="showSection(&#39;sec3&#39;)">
+        <div class="nav-icon" style="background:#f0fdf4;color:#34a853;">🛡</div>
+        <span>كيف نحمي أنفسنا؟</span>
+        <span class="check-mark">✓</span>
+    </a>
+    <a class="nav-item read" data-section="sec4" onclick="showSection(&#39;sec4&#39;)">
+        <div class="nav-icon" style="background:#faf5ff;color:#7c3aed;">👁</div>
+        <span>الخصوصية على الإنترنت</span>
+        <span class="check-mark">✓</span>
+    </a>
+    <a class="nav-item read" data-section="sec5" onclick="showSection(&#39;sec5&#39;)">
+        <div class="nav-icon" style="background:#ecfdf5;color:#0d9488;">🌐</div>
+        <span>الأمان أثناء التصفح</span>
+        <span class="check-mark">✓</span>
+    </a>
+    <a class="nav-item read" data-section="sec6" onclick="showSection(&#39;sec6&#39;)">
+        <div class="nav-icon" style="background:#fff7ed;color:#f97316;">🎭</div>
+        <span>الهندسة الاجتماعية</span>
+        <span class="check-mark">✓</span>
+    </a>
+    <a class="nav-item read" data-section="sec7" onclick="showSection(&#39;sec7&#39;)">
+        <div class="nav-icon" style="background:#fef2f2;color:#ea4335;">⚖</div>
+        <span>الجرائم الإلكترونية والقانون</span>
+        <span class="check-mark">✓</span>
+    </a>
+    <a class="nav-item read" data-section="sec8" onclick="showSection(&#39;sec8&#39;)">
+        <div class="nav-icon" style="background:#f0f7ff;color:#1557b0;">🤖</div>
+        <span>مستقبل الأمن السيبراني</span>
+        <span class="check-mark">✓</span>
+    </a>
+
+    <div class="sidebar-section">محاور إضافية</div>
+    <a class="nav-item read" data-section="sec9" onclick="showSection(&#39;sec9&#39;)">
+        <div class="nav-icon" style="background:#fce7f3;color:#ec4899;">📱</div>
+        <span>أمن الأجهزة المحمولة</span>
+        <span class="check-mark">✓</span>
+    </a>
+    <a class="nav-item read" data-section="sec10" onclick="showSection(&#39;sec10&#39;)">
+        <div class="nav-icon" style="background:#fef9c3;color:#ca8a04;">🎮</div>
+        <span>أمان الألعاب الإلكترونية</span>
+        <span class="check-mark">✓</span>
+    </a>
+    <a class="nav-item read" data-section="sec11" onclick="showSection(&#39;sec11&#39;)">
+        <div class="nav-icon" style="background:#e0f2fe;color:#0284c7;">🔧</div>
+        <span>التصرف عند الاختراق</span>
+        <span class="check-mark">✓</span>
+    </a>
+    <a class="nav-item read" data-section="sec12" onclick="showSection(&#39;sec12&#39;)">
+        <div class="nav-icon" style="background:#f0fdf4;color:#15803d;">🌱</div>
+        <span>الصحة الرقمية والمواطنة</span>
+        <span class="check-mark">✓</span>
+    </a>
+    <a class="nav-item read" data-section="sec13" onclick="showSection(&#39;sec13&#39;)">
+        <div class="nav-icon" style="background:#fef2f2;color:#dc2626;">🌎</div>
+        <span>إنترنت الأشياء (IoT)</span>
+        <span class="check-mark">✓</span>
+    </a>
+    <a class="nav-item read" data-section="sec14" onclick="showSection(&#39;sec14&#39;)">
+        <div class="nav-icon" style="background:#ede9fe;color:#7c3aed;">📚</div>
+        <span>التفكير النقدي والأخبار الكاذبة</span>
+        <span class="check-mark">✓</span>
+    </a>
+
+    <div class="sidebar-section">مستويات التطبيق العملي</div>
+    <a class="nav-item read" data-section="levels" onclick="showSection(&#39;levels&#39;)">
+        <div class="nav-icon" style="background:#fef3c7;color:#d97706;">🏆</div>
+        <span>المستويات التطبيقية الخمسة</span>
+        <span class="check-mark">✓</span>
+    </a>
+
+    <div class="sidebar-section">ملحقات</div>
+    <a class="nav-item" data-section="glossary" onclick="showSection(&#39;glossary&#39;)">
+        <div class="nav-icon" style="background:#f0f7ff;color:#1a73e8;">📖</div>
+        <span>قاموس المصطلحات</span>
+        <span class="check-mark">✓</span>
+    </a>
+</nav>
+
+<!-- SEARCH RESULTS -->
+<div class="search-results" id="searchResults">
+    <h2>🔍 نتائج البحث</h2>
+    <p id="searchCount" style="color:var(--text-light);margin-bottom:20px;"></p>
+    <div id="searchResultsList"></div>
+</div>
+
+<!-- MAIN CONTENT -->
+<main class="main" id="mainContent">
+    <div class="section active" id="home"><div class="hero">
+    <h1>🛡 الأمن السيبراني للطلاب</h1>
+    <p>دليل شامل ومبسّط لفهم العالم الرقمي بأمان. تعلم كيف تحمي نفسك وأجهزتك وحساباتك من المخاطر الإلكترونية بأسلوب سهل ومشوق يناسب طلاب المدارس.</p>
+    <div class="hero-stats">
+        <div class="hero-stat">
+            <div class="num">15+</div>
+            <div class="label">محور تعليمي</div>
+        </div>
+        <div class="hero-stat">
+            <div class="num">70+</div>
+            <div class="label">مفهوم أساسي</div>
+        </div>
+        <div class="hero-stat">
+            <div class="num">30+</div>
+            <div class="label">قصة وتشبيه</div>
+        </div>
+        <div class="hero-stat">
+            <div class="num">40+</div>
+            <div class="label">مصطلح تقني</div>
+        </div>
+    </div>
+</div>
+
+<h2>🌱 مرحباً بك في رحلة الأمان الرقمي</h2>
+<p>نحن نعيش اليوم في عالم رقمي. الهاتف، الألعاب، الإنترنت، وسائل التواصل الاجتماعي، الدراسة الإلكترونية، وحتى التسوق... كلها أصبحت جزءاً من حياتنا اليومية. لكن كما يوجد في الحياة الواقعية أشخاص جيدون وأشخاص سيئون، يوجد أيضاً في الإنترنت مخاطر وأشخاص يحاولون خداع الآخرين أو سرقة معلوماتهم.</p>
+
+<p>تخيل أن منزلك مليء بالأشياء الثمينة: ألعابك المفضلة، أجهزتك الإلكترونية، أسرارك الخاصة، وصور عائلتك. ماذا تفعل لحماية هذا المنزل؟ تضع أقفالاً على الأبواب، وربما كاميرات مراقبة، ولا تفتح الباب لأي شخص غريب.</p>
+
+<p>عالم الإنترنت يشبه تماماً هذا المنزل. أنت تمتلك "بيتاً رقمياً" بداخله معلوماتك الشخصية، صورك، محادثاتك، وحساباتك على الألعاب ووسائل التواصل. <strong>الأمن السيبراني</strong> هو مجموع الأدوات والقواعد التي تحمي هذا البيت الرقمي من اللصوص والمخترقين.</p>
+
+<div class="info-card highlight">
+    <div class="card-title">📚 ماذا ستتعلم في هذه المادة؟</div>
+    <ul class="custom-list">
+        <li>ما هو الأمن السيبراني ولماذا يهمك شخصياً</li>
+        <li>أنواع التهديدات الإلكترونية وكيف تتعرف عليها</li>
+        <li>كيف تحمي نفسك بكلمات مرور قوية والمصادقة الثنائية</li>
+        <li>حماية خصوصيتك على وسائل التواصل الاجتماعي</li>
+        <li>التصفح الآمن والفرق بين HTTP و HTTPS</li>
+        <li>الهندسة الاجتماعية وكيف يخدع المهاجمون الناس</li>
+        <li>الجرائم الإلكترونية والقانون وكيفية الإبلاغ</li>
+        <li>مستقبل الأمن السيبراني وفرص العمل</li>
+        <li>أمان الهواتف والألعاب الإلكترونية</li>
+        <li>ماذا تفعل عند التعرض للاختراق أو الابتزاز</li>
+    </ul>
+</div>
+
+<div class="quote">
+    "فكّر قبل أن تضغط، واحمِ معلوماتك كما تحمي ممتلكاتك"
+</div>
+
+<div class="icon-grid">
+    <div class="icon-card" onclick="showSection(&#39;sec1&#39;)">
+        <div class="emoji">🔒</div>
+        <div class="label">الأمن السيبراني</div>
+        <div class="desc">التعريف والأهمية</div>
+    </div>
+    <div class="icon-card" onclick="showSection(&#39;sec2&#39;)">
+        <div class="emoji">⚠️</div>
+        <div class="label">التهديدات</div>
+        <div class="desc">فيروسات وتصيد واختراق</div>
+    </div>
+    <div class="icon-card" onclick="showSection(&#39;sec3&#39;)">
+        <div class="emoji">🛡️</div>
+        <div class="label">الحماية</div>
+        <div class="desc">أدوات وطرق الدفاع</div>
+    </div>
+    <div class="icon-card" onclick="showSection(&#39;sec4&#39;)">
+        <div class="emoji">👁</div>
+        <div class="label">الخصوصية</div>
+        <div class="desc">حماية بياناتك</div>
+    </div>
+    <div class="icon-card" onclick="showSection(&#39;sec5&#39;)">
+        <div class="emoji">🌐</div>
+        <div class="label">التصفح الآمن</div>
+        <div class="desc">HTTPS والمواقع الموثوقة</div>
+    </div>
+    <div class="icon-card" onclick="showSection(&#39;sec6&#39;)">
+        <div class="emoji">🎭</div>
+        <div class="label">الهندسة الاجتماعية</div>
+        <div class="desc">خداع بدون تقنية</div>
+    </div>
+    <div class="icon-card" onclick="showSection(&#39;sec7&#39;)">
+        <div class="emoji">⚖️</div>
+        <div class="label">القانون</div>
+        <div class="desc">الجرائم الإلكترونية</div>
+    </div>
+    <div class="icon-card" onclick="showSection(&#39;sec8&#39;)">
+        <div class="emoji">🤖</div>
+        <div class="label">المستقبل</div>
+        <div class="desc">AI والفرص المهنية</div>
+    </div>
+</div>
+
+<div class="info-card tip">
+    <div class="card-title">💡 نصيحة مهمة</div>
+    <p>هذه المادة مصممة لتكون مرجعاً شاملاً. يمكنك قراءتها بالترتيب أو الانتقال مباشرة إلى أي محور يهمك عبر القائمة الجانبية. استخدم خاصية البحث للعثور على أي مفهوم بسرعة.</p>
+</div>
+</div>
+    <div class="section" id="sec1"><div class="section-header">
+    <div class="section-badge" style="background:#e8f0fe;color:#1a73e8;">🔒 المحور الأول</div>
+    <h1 class="section-title">ما هو الأمن السيبراني؟</h1>
+    <p class="section-subtitle">تعريف بسيط وأمثلة من الحياة اليومية، ولماذا هو مهم لكل شخص وليس فقط للمتخصصين</p>
+</div>
+
+<h2>تعريف الأمن السيبراني</h2>
+<p><strong>الأمن السيبراني</strong> هو مجموعة من الممارسات والتقنيات والقواعد التي نستخدمها لحماية أجهزتنا (كمبيوتر، هاتف، جهاز لوحي) والمعلومات الموجودة عليها والشبكات التي نتصل بها من الوصول غير المصرح به أو السرقة أو التلف.</p>
+
+<p>بمعنى أبسط: هو كل ما نفعله لكي نبقى آمنين أثناء استخدام الإنترنت والتكنولوجيا. يعتبر الأمن السيبراني الممارسة العلمية والتقنية لحماية "الثالوث الرقمي": <strong>الأجهزة، الشبكات، والبيانات</strong>.</p>
+
+<div class="info-card highlight">
+    <div class="card-title">💡 تشبيه من الحياة اليومية</div>
+    <p>الأمن السيبراني يشبه نظام التأمين الشامل لمنزل ذكي، حيث لا نكتفي بقفل الباب الخارجي فحسب، بل نضع أجهزة إنذار، وكاميرات مراقبة، وخزائن حديدية للأشياء الثمينة، ونتأكد من هوية كل من يطرق الباب. تخيل أن حسابك الإلكتروني مثل منزلك:</p>
+    <ul class="custom-list">
+        <li><strong>كلمة المرور</strong> = مفتاح الباب</li>
+        <li><strong>المصادقة الثنائية</strong> = باب إضافي للحماية</li>
+        <li><strong>التحديثات</strong> = إصلاحات للمنزل</li>
+        <li><strong>الروابط المشبوهة</strong> = أشخاص غرباء يطرقون الباب</li>
+        <li><strong>جدار الحماية</strong> = حارس الأمن الخاص بمنزلك</li>
+    </ul>
+</div>
+
+<h2>أمثلة من الحياة اليومية</h2>
+<p>في حياة الطالب اليومية، يتجلى الأمن السيبراني في أبسط التصرفات:</p>
+
+<div class="icon-grid">
+    <div class="icon-card">
+        <div class="emoji">📱</div>
+        <div class="label">قفل الهاتف</div>
+        <div class="desc">عندما تضع قفل شاشة لهاتفك، فهذا أمن سيبراني</div>
+    </div>
+    <div class="icon-card">
+        <div class="emoji">📧</div>
+        <div class="label">حماية البريد</div>
+        <div class="desc">عندما لا تعطي كلمة مرور بريدك لأي شخص</div>
+    </div>
+    <div class="icon-card">
+        <div class="emoji">🔗</div>
+        <div class="label">فحص الروابط</div>
+        <div class="desc">عندما ترفض فتح رابط غريب من شخص مجهول</div>
+    </div>
+    <div class="icon-card">
+        <div class="emoji">🔒</div>
+        <div class="label">التحقق من HTTPS</div>
+        <div class="desc">عندما تتأكد أن الموقع يبدأ بـ https://</div>
+    </div>
+    <div class="icon-card">
+        <div class="emoji">🔄</div>
+        <div class="label">التحديثات</div>
+        <div class="desc">عندما تقوم بتحديث النظام أو التطبيقات</div>
+    </div>
+    <div class="icon-card">
+        <div class="emoji">🛒</div>
+        <div class="label">الشراء الآمن</div>
+        <div class="desc">عندما تحمي بيانات بطاقتك أثناء الشراء</div>
+    </div>
+</div>
+
+<h2>لماذا الأمن السيبراني مهم لكل شخص؟</h2>
+<p>كثير من الطلاب يعتقدون أن الأمن السيبراني يهم فقط الشركات الكبيرة أو خبراء التكنولوجيا. هذا غير صحيح! إليك الأسباب:</p>
+
+<div class="info-card">
+    <p><strong>السبب الأول:</strong> كل شخص لديه معلومات خاصة يستحق حمايتها - اسمك، عنوانك، رقم هاتفك، صورك، درجاتك الدراسية.</p>
+    <p><strong>السبب الثاني:</strong> أنت تستخدم الإنترنت يومياً - للدراسة، اللعب، مشاهدة الفيديوهات، التواصل مع الأصدقاء - وكل هذه الأنشطة قد تكون هدفاً للمخترقين.</p>
+    <p><strong>السبب الثالث:</strong> المخترقون لا يستهدفون الكبار فقط. كثير من الهجمات تستهدف الطلاب لأنهم قد يكونون أقل خبرة في الحماية.</p>
+    <p><strong>السبب الرابع:</strong> إذا اخترق حسابك، يمكن للمخترق انتحال شخصيتك وإرسال رسائل سيئة باسمك إلى أصدقائك.</p>
+    <p><strong>السبب الخامس:</strong> الوعي الفردي هو أقوى خط دفاع، حيث أن الخطأ البشري مسؤول عن النسبة الأكبر من حوادث اختراق البيانات.</p>
+</div>
+
+<div class="did-you-know">
+    <div class="title">💡 هل تعلم؟</div>
+    <p>جهاز واحد غير محمي في شبكة المدرسة قد يكون بوابة لدخول المخترقين إلى سجلات جميع الطلاب والمعلمين. لذلك حماية جهازك ليست مسؤولية شخصية فقط، بل مسؤولية تجاه الجميع.</p>
+</div>
+
+<h2>ماذا قد يحدث إذا لم نحافظ على أمننا الرقمي؟</h2>
+<ul class="custom-list danger">
+    <li>سرقة الحسابات والصور والمعلومات</li>
+    <li>اختراق الأجهزة وخسارة الملفات</li>
+    <li>الاحتيال المالي وسرقة أموال العائلة</li>
+    <li>نشر معلومات كاذبة أو محرجة باسمك</li>
+    <li>انتحال الشخصية والتسبب بمشاكل قانونية</li>
+    <li>التعرض للتنمر الإلكتروني أو الابتزاز</li>
+</ul>
+
+<div class="info-card story">
+    <div class="card-title">📖 قصة توضيحية: "يوم سيئ لأحمد"</div>
+    <p>أحمد طالب في الصف الثامن، اعتقد أن كلمة المرور الخاصة به "123456" كافية. في يوم من الأيام، استطاع أحد المخترقين تخمين كلمة المرور هذه، ودخل إلى حساب أحمد على منصة الألعاب. قام المخترق بسرقة كل النقاط الافتراضية التي جمعها أحمد لمدة عام، وأرسل رسائل سيئة إلى أصدقاء أحمد باسمه.</p>
+    <p>تعرض أحمد للمشاكل، وفقد أصدقاءه وقتها إلى أن اكتشفوا الحقيقة. <strong>لو كان أحمد يعرف أساسيات الأمن السيبراني، لكان اختار كلمة مرور أقوى ولم تحدث هذه المشكلة.</strong></p>
+</div>
+
+<div class="summary-box">
+    <h3>📌 ملخص المحور الأول - ما يجب تذكره</h3>
+    <ul>
+        <li>الأمن السيبراني = حماية أجهزتك وبياناتك من السرقة والتلف</li>
+        <li>كل شخص يستخدم الإنترنت يحتاج الأمن السيبراني - وليس الخبراء فقط</li>
+        <li>حسابك الرقمي مثل منزلك - يحتاج أقفال وحراسة</li>
+        <li>الوعي هو أقوى سلاح: فكر قبل أن تضغط</li>
+        <li>حماية جهازك مسؤولية تجاه نفسك وتجاه الآخرين</li>
+    </ul>
+</div>
+</div>
+    <div class="section" id="sec2"><div class="section-header">
+    <div class="section-badge" style="background:#fef2f2;color:#ea4335;">⚠️ المحور الثاني</div>
+    <h1 class="section-title">أنواع التهديدات الإلكترونية</h1>
+    <p class="section-subtitle">اعرف عدوك لتهزمه! تعرّف على أشهر أنواع الهجمات الإلكترونية وكيف تحمي نفسك منها</p>
+</div>
+
+<p>تخيل أنك تمشي في غابة جميلة مليئة بالأشجار والزهور. لكن في هذه الغابة يختبئ حيوانات مفترسة لا تراها بسهولة. عالم الإنترنت يشبه هذه الغابة تماماً: جميل ومفيد، لكنه يخفي تهديدات ومخاطر إلكترونية قد لا تلاحظها حتى فوات الأوان. في هذا المحور، سنتعرف على أشهر هذه التهديدات لنكون مستعدين لمواجهتها.</p>
+
+<h2>🦠 الفيروسات والبرمجيات الخبيثة (Malware)</h2>
+<p><strong>البرمجيات الخبيثة</strong> هي برامج صُممت خصيصاً لإلحاق الضرر بجهازك أو سرقة بياناتك دون علمك. كلمة Malware هي اختصار لـ Malicious Software أي "البرنامج الخبيث". وتأتي بأشكال متعددة:</p>
+
+<h3>🐞 الفيروسات (Viruses)</h3>
+<p>تماماً مثل الفيروس الذي يصيب الجسم البشري، فيروس الكمبيوتر ينتقل من جهاز لآخر ويتكاثر بنفسه. يلتصق بملف سليم ويبدأ بإتلاف الملفات الأخرى عند تشغيله. قد يبطئ جهازك أو يحذف ملفاتك أو يعطل برامجك بالكامل.</p>
+
+<h3>🔒 فيروس الفدية (Ransomware)</h3>
+<p>من أخطر أنواع البرمجيات الخبيثة! يقوم بتشفير جميع ملفاتك (صور، وثائق، فيديوهات) بحيث لا تستطيع فتحها، ثم يطلب منك دفع "فدية" مالية (عادة بعملة رقمية) مقابل فك التشفير. تخيل أن شخصاً أقفل غرفتك بقفل لا تملك مفتاحه وطلب منك المال لفتحه!</p>
+
+<h3>🎭 حصان طروادة (Trojan Horse)</h3>
+<p>اسمه مستوحى من القصة اليونانية الشهيرة. يبدو كبرنامج مفيد أو لعبة ممتعة، لكنه يخفي بداخله برنامجاً خبيثاً. بمجرد تثبيته، يفتح "باباً خلفياً" في جهازك يسمح للمخترقين بالدخول والتحكم فيه عن بُعد.</p>
+
+<h3>👁 برامج التجسس (Spyware)</h3>
+<p>تعمل بصمت تام في الخلفية دون أن تشعر بها. تراقب كل ما تفعله: المواقع التي تزورها، الرسائل التي تكتبها، وحتى كلمات المرور التي تدخلها. ترسل كل هذه المعلومات للمخترق بشكل سري، كأن شخصاً يقف خلفك ويراقب كل حركة تقوم بها.</p>
+
+<div class="info-card warning">
+    <div class="card-title">⚠️ كيف تصل البرمجيات الخبيثة لجهازك؟</div>
+    <ul class="custom-list danger">
+        <li>تحميل ملفات أو برامج من مواقع غير موثوقة</li>
+        <li>فتح مرفقات بريد إلكتروني من أشخاص مجهولين</li>
+        <li>الضغط على روابط مشبوهة في الرسائل أو وسائل التواصل</li>
+        <li>توصيل فلاش ميموري (USB) مصاب بالفيروسات</li>
+        <li>تثبيت تطبيقات من خارج المتاجر الرسمية (Google Play / App Store)</li>
+        <li>عدم تحديث نظام التشغيل والبرامج بانتظام</li>
+    </ul>
+</div>
+
+<div class="info-card story">
+    <div class="card-title">📖 قصة توضيحية: "لعبة مجانية مغرية"</div>
+    <p>سارة طالبة في الصف التاسع، رأت إعلاناً على الإنترنت عن لعبة مشهورة مجاناً بينما سعرها الأصلي مرتفع. فرحت وحمّلتها فوراً من موقع غير معروف. بعد التثبيت، لم تعمل اللعبة وظهرت رسالة غريبة على الشاشة: <strong>"جميع ملفاتك تم تشفيرها. ادفع 500 دولار خلال 48 ساعة لاستعادتها."</strong></p>
+    <p>فقدت سارة صورها وأبحاثها المدرسية وكل ملفاتها. ما حمّلته لم يكن لعبة بل كان <strong>فيروس فدية (Ransomware)</strong> متخفياً. لو كانت سارة تعلم أن العروض المجانية المبالغ فيها غالباً ما تكون فخاً، لما وقعت في هذا المأزق.</p>
+</div>
+
+<h2>🎣 التصيد الاحتيالي (Phishing)</h2>
+<p><strong>التصيد الاحتيالي</strong> يشبه الصياد الذي يضع طُعماً جذاباً على صنارته لخداع السمكة. المحتال الإلكتروني يرسل لك رسالة تبدو وكأنها من جهة موثوقة (بنك، شركة، مدرسة) لخداعك وجعلك تكشف عن معلوماتك الحساسة.</p>
+
+<h3>📩 أشكال التصيد الاحتيالي</h3>
+<ul class="custom-list danger">
+    <li><strong>بريد إلكتروني مزيف:</strong> رسالة تبدو من البنك تطلب تحديث بياناتك عبر رابط مزيف</li>
+    <li><strong>رسائل SMS احتيالية:</strong> رسالة نصية تخبرك بفوزك بجائزة وتطلب بياناتك الشخصية</li>
+    <li><strong>صفحات ويب مزورة:</strong> موقع يبدو مطابقاً لموقع شهير لكنه نسخة مزيفة لسرقة كلمات المرور</li>
+    <li><strong>مكالمات هاتفية:</strong> شخص يدّعي أنه من الدعم الفني ويطلب الوصول لجهازك</li>
+    <li><strong>رسائل وسائل التواصل:</strong> رسالة من "صديق" تطلب منك الضغط على رابط مشبوه</li>
+</ul>
+
+<h3>🚨 علامات تدل على رسالة تصيد</h3>
+<ul class="check-list">
+    <li>أخطاء إملائية ولغوية واضحة في الرسالة</li>
+    <li>عنوان البريد المرسل غريب أو لا يتطابق مع الجهة الرسمية</li>
+    <li>طلب معلومات شخصية أو مالية بشكل عاجل</li>
+    <li>تهديد بإغلاق حسابك إذا لم ترد فوراً</li>
+    <li>روابط مختصرة أو غريبة لا تبدو رسمية</li>
+    <li>عروض مغرية "فزت بجائزة!" بدون سبب</li>
+</ul>
+
+<h2>💻 الاختراق والقرصنة (Hacking)</h2>
+<p><strong>الاختراق</strong> هو الدخول غير المصرح به إلى أنظمة الكمبيوتر أو الشبكات أو الحسابات الشخصية. المخترق (Hacker) يستغل نقاط الضعف في الأنظمة أو الأشخاص للوصول إلى معلومات لا يُفترض أن يصل إليها.</p>
+
+<div class="comparison">
+    <div class="compare-card good">
+        <h4>🧡 القراصنة الأخلاقيون (White Hat)</h4>
+        <ul class="check-list">
+            <li>يعملون بإذن رسمي لاختبار أمان الأنظمة</li>
+            <li>يكتشفون الثغرات ويبلّغون عنها لإصلاحها</li>
+            <li>يساعدون الشركات على تقوية حمايتها</li>
+            <li>يعملون بشكل قانوني ويتقاضون رواتب مجزية</li>
+        </ul>
+    </div>
+    <div class="compare-card bad">
+        <h4>😈 القراصنة المجرمون (Black Hat)</h4>
+        <ul class="custom-list danger">
+            <li>يخترقون الأنظمة بدون إذن وبشكل غير قانوني</li>
+            <li>يسرقون البيانات والمعلومات الشخصية</li>
+            <li>يبتزون الضحايا ويطلبون فدية مالية</li>
+            <li>يتسببون في خسائر مالية وأضرار جسيمة</li>
+        </ul>
+    </div>
+</div>
+
+<h3>🔧 أساليب الاختراق الشائعة</h3>
+<ul class="num-list">
+    <li><strong>تخمين كلمات المرور (Brute Force):</strong> تجربة ملايين التركيبات حتى إيجاد كلمة المرور الصحيحة باستخدام برامج آلية</li>
+    <li><strong>استغلال الثغرات (Exploiting Vulnerabilities):</strong> البحث عن نقاط ضعف في البرامج القديمة غير المحدّثة والدخول من خلالها</li>
+    <li><strong>هجمات الشبكة (Network Attacks):</strong> اعتراض البيانات المرسلة عبر شبكات WiFi عامة غير مشفرة</li>
+    <li><strong>الهندسة الاجتماعية (Social Engineering):</strong> خداع الأشخاص نفسياً لجعلهم يكشفون عن معلوماتهم السرية</li>
+    <li><strong>البرمجيات الخبيثة (Malware):</strong> زرع فيروسات أو برامج تجسس في الجهاز للتحكم فيه عن بُعد</li>
+</ul>
+
+<h2>👤 سرقة الهوية (Identity Theft)</h2>
+<p><strong>سرقة الهوية</strong> تعني أن شخصاً ما يجمع معلوماتك الشخصية (اسمك، صورك، رقم هويتك، عنوانك) ويستخدمها لانتحال شخصيتك. قد يفتح حسابات باسمك، أو يرتكب جرائم بهويتك، أو يخدع أصدقاءك وعائلتك.</p>
+
+<div class="info-card success">
+    <div class="card-title">🛡️ كيف تحمي نفسك من سرقة الهوية؟</div>
+    <ul class="check-list">
+        <li>لا تشارك معلوماتك الشخصية (رقم الهوية، تاريخ الميلاد) على الإنترنت</li>
+        <li>راقب حساباتك بانتظام وتنبّه لأي نشاط غريب</li>
+        <li>استخدم كلمات مرور مختلفة وقوية لكل حساب</li>
+        <li>فعّل المصادقة الثنائية على جميع حساباتك</li>
+        <li>مزّق الأوراق التي تحتوي على معلوماتك الشخصية قبل رميها</li>
+        <li>لا ترد على رسائل تطلب معلوماتك الشخصية مهما بدت رسمية</li>
+    </ul>
+</div>
+
+<h2>😞 التنمر الإلكتروني (Cyberbullying)</h2>
+<p><strong>التنمر الإلكتروني</strong> هو استخدام التكنولوجيا لإيذاء شخص آخر نفسياً بشكل متعمد ومتكرر. وهو من أخطر التهديدات التي تواجه الطلاب لأنه يؤثر على صحتهم النفسية وأدائهم الدراسي.</p>
+
+<h3>أمثلة على التنمر الإلكتروني</h3>
+<ul class="custom-list danger">
+    <li>نشر شائعات أو أكاذيب عن شخص على وسائل التواصل</li>
+    <li>إرسال رسائل تهديد أو إهانة متكررة</li>
+    <li>نشر صور أو فيديوهات محرجة لشخص بدون إذنه</li>
+    <li>إنشاء حسابات مزيفة لانتحال شخصية الضحية والإساءة إليها</li>
+    <li>استبعاد شخص من مجموعات إلكترونية عمداً لإيذائه</li>
+    <li>التعليقات المسيئة والسخرية على منشورات الآخرين</li>
+</ul>
+
+<h3>💪 ماذا تفعل إذا تعرضت للتنمر الإلكتروني؟</h3>
+<ul class="num-list">
+    <li><strong>لا ترد على المتنمر:</strong> الرد يشجعه على الاستمرار. تجاهله هو أقوى سلاح</li>
+    <li><strong>احفظ الأدلة:</strong> التقط صوراً للشاشة (Screenshots) لكل رسالة أو تعليق مسيء كدليل</li>
+    <li><strong>حظر المتنمر:</strong> استخدم خاصية الحظر (Block) في التطبيق أو الموقع</li>
+    <li><strong>بلّغ المنصة:</strong> استخدم زر "الإبلاغ" (Report) في المنصة لتنبيه الإدارة</li>
+    <li><strong>أخبر شخصاً تثق به:</strong> تحدث مع أهلك أو معلمك أو المرشد المدرسي فوراً</li>
+    <li><strong>لا تلم نفسك:</strong> التنمر ليس خطأك أبداً. أنت الضحية وتستحق الدعم والمساعدة</li>
+</ul>
+
+<div class="info-card story">
+    <div class="card-title">📖 قصة توضيحية: "لينا والرسالة المخادعة"</div>
+    <p>تلقت لينا رسالة بريد إلكتروني تقول: <strong>"تهانينا! لقد فزتِ بهاتف iPhone جديد! اضغطي هنا لاستلام جائزتك."</strong> الرسالة كانت تحمل شعار شركة أبل وبدت رسمية جداً.</p>
+    <p>كادت لينا أن تضغط على الرابط، لكنها تذكرت ما تعلمته عن التصيد الاحتيالي. لاحظت أن عنوان البريد المرسل كان <span style="direction:ltr;display:inline-block;">apple-prize@freemail123.com</span> وليس عنواناً رسمياً من أبل. كما أنها لم تشارك في أي مسابقة أصلاً!</p>
+    <p>أخبرت لينا والدتها التي أكدت أنها رسالة تصيد. <strong>لو ضغطت لينا على الرابط، لكانت أدخلت بياناتها الشخصية في صفحة مزيفة وتمت سرقة حساباتها.</strong></p>
+</div>
+
+<table class="data-table">
+    <thead>
+        <tr>
+            <th>التهديد</th>
+            <th>التشبيه من الحياة</th>
+            <th>علامات الخطر</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>🦠 الفيروسات</td>
+            <td>فيروس الإنفلونزا ينتقل بين الناس</td>
+            <td>بطء الجهاز، ظهور ملفات غريبة، تعطل البرامج</td>
+        </tr>
+        <tr>
+            <td>🔒 فيروس الفدية</td>
+            <td>خاطف يحتجز ممتلكاتك ويطلب فدية</td>
+            <td>رسالة تشفير مفاجئة، عدم القدرة على فتح الملفات</td>
+        </tr>
+        <tr>
+            <td>🎭 حصان طروادة</td>
+            <td>هدية مفخخة تبدو جميلة من الخارج</td>
+            <td>برنامج مجاني مشبوه، صلاحيات غريبة عند التثبيت</td>
+        </tr>
+        <tr>
+            <td>👁 برامج التجسس</td>
+            <td>شخص يراقبك من خلف الستارة</td>
+            <td>استهلاك غير طبيعي للبطارية والبيانات</td>
+        </tr>
+        <tr>
+            <td>🎣 التصيد الاحتيالي</td>
+            <td>صياد يضع طُعماً مغرياً</td>
+            <td>رسائل عاجلة، روابط غريبة، طلب بيانات شخصية</td>
+        </tr>
+        <tr>
+            <td>💻 الاختراق</td>
+            <td>لص يكسر قفل المنزل</td>
+            <td>نشاط غريب في حساباتك، رسائل لم ترسلها</td>
+        </tr>
+        <tr>
+            <td>👤 سرقة الهوية</td>
+            <td>شخص يرتدي قناعاً بوجهك</td>
+            <td>حسابات جديدة باسمك، معاملات لم تقم بها</td>
+        </tr>
+        <tr>
+            <td>😞 التنمر الإلكتروني</td>
+            <td>شخص يضايقك في ساحة المدرسة لكن عبر الإنترنت</td>
+            <td>رسائل مهينة متكررة، نشر صور محرجة</td>
+        </tr>
+    </tbody>
+</table>
+
+<div class="summary-box">
+    <h3>📌 ملخص المحور الثاني - ما يجب تذكره</h3>
+    <ul>
+        <li>البرمجيات الخبيثة تأتي بأشكال متعددة: فيروسات، فدية، حصان طروادة، وبرامج تجسس</li>
+        <li>التصيد الاحتيالي يعتمد على خداعك لتكشف معلوماتك بنفسك - فكّر قبل أن تضغط</li>
+        <li>ليس كل المخترقين سيئين - هناك قراصنة أخلاقيون يحمون الأنظمة</li>
+        <li>سرقة الهوية خطر حقيقي - لا تشارك معلوماتك الشخصية مع الغرباء</li>
+        <li>التنمر الإلكتروني جريمة - لا تسكت عنه وأخبر شخصاً تثق به فوراً</li>
+        <li>الوعي بأنواع التهديدات هو خط الدفاع الأول - اعرف عدوك لتهزمه</li>
+    </ul>
+</div>
+</div>
+    <div class="section" id="sec3"><div class="section-header">
+    <div class="section-badge" style="background:#f0fdf4;color:#34a853;">🛡️ المحور الثالث</div>
+    <h1 class="section-title">كيف يحمي الناس أنفسهم؟</h1>
+    <p class="section-subtitle">أدوات وطرق عملية لبناء دفاعاتك الرقمية وحماية حساباتك وأجهزتك من المخاطر الإلكترونية</p>
+</div>
+
+<h2>🔐 كلمات المرور القوية</h2>
+<p>كلمة المرور هي خط الدفاع الأول لحماية حساباتك. تخيل أن كلمة المرور هي مفتاح منزلك الرقمي. هل تستخدم مفتاحاً بسيطاً يمكن لأي شخص نسخه، أم مفتاحاً معقداً لا يملكه سواك؟ الفرق بين كلمة مرور ضعيفة وقوية قد يكون الفرق بين حساب آمن وحساب مسروق.</p>
+
+<div class="comparison">
+    <div class="compare-card bad">
+        <h4>❌ كلمات مرور ضعيفة</h4>
+        <ul class="custom-list danger">
+            <li><strong>123456</strong> - أكثر كلمة مرور مخترقة في العالم</li>
+            <li><strong>password</strong> - يمكن تخمينها في أقل من ثانية</li>
+            <li><strong>اسمك + تاريخ ميلادك</strong> - معلومات متاحة على وسائل التواصل</li>
+            <li><strong>qwerty</strong> - تسلسل حروف واضح على لوحة المفاتيح</li>
+            <li><strong>اسم حيوانك الأليف</strong> - يمكن معرفته من منشوراتك</li>
+            <li><strong>رقم هاتفك</strong> - سهل التخمين لمن يعرفك</li>
+        </ul>
+    </div>
+    <div class="compare-card good">
+        <h4>✅ كلمات مرور قوية</h4>
+        <ul class="check-list">
+            <li><strong>Kh@lil_Y7b_Fl$teen!2025</strong> - طويلة ومعقدة</li>
+            <li><strong>M@drst1_J@mil@h#99</strong> - تجمع حروف وأرقام ورموز</li>
+            <li>أكثر من 12 حرفاً على الأقل</li>
+            <li>تحتوي أحرفاً كبيرة وصغيرة</li>
+            <li>تحتوي أرقاماً ورموزاً خاصة (!@#$%)</li>
+            <li>لا تحتوي معلومات شخصية معروفة</li>
+        </ul>
+    </div>
+</div>
+
+<div class="info-card tip">
+    <div class="card-title">💡 طريقة الجملة السرية (Passphrase)</div>
+    <p>بدلاً من محاولة تذكر كلمة مرور معقدة، استخدم <strong>جملة سرية</strong> يسهل تذكرها لكنها صعبة التخمين:</p>
+    <p>مثال: اختر جملة مثل <strong>"أحب أن ألعب كرة القدم يوم الجمعة"</strong></p>
+    <p>خذ الحرف الأول من كل كلمة وأضف رموزاً: <strong>A7b_KQ_y0m@Jm3!</strong></p>
+    <p>هذه كلمة مرور طويلة جداً وصعبة التخمين لكن سهلة التذكر بالنسبة لك!</p>
+</div>
+
+<h3>🗃 مديرو كلمات المرور (Password Managers)</h3>
+<p>إذا كان لديك عشرات الحسابات (بريد إلكتروني، ألعاب، وسائل تواصل، مدرسة...)، فمن المستحيل تذكر كلمة مرور مختلفة وقوية لكل حساب. هنا يأتي دور <strong>مدير كلمات المرور</strong>: برنامج آمن يحفظ جميع كلمات مرورك في خزنة مشفرة. أنت تحتاج فقط تذكر كلمة مرور رئيسية واحدة قوية لفتح الخزنة.</p>
+<p>من أشهر مديري كلمات المرور: <strong>Bitwarden</strong> (مجاني) و <strong>1Password</strong> و <strong>LastPass</strong>.</p>
+
+<div class="did-you-know">
+    <div class="title">💡 هل تعلم؟ - تأثير الدومينو</div>
+    <p>إذا استخدمت نفس كلمة المرور لجميع حساباتك، فإن اختراق حساب واحد يعني اختراق جميع حساباتك الأخرى! يسمى هذا <strong>"تأثير الدومينو"</strong>. المخترقون يعرفون أن معظم الناس يكررون كلمات المرور، لذلك أول ما يفعلونه بعد سرقة كلمة مرور واحدة هو تجربتها على باقي حساباتك.</p>
+</div>
+
+<h2>📱 المصادقة الثنائية (2FA - Two-Factor Authentication)</h2>
+<p>تخيل أن منزلك له بابان: الباب الأول يُفتح بالمفتاح (كلمة المرور)، والباب الثاني لا يُفتح إلا ببصمة إصبعك أو رمز خاص يتغير كل 30 ثانية. حتى لو سرق أحدهم مفتاحك، لن يستطيع تجاوز الباب الثاني!</p>
+
+<p>هذا بالضبط ما تفعله <strong>المصادقة الثنائية</strong>. تضيف طبقة حماية إضافية فوق كلمة المرور. حتى لو عرف المخترق كلمة مرورك، لن يستطيع الدخول بدون العامل الثاني.</p>
+
+<h3>العاملان في المصادقة الثنائية</h3>
+<div class="icon-grid">
+    <div class="icon-card">
+        <div class="emoji">🔑</div>
+        <div class="label">العامل الأول</div>
+        <div class="desc">شيء تعرفه: كلمة المرور أو رمز PIN</div>
+    </div>
+    <div class="icon-card">
+        <div class="emoji">📱</div>
+        <div class="label">العامل الثاني</div>
+        <div class="desc">شيء تملكه: هاتفك (رمز SMS أو تطبيق Authenticator)</div>
+    </div>
+    <div class="icon-card">
+        <div class="emoji">😎</div>
+        <div class="label">أو عامل بيومتري</div>
+        <div class="desc">شيء أنت عليه: بصمة الإصبع أو بصمة الوجه</div>
+    </div>
+</div>
+
+<div class="info-card highlight">
+    <div class="card-title">🔐 كيف تفعّل المصادقة الثنائية؟</div>
+    <ul class="num-list">
+        <li>ادخل إلى <strong>إعدادات الأمان</strong> في حسابك (Google, Instagram, etc.)</li>
+        <li>ابحث عن خيار <strong>"المصادقة الثنائية"</strong> أو <strong>"التحقق بخطوتين"</strong></li>
+        <li>اختر طريقة التحقق: <strong>رسالة SMS</strong> أو <strong>تطبيق Authenticator</strong> (الأفضل)</li>
+        <li>اتبع التعليمات لربط هاتفك بالحساب</li>
+        <li>احفظ <strong>رموز الاسترداد</strong> في مكان آمن (تُستخدم إذا فقدت هاتفك)</li>
+    </ul>
+</div>
+
+<h2>🔄 تحديثات البرامج</h2>
+<p>هل سبق أن تجاهلت إشعار التحديث على هاتفك أو كمبيوترك؟ كثير منا يفعل ذلك! لكن التحديثات ليست مجرد ميزات جديدة، بل هي في كثير من الأحيان <strong>إصلاحات أمنية</strong> لثغرات اكتشفها الخبراء.</p>
+
+<div class="info-card highlight">
+    <div class="card-title">🏗 تشبيه: إصلاح الثقوب في الجدران</div>
+    <p>تخيل أن جدران منزلك بها ثقوب صغيرة. كل ثقب يمثل ثغرة أمنية يمكن للمخترقين الدخول منها. <strong>التحديثات هي مثل عامل الصيانة</strong> الذي يأتي ليسد هذه الثقوب ويقوّي الجدران. كلما تأخرت في التحديث، زاد عدد الثقوب المفتوحة التي يمكن للمخترقين استغلالها.</p>
+</div>
+
+<ul class="check-list">
+    <li>فعّل التحديثات التلقائية لنظام التشغيل (Windows, macOS, Android, iOS)</li>
+    <li>حدّث التطبيقات ومتصفح الإنترنت بانتظام</li>
+    <li>حدّث برنامج مكافحة الفيروسات يومياً</li>
+    <li>لا تؤجل التحديثات الأمنية المهمة أبداً</li>
+    <li>احذف التطبيقات التي لم تعد تستخدمها</li>
+</ul>
+
+<h2>📶 الشبكات الآمنة</h2>
+<p>ليست كل شبكات الإنترنت (WiFi) متساوية في الأمان. شبكة منزلك محمية بكلمة مرور ومشفرة، لكن شبكة المقهى أو المول المفتوحة قد تكون فخاً!</p>
+
+<table class="data-table">
+    <thead>
+        <tr>
+            <th>المقارنة</th>
+            <th>🏠 شبكة المنزل (WiFi خاصة)</th>
+            <th>☕ شبكة عامة (مقهى / مول)</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>التشفير</td>
+            <td>مشفرة بكلمة مرور (WPA2/WPA3)</td>
+            <td>غالباً غير مشفرة أو بتشفير ضعيف</td>
+        </tr>
+        <tr>
+            <td>من يراقب؟</td>
+            <td>أنت وعائلتك فقط</td>
+            <td>أي شخص متصل بنفس الشبكة</td>
+        </tr>
+        <tr>
+            <td>خطر الاعتراض</td>
+            <td>منخفض جداً</td>
+            <td>مرتفع - يمكن اعتراض بياناتك بسهولة</td>
+        </tr>
+        <tr>
+            <td>مناسب لـ</td>
+            <td>كل الأنشطة بما فيها البنك والتسوق</td>
+            <td>تصفح عام فقط - لا معاملات حساسة</td>
+        </tr>
+        <tr>
+            <td>شبكات مزيفة</td>
+            <td>لا خطر</td>
+            <td>قد تكون الشبكة مزيفة أنشأها مخترق</td>
+        </tr>
+    </tbody>
+</table>
+
+<div class="info-card warning">
+    <div class="card-title">⚠️ قواعد استخدام الشبكات العامة</div>
+    <ul class="custom-list danger">
+        <li><strong>لا تدخل</strong> إلى حسابك البنكي أو تقوم بعمليات شراء عبر شبكة عامة</li>
+        <li><strong>لا تُدخل</strong> كلمات المرور لحساباتك المهمة على شبكة مفتوحة</li>
+        <li><strong>استخدم VPN</strong> (شبكة افتراضية خاصة) إذا اضطررت لاستخدام شبكة عامة</li>
+        <li><strong>تأكد</strong> من اسم الشبكة الصحيح مع الموظفين قبل الاتصال</li>
+        <li><strong>أوقف</strong> مشاركة الملفات والبلوتوث أثناء الاتصال بشبكة عامة</li>
+        <li><strong>انسَ</strong> الشبكة العامة من جهازك بعد الانتهاء من استخدامها</li>
+    </ul>
+</div>
+
+<h2>💾 النسخ الاحتياطي للبيانات</h2>
+<p>تخيل أنك تملك مفتاحاً احتياطياً لمنزلك مخبأ في مكان آمن. إذا فقدت المفتاح الأصلي، لديك بديل جاهز. <strong>النسخ الاحتياطي</strong> يعمل بنفس الطريقة: نسخة إضافية من ملفاتك المهمة محفوظة في مكان آخر آمن. إذا حُذفت ملفاتك أو تعطل جهازك أو أصابك فيروس فدية، تستطيع استعادة كل شيء!</p>
+
+<h3>طرق النسخ الاحتياطي</h3>
+<div class="icon-grid">
+    <div class="icon-card">
+        <div class="emoji">☁️</div>
+        <div class="label">التخزين السحابي</div>
+        <div class="desc">Google Drive, OneDrive, iCloud - متاح من أي مكان</div>
+    </div>
+    <div class="icon-card">
+        <div class="emoji">🗃</div>
+        <div class="label">قرص صلب خارجي</div>
+        <div class="desc">External Hard Drive - سعة كبيرة وموثوق</div>
+    </div>
+    <div class="icon-card">
+        <div class="emoji">💾</div>
+        <div class="label">فلاش ميموري</div>
+        <div class="desc">USB Flash Drive - صغير وسهل الحمل</div>
+    </div>
+</div>
+
+<div class="info-card tip">
+    <div class="card-title">💡 قاعدة 3-2-1 للنسخ الاحتياطي</div>
+    <p>هذه القاعدة الذهبية التي يستخدمها خبراء الأمن السيبراني:</p>
+    <ul class="num-list">
+        <li><strong>3 نسخ</strong> من بياناتك المهمة على الأقل (النسخة الأصلية + نسختان احتياطيتان)</li>
+        <li><strong>2 نوع مختلف</strong> من وسائل التخزين (مثلاً: قرص صلب خارجي + تخزين سحابي)</li>
+        <li><strong>1 نسخة خارجية</strong> في مكان مختلف عن مكان جهازك (مثلاً: التخزين السحابي)</li>
+    </ul>
+</div>
+
+<div class="info-card story">
+    <div class="card-title">📖 قصة توضيحية: "الحمد لله أني عملت نسخاً احتياطياً"</div>
+    <p>ليلى طالبة جامعية كانت تعمل على مشروع تخرجها لمدة 6 أشهر. في يوم من الأيام، سكبت الماء على اللابتوب بالخطأ فتعطل القرص الصلب بالكامل. ذهبت لمحل الصيانة فأخبروها أن البيانات لا يمكن استرجاعها.</p>
+    <p>لكن ليلى لم تقلق! كانت قد تعلمت أهمية النسخ الاحتياطي وكانت تحفظ نسخة من مشروعها على <strong>Google Drive</strong> كل أسبوع، ونسخة أخرى على <strong>فلاش ميموري</strong>. اشترت لابتوباً جديداً واستعادت كل ملفاتها في دقائق.</p>
+    <p><strong>زميلتها مريم لم تكن محظوظة بنفس القدر - فقدت بحثها بالكامل لأنها لم تعمل نسخاً احتياطياً واضطرت للبدء من الصفر!</strong></p>
+</div>
+
+<div class="summary-box">
+    <h3>📌 ملخص المحور الثالث - ما يجب تذكره</h3>
+    <ul>
+        <li>كلمة المرور القوية طويلة ومعقدة وفريدة لكل حساب - استخدم طريقة الجملة السرية</li>
+        <li>المصادقة الثنائية (2FA) تضيف باباً ثانياً للحماية - فعّلها على جميع حساباتك</li>
+        <li>التحديثات تسد الثغرات الأمنية - لا تتجاهل إشعارات التحديث أبداً</li>
+        <li>الشبكات العامة غير آمنة - لا تدخل حساباتك المهمة عبرها</li>
+        <li>النسخ الاحتياطي ينقذك عند الكوارث - طبّق قاعدة 3-2-1</li>
+        <li>مدير كلمات المرور يسهّل حياتك ويحمي حساباتك</li>
+    </ul>
+</div>
+</div>
+    <div class="section" id="sec4"><div class="section-header">
+    <div class="section-badge" style="background:#faf5ff;color:#7c3aed;">👁 المحور الرابع</div>
+    <h1 class="section-title">الخصوصية على الإنترنت</h1>
+    <p class="section-subtitle">بياناتك الشخصية هي ذهبك الرقمي - تعلّم كيف تحميها من الاستغلال والسرقة</p>
+</div>
+
+<h2>📄 ما هي البيانات الشخصية؟</h2>
+<p><strong>البيانات الشخصية</strong> هي أي معلومة يمكن أن تُستخدم لتحديد هويتك أو الوصول إليك. قد تبدو بعض هذه المعلومات بسيطة وغير مهمة، لكن عندما يجمعها شخص سيء معاً، يمكنه رسم صورة كاملة عنك واستغلالها ضدك.</p>
+
+<div class="icon-grid">
+    <div class="icon-card">
+        <div class="emoji">👤</div>
+        <div class="label">الاسم الكامل</div>
+        <div class="desc">اسمك الحقيقي الذي يحدد هويتك</div>
+    </div>
+    <div class="icon-card">
+        <div class="emoji">🎂</div>
+        <div class="label">تاريخ الميلاد</div>
+        <div class="desc">يُستخدم للتحقق من الهوية والاحتيال</div>
+    </div>
+    <div class="icon-card">
+        <div class="emoji">🏠</div>
+        <div class="label">العنوان</div>
+        <div class="desc">عنوان منزلك أو مدرستك الحقيقي</div>
+    </div>
+    <div class="icon-card">
+        <div class="emoji">📞</div>
+        <div class="label">رقم الهاتف</div>
+        <div class="desc">يمكن استخدامه للتصيد والإزعاج</div>
+    </div>
+    <div class="icon-card">
+        <div class="emoji">📷</div>
+        <div class="label">الصور الشخصية</div>
+        <div class="desc">قد تُستخدم في انتحال الشخصية</div>
+    </div>
+    <div class="icon-card">
+        <div class="emoji">📍</div>
+        <div class="label">الموقع الجغرافي</div>
+        <div class="desc">يكشف مكانك الحالي وتحركاتك</div>
+    </div>
+    <div class="icon-card">
+        <div class="emoji">🏫</div>
+        <div class="label">اسم المدرسة</div>
+        <div class="desc">يسهّل تتبعك والوصول إليك</div>
+    </div>
+    <div class="icon-card">
+        <div class="emoji">📧</div>
+        <div class="label">البريد الإلكتروني</div>
+        <div class="desc">بوابة لاختراق حساباتك المرتبطة</div>
+    </div>
+</div>
+
+<h2>🔍 كيف تُستخدم بياناتك؟</h2>
+<p>ليس كل استخدام لبياناتك سيئاً. الشركات والمواقع تجمع بيانات المستخدمين لأسباب مختلفة، بعضها مفيد لك وبعضها قد يكون ضاراً. الفرق يكمن في <strong>الشفافية والموافقة</strong>.</p>
+
+<div class="comparison">
+    <div class="compare-card good">
+        <h4>✅ استخدام مشروع للبيانات</h4>
+        <ul class="check-list">
+            <li><strong>تحسين الخدمة:</strong> تخصيص المحتوى حسب اهتماماتك</li>
+            <li><strong>الأمان:</strong> إرسال تنبيه عند تسجيل دخول غريب</li>
+            <li><strong>التواصل:</strong> إبلاغك بتحديثات مهمة على حسابك</li>
+            <li><strong>الإحصائيات:</strong> فهم كيفية تحسين التطبيق للجميع</li>
+            <li><strong>خدمة العملاء:</strong> مساعدتك في حل المشاكل التقنية</li>
+        </ul>
+    </div>
+    <div class="compare-card bad">
+        <h4>❌ استخدام مشبوه أو ضار للبيانات</h4>
+        <ul class="custom-list danger">
+            <li><strong>بيع البيانات:</strong> بيع معلوماتك لشركات إعلانات بدون إذنك</li>
+            <li><strong>التتبع:</strong> مراقبة نشاطك عبر مواقع مختلفة لبناء ملف عنك</li>
+            <li><strong>الاحتيال:</strong> استخدام بياناتك لانتحال شخصيتك</li>
+            <li><strong>الابتزاز:</strong> تهديدك بنشر معلومات أو صور خاصة</li>
+            <li><strong>الاستهداف:</strong> إرسال إعلانات مضللة بناءً على نقاط ضعفك</li>
+        </ul>
+    </div>
+</div>
+
+<h2>🔒 إعدادات الخصوصية في وسائل التواصل الاجتماعي</h2>
+
+<div class="quote">
+    "الإنترنت لا ينسى أبداً. ما تنشره اليوم قد يبقى للأبد حتى لو حذفته - فقد يكون شخص آخر قد حفظ نسخة منه."
+</div>
+
+<p>معظم تطبيقات التواصل الاجتماعي تأتي بإعدادات خصوصية افتراضية <strong>مفتوحة</strong>، مما يعني أن معلوماتك متاحة للجميع. يجب أن تراجع هذه الإعدادات وتضبطها بنفسك.</p>
+
+<h3>🔧 إعدادات يجب مراجعتها فوراً</h3>
+<ul class="num-list">
+    <li><strong>من يرى منشوراتك:</strong> غيّر من "عام" إلى "الأصدقاء فقط" أو "خاص"</li>
+    <li><strong>من يستطيع إرسال طلب صداقة:</strong> حدد "أصدقاء الأصدقاء" بدلاً من "الجميع"</li>
+    <li><strong>معلومات الملف الشخصي:</strong> أخفِ رقم هاتفك وبريدك وتاريخ ميلادك عن الغرباء</li>
+    <li><strong>الموقع الجغرافي:</strong> أوقف مشاركة موقعك التلقائية في المنشورات والصور</li>
+    <li><strong>محركات البحث:</strong> امنع ظهور ملفك الشخصي في نتائج Google</li>
+    <li><strong>التطبيقات المرتبطة:</strong> راجع واحذف التطبيقات التي منحتها صلاحية الوصول لحسابك</li>
+    <li><strong>الإشارات والوسوم (Tags):</strong> فعّل خيار مراجعة الإشارات قبل ظهورها على صفحتك</li>
+    <li><strong>القصص (Stories):</strong> حدد من يمكنه رؤية قصصك ومن يمكنه الرد عليها</li>
+</ul>
+
+<h2>👀 ما الذي يجب وما لا يجب نشره</h2>
+
+<div class="comparison">
+    <div class="compare-card good">
+        <h4>✅ آمن للنشر</h4>
+        <ul class="check-list">
+            <li>صور عامة لا تكشف موقعك الدقيق</li>
+            <li>اهتماماتك وهواياتك العامة</li>
+            <li>آراؤك حول مواضيع عامة (بأدب واحترام)</li>
+            <li>إنجازاتك الدراسية والأنشطة المدرسية العامة</li>
+            <li>محتوى إبداعي (رسومات، كتابات، تصاميم)</li>
+        </ul>
+    </div>
+    <div class="compare-card bad">
+        <h4>❌ لا تنشر أبداً</h4>
+        <ul class="custom-list danger">
+            <li>عنوان منزلك أو مدرستك بالتحديد</li>
+            <li>رقم هاتفك أو رقم هوية والديك</li>
+            <li>صور جواز السفر أو بطاقة الهوية أو الوثائق الرسمية</li>
+            <li>جدولك اليومي المفصل (متى تكون في المنزل ومتى تغادر)</li>
+            <li>صور تكشف معلومات حساسة في الخلفية (أرقام لوحات سيارات، عناوين)</li>
+            <li>خطط السفر قبل الرحلة (يعرف اللصوص أن المنزل فارغ)</li>
+            <li>معلومات مالية عن عائلتك</li>
+        </ul>
+    </div>
+</div>
+
+<h3>👁 البصمة الرقمية (Digital Footprint)</h3>
+<p>كل نشاط تقوم به على الإنترنت يترك أثراً، تماماً مثل آثار أقدامك على الرمال. هذا الأثر يسمى <strong>البصمة الرقمية</strong>. ينقسم إلى نوعين:</p>
+<ul class="custom-list purple">
+    <li><strong>البصمة النشطة:</strong> المعلومات التي تنشرها بنفسك عمداً (منشورات، تعليقات، صور، تغريدات)</li>
+    <li><strong>البصمة السلبية:</strong> المعلومات التي تُجمع عنك تلقائياً دون أن تدرك (سجل التصفح، موقعك، الكوكيز، عمليات البحث)</li>
+</ul>
+<p>بصمتك الرقمية تبقى موجودة لسنوات طويلة وقد تؤثر على مستقبلك. كثير من الجامعات وأصحاب العمل يبحثون عن المتقدمين على الإنترنت. <strong>منشور واحد غير لائق قد يكلفك فرصة عمل أو قبول جامعي!</strong></p>
+
+<div class="did-you-know">
+    <div class="title">💡 هل تعلم؟</div>
+    <p>بحسب الدراسات، <strong>70% من مسؤولي التوظيف</strong> يبحثون عن المتقدمين على وسائل التواصل الاجتماعي قبل اتخاذ قرار التوظيف. و<strong>54% منهم</strong> رفضوا مرشحين بسبب محتوى غير لائق وجدوه على حساباتهم!</p>
+</div>
+
+<div class="info-card story">
+    <div class="card-title">📖 قصة توضيحية: "منشور كلّف مها الكثير"</div>
+    <p>مها طالبة متفوقة تقدمت لبرنامج منحة دراسية مرموق في الخارج. اجتازت جميع المقابلات بتفوق وكانت على وشك القبول. لكن لجنة القبول بحثت عن اسمها على الإنترنت ووجدت منشورات قديمة على حسابها تحتوي على <strong>سخرية من زملائها وتعليقات مسيئة</strong> كانت قد كتبتها قبل سنتين ونسيت أمرها.</p>
+    <p>رُفضت مها من المنحة رغم تفوقها الأكاديمي. البصمة الرقمية لم تنسَ ما كتبته، حتى لو نسيته هي.</p>
+    <p><strong>الدرس: فكّر جيداً قبل أن تنشر أي شيء. اسأل نفسك: هل أقبل أن يراه أهلي ومعلمي بعد 5 سنوات؟</strong></p>
+</div>
+
+<div class="summary-box">
+    <h3>📌 ملخص المحور الرابع - ما يجب تذكره</h3>
+    <ul>
+        <li>بياناتك الشخصية ثمينة كالذهب - لا تشاركها مع أي شخص أو موقع بدون سبب وجيه</li>
+        <li>راجع إعدادات الخصوصية في جميع حساباتك واجعلها أكثر تقييداً</li>
+        <li>الإنترنت لا ينسى - فكّر مرتين قبل أن تنشر أي شيء</li>
+        <li>بصمتك الرقمية قد تؤثر على مستقبلك الدراسي والمهني</li>
+        <li>لا تنشر معلومات تكشف موقعك أو هويتك أو جدولك اليومي</li>
+        <li>أوقف مشاركة الموقع الجغرافي التلقائية في تطبيقاتك</li>
+    </ul>
+</div>
+</div>
+    <div class="section" id="sec5"><div class="section-header">
+    <div class="section-badge" style="background:#ecfdf5;color:#0d9488;">🌐 المحور الخامس</div>
+    <h1 class="section-title">الأمان أثناء التصفح</h1>
+    <p class="section-subtitle">تعلّم الفرق بين HTTP و HTTPS وكيف تميز المواقع الموثوقة من المزيفة لتتصفح بأمان</p>
+</div>
+
+<h2>🔒 الفرق بين HTTP و HTTPS</h2>
+<p>عندما تزور أي موقع إلكتروني، تلاحظ في شريط العنوان أن الرابط يبدأ إما بـ <strong>http://</strong> أو <strong>https://</strong>. هذا الحرف الإضافي <strong>"S"</strong> يعني <strong>Secure (آمن)</strong>، وهو يُحدث فرقاً كبيراً في مستوى حماية بياناتك.</p>
+
+<table class="data-table">
+    <thead>
+        <tr>
+            <th>المقارنة</th>
+            <th>🔓 HTTP</th>
+            <th>🔒 HTTPS</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>الاسم الكامل</td>
+            <td>HyperText Transfer Protocol</td>
+            <td>HyperText Transfer Protocol <strong>Secure</strong></td>
+        </tr>
+        <tr>
+            <td>التشفير</td>
+            <td>❌ غير مشفر - البيانات ترسل كنص واضح</td>
+            <td>✅ مشفر بشهادة SSL/TLS - البيانات مشفرة</td>
+        </tr>
+        <tr>
+            <td>الأمان</td>
+            <td>❌ يمكن لأي شخص اعتراض بياناتك وقراءتها</td>
+            <td>✅ حتى لو اعترض أحد البيانات، لن يفهمها</td>
+        </tr>
+        <tr>
+            <td>رمز القفل</td>
+            <td>❌ لا يظهر رمز القفل في المتصفح</td>
+            <td>✅ يظهر رمز القفل 🔒 بجانب العنوان</td>
+        </tr>
+        <tr>
+            <td>الاستخدام</td>
+            <td>مواقع عامة لا تتطلب بيانات شخصية</td>
+            <td>كل المواقع التي تتطلب تسجيل دخول أو بيانات</td>
+        </tr>
+        <tr>
+            <td>الثقة</td>
+            <td>⚠️ لا تثق بإدخال أي بيانات شخصية</td>
+            <td>✅ أكثر أماناً للمعاملات والبيانات الحساسة</td>
+        </tr>
+    </tbody>
+</table>
+
+<div class="info-card highlight">
+    <div class="card-title">💌 تشبيه: بطاقة بريدية مقابل ظرف مغلق</div>
+    <p>عندما ترسل بياناتك عبر <strong>HTTP</strong>، الأمر يشبه كتابة رسالة على <strong>بطاقة بريدية مكشوفة</strong>: أي شخص يمر بها يستطيع قراءتها. أما <strong>HTTPS</strong> فيشبه وضع الرسالة في <strong>صندوق مقفل بقفل خاص</strong>: حتى لو أمسك شخص بالصندوق، لن يستطيع فتحه وقراءة محتواه لأنه لا يملك المفتاح.</p>
+</div>
+
+<div class="info-card warning">
+    <div class="card-title">⚠️ القاعدة الذهبية</div>
+    <p><strong>لا تُدخل أبداً كلمات المرور أو بيانات بطاقتك المصرفية أو أي معلومات شخصية في موقع يبدأ بـ http:// فقط (بدون S).</strong></p>
+    <p>تأكد دائماً من وجود رمز القفل 🔒 في شريط العنوان وأن الرابط يبدأ بـ <strong>https://</strong> قبل إدخال أي بيانات حساسة.</p>
+    <p>لكن انتبه! وجود HTTPS لا يعني بالضرورة أن الموقع صادق - فقد يكون موقع تصيد مع HTTPS. تحقق أيضاً من اسم الموقع بعناية.</p>
+</div>
+
+<h2>🔍 كيف تعرف أن الموقع موثوق؟</h2>
+<p>ليس كل موقع على الإنترنت آمن أو صادق. هناك ملايين المواقع المزيفة التي صُممت لخداعك وسرقة بياناتك. إليك العلامات التي تساعدك على التمييز:</p>
+
+<h3>✅ علامات الموقع الموثوق</h3>
+<ul class="num-list">
+    <li><strong>رمز القفل و HTTPS:</strong> تأكد من وجود 🔒 في شريط العنوان وأن الرابط يبدأ بـ https:// - هذا يعني أن الاتصال مشفر</li>
+    <li><strong>اسم النطاق (Domain) صحيح:</strong> تحقق من هجاء اسم الموقع بدقة. المواقع المزيفة تستخدم أسماء مشابهة مثل <span style="direction:ltr;display:inline-block;">go0gle.com</span> بدلاً من <span style="direction:ltr;display:inline-block;">google.com</span> أو <span style="direction:ltr;display:inline-block;">faceb00k.com</span> بدلاً من <span style="direction:ltr;display:inline-block;">facebook.com</span></li>
+    <li><strong>معلومات الاتصال واضحة:</strong> الموقع الموثوق يوفر صفحة "من نحن" و"اتصل بنا" مع عنوان حقيقي ورقم هاتف ووسائل تواصل</li>
+    <li><strong>سياسة الخصوصية:</strong> المواقع الجادة لديها صفحة سياسة خصوصية تشرح كيف تتعامل مع بياناتك</li>
+    <li><strong>تصميم احترافي وخالٍ من الأخطاء:</strong> المواقع المزيفة غالباً ما تحتوي على أخطاء إملائية وتصميم رديء وصور منخفضة الجودة وروابط معطلة</li>
+</ul>
+
+<div class="info-card tip">
+    <div class="card-title">💡 نصيحة: كيف تتحقق من موقع لا تعرفه</div>
+    <ul class="check-list">
+        <li>ابحث عن اسم الموقع في Google مع كلمة <strong>"احتيال"</strong> أو <strong>"scam"</strong></li>
+        <li>استخدم أدوات فحص المواقع مثل <strong>VirusTotal.com</strong> أو <strong>Google Safe Browsing</strong></li>
+        <li>اقرأ تقييمات المستخدمين الآخرين عن الموقع</li>
+        <li>تحقق من عمر الموقع: المواقع الجديدة جداً قد تكون مشبوهة</li>
+        <li>لا تثق بموقع يعرض عروضاً خيالية (هاتف iPhone بـ 10 دولار مثلاً!)</li>
+    </ul>
+</div>
+
+<h2>🔗 خطر التطبيقات والروابط المجهولة</h2>
+
+<h3>🔗 الروابط المشبوهة</h3>
+<p>الروابط الخبيثة هي أحد أكثر أدوات المخترقين شيوعاً. رابط واحد قد يقودك إلى موقع مزيف، أو يحمّل فيروساً على جهازك، أو يسرق بيانات تسجيل الدخول.</p>
+<ul class="custom-list danger">
+    <li><strong>الروابط المختصرة</strong> (مثل bit.ly أو tinyurl) قد تخفي العنوان الحقيقي للموقع الخبيث</li>
+    <li><strong>الروابط في الرسائل العاجلة</strong> التي تقول "اضغط الآن قبل فوات الأوان!"</li>
+    <li><strong>الروابط في التعليقات</strong> على وسائل التواصل من حسابات غريبة</li>
+    <li><strong>الروابط في رسائل البريد</strong> من مرسلين لا تعرفهم</li>
+</ul>
+
+<h3>📱 التطبيقات المشبوهة</h3>
+<p>ليس كل تطبيق في المتاجر آمن، وتطبيقات خارج المتاجر الرسمية أخطر بكثير.</p>
+<ul class="custom-list danger">
+    <li>لا تحمّل تطبيقات من خارج <strong>Google Play</strong> أو <strong>App Store</strong></li>
+    <li>تحقق من <strong>عدد التحميلات والتقييمات</strong> قبل تثبيت أي تطبيق</li>
+    <li>اقرأ <strong>التعليقات السلبية</strong> بعناية - قد تكشف عن مشاكل أمنية</li>
+    <li>تحقق من <strong>اسم المطور</strong> - هل هو معروف وموثوق؟</li>
+</ul>
+
+<h3>🔐 الصلاحيات (Permissions)</h3>
+<p>عند تثبيت تطبيق، يطلب منك صلاحيات معينة. اسأل نفسك: <strong>هل يحتاج هذا التطبيق فعلاً لهذه الصلاحية؟</strong></p>
+<ul class="custom-list danger">
+    <li>لماذا يطلب تطبيق <strong>الآلة الحاسبة</strong> الوصول إلى <strong>الكاميرا</strong>؟ 🚨</li>
+    <li>لماذا تطلب <strong>لعبة بسيطة</strong> الوصول إلى <strong>جهات الاتصال والرسائل</strong>؟ 🚨</li>
+    <li>لماذا يطلب تطبيق <strong>تعديل الصور</strong> الوصول إلى <strong>الميكروفون والموقع</strong>؟ 🚨</li>
+</ul>
+
+<div class="info-card highlight">
+    <div class="card-title">🔧 كيف تتحكم بالصلاحيات</div>
+    <ul class="check-list">
+        <li>في <strong>Android:</strong> الإعدادات → التطبيقات → أذونات التطبيقات</li>
+        <li>في <strong>iPhone:</strong> الإعدادات → الخصوصية والأمان → تتبع التطبيقات</li>
+        <li>راجع صلاحيات كل تطبيق بشكل دوري</li>
+        <li>أزل الصلاحيات غير الضرورية فوراً</li>
+        <li>اختر "السماح أثناء الاستخدام فقط" بدلاً من "السماح دائماً"</li>
+    </ul>
+</div>
+
+<div class="info-card story">
+    <div class="card-title">📖 قصة توضيحية: "يوسف والرابط الغريب"</div>
+    <p>كان يوسف يتصفح حسابه على إنستغرام عندما وصلته رسالة من حساب يحمل اسم صديقه خالد تقول: <strong>"شوف هالصورة المضحكة 😂 اضغط الرابط!"</strong> مع رابط غريب.</p>
+    <p>ضغط يوسف على الرابط فانتقل إلى صفحة تشبه صفحة تسجيل الدخول لإنستغرام. أدخل اسم المستخدم وكلمة المرور دون تفكير. لكن الصفحة كانت <strong>مزيفة تماماً!</strong></p>
+    <p>خلال دقائق، فقد يوسف السيطرة على حسابه. المخترق غيّر كلمة المرور والبريد الإلكتروني، وبدأ يرسل نفس الرسالة الخبيثة لجميع أصدقاء يوسف. حتى حساب صديقه خالد كان مخترقاً بنفس الطريقة!</p>
+    <p><strong>الدرس: لا تضغط على أي رابط مشبوه حتى لو جاء من صديق. تحقق مباشرة من الشخص عبر مكالمة أو رسالة أخرى. وتأكد دائماً من عنوان الموقع قبل إدخال أي بيانات.</strong></p>
+</div>
+
+<div class="summary-box">
+    <h3>📌 ملخص المحور الخامس - ما يجب تذكره</h3>
+    <ul>
+        <li>HTTPS = اتصال مشفر وآمن / HTTP = اتصال مكشوف وغير آمن</li>
+        <li>تأكد من رمز القفل 🔒 واسم الموقع الصحيح قبل إدخال أي بيانات</li>
+        <li>لا تُدخل كلمات المرور أو بيانات البطاقة في مواقع HTTP أبداً</li>
+        <li>تحقق من الموقع عبر 5 علامات: القفل، اسم النطاق، معلومات الاتصال، سياسة الخصوصية، والتصميم</li>
+        <li>لا تضغط على روابط مشبوهة حتى لو جاءت من صديق</li>
+        <li>حمّل التطبيقات فقط من المتاجر الرسمية وراجع صلاحياتها بعناية</li>
+    </ul>
+</div>
+</div>
+    <div class="section" id="sec6"><div class="section-header">
+    <div class="section-badge" style="background:#fce4ec;color:#c62828;">🎭 المحور السادس</div>
+    <h1 class="section-title">الهندسة الاجتماعية (Social Engineering)</h1>
+    <p class="section-subtitle">كيف يخدع المهاجمون الأشخاص دون استخدام أي تقنية، ولماذا يعتبر الإنسان الحلقة الأضعف في سلسلة الأمان</p>
+</div>
+
+<h2>ما هي الهندسة الاجتماعية؟</h2>
+<p><strong>الهندسة الاجتماعية</strong> هي فن التلاعب بالناس لإقناعهم بالكشف عن معلومات سرية أو القيام بأفعال تضرّهم، دون الحاجة لاختراق أي جهاز أو نظام. المهاجم هنا لا يستهدف الكمبيوتر، بل يستهدف <strong>العقل البشري</strong> مباشرة.</p>
+<p>الهندسة الاجتماعية تعتمد على استغلال مشاعر الإنسان الطبيعية مثل: الثقة، الخوف، الطمع، الاستعجال، والرغبة في المساعدة. المخادع يدرس ضحيته ويعرف نقاط ضعفها النفسية قبل أن يبدأ هجومه.</p>
+
+<div class="info-card highlight">
+    <div class="card-title">💡 تشبيه من الحياة اليومية</div>
+    <p>تخيّل شخصاً يرتدي زي شرطي أو طبيب ويطرق بابك. أنت ستفتح الباب وتثق به تلقائياً بسبب الزي الذي يرتديه، حتى لو لم تتحقق من هويته الحقيقية. هذا بالضبط ما يفعله المهندس الاجتماعي: يرتدي "قناعاً رقمياً" يجعلك تثق به، كأن يتظاهر بأنه موظف دعم فني، أو معلم، أو حتى صديقك.</p>
+    <p><strong>الفرق:</strong> في العالم الحقيقي يمكنك رؤية الشخص، لكن على الإنترنت يسهل جداً انتحال أي شخصية.</p>
+</div>
+
+<h2>أساليب الهندسة الاجتماعية</h2>
+<p>يستخدم المخادعون عدة أساليب للتلاعب بضحاياهم، وإليك أشهر أربعة منها:</p>
+
+<div class="icon-grid">
+    <div class="icon-card">
+        <div class="emoji">🕵</div>
+        <div class="label">انتحال الشخصية (Pretexting)</div>
+        <div class="desc">يتظاهر المهاجم بأنه شخص موثوق (معلم، موظف بنك، دعم فني) ويختلق قصة مقنعة ليحصل على معلوماتك. مثلاً: "أنا من قسم التقنية في المدرسة، أحتاج كلمة مرورك لإصلاح حسابك".</div>
+    </div>
+    <div class="icon-card">
+        <div class="emoji">🧲</div>
+        <div class="label">الإغراء (Baiting)</div>
+        <div class="desc">يترك المهاجم شيئاً مغرياً ليقع الضحية في الفخ. مثال حقيقي: ترك فلاش USB مكتوب عليه "صور سرية" في ساحة المدرسة، وعندما يوصله طالب فضولي بجهازه، يُصاب الجهاز ببرمجية خبيثة.</div>
+    </div>
+    <div class="icon-card">
+        <div class="emoji">😨</div>
+        <div class="label">التخويف (Fear)</div>
+        <div class="desc">يخلق المهاجم شعوراً بالذعر لإجبارك على التصرف بسرعة دون تفكير. مثال: "حسابك سيُحذف خلال ساعة! اضغط هنا فوراً لحمايته!" - فتضغط الرابط دون تحقق.</div>
+    </div>
+    <div class="icon-card">
+        <div class="emoji">🤑</div>
+        <div class="label">الطمع (Greed)</div>
+        <div class="desc">يعرض المهاجم جائزة وهمية أو فرصة لا تُقاوم. مثال: "مبروك! ربحت هاتف iPhone الجديد! أدخل بياناتك الآن لاستلام الجائزة!" - والحقيقة أنه فخ لسرقة معلوماتك.</div>
+    </div>
+</div>
+
+<h2>أمثلة واقعية مناسبة للطلاب</h2>
+
+<div class="info-card story">
+    <div class="card-title">📖 القصة الأولى: "رسالة من المديرة"</div>
+    <p>وصلت رسالة بريد إلكتروني لطالبة اسمها نور، تبدو وكأنها من مديرة المدرسة، تقول: "عزيزتي نور، نحتاج تحديث بياناتك في النظام المدرسي فوراً. الرجاء إدخال اسم المستخدم وكلمة المرور من خلال هذا الرابط خلال 24 ساعة، وإلا سيتم تعطيل حسابك."</p>
+    <p>نور كانت على وشك إدخال بياناتها، لكنها لاحظت أن عنوان البريد الإلكتروني ليس عنوان المدرسة الرسمي، وأن الرابط يبدأ بـ http وليس https. <strong>سألت معلمتها أولاً، فاكتشفت أنها رسالة احتيال!</strong></p>
+</div>
+
+<div class="info-card story">
+    <div class="card-title">📖 القصة الثانية: "صديقك في ورطة"</div>
+    <p>وصلت رسالة لسامي على تطبيق المراسلة من حساب صديقه يوسف تقول: "ساعدني بسرعة! أحتاج رمز التحقق اللي وصلك على رقمك، أرسله لي فوراً!"</p>
+    <p>سامي أرسل الرمز بحسن نية، ليكتشف بعدها أن حساب يوسف كان مخترقاً، وأن المخترق استخدم الرمز لسرقة حساب سامي نفسه! <strong>القاعدة: لا ترسل أي رمز تحقق لأي شخص مهما كان.</strong></p>
+</div>
+
+<div class="info-card story">
+    <div class="card-title">📖 القصة الثالثة: "خالد يكتشف المخادع"</div>
+    <p>اتصل شخص بخالد وقال: "أنا من شركة الألعاب، حسابك فيه مشكلة وسنعطيك 1000 عملة مجانية إذا أعطيتنا كلمة المرور لإصلاحه."</p>
+    <p>خالد تذكّر ما تعلّمه في حصة الأمن السيبراني: <strong>لا توجد شركة حقيقية تطلب كلمة مرورك!</strong> فرفض وأبلغ والديه. اكتشفوا لاحقاً أن نفس المخادع سرق حسابات عدة طلاب آخرين.</p>
+</div>
+
+<h2>كيف تكتشف محاولة الخداع؟</h2>
+<div class="info-card warning">
+    <div class="card-title">⚠️ علامات التحذير - قائمة الفحص</div>
+    <ul class="check-list">
+        <li>هل الرسالة تطلب معلومات شخصية أو كلمة مرور؟</li>
+        <li>هل فيها ضغط للتصرف بسرعة ("فوراً" أو "خلال ساعة")؟</li>
+        <li>هل تعِدك بجائزة أو هدية مجانية لم تشترك فيها؟</li>
+        <li>هل عنوان المُرسل غريب أو مختلف عن العنوان الرسمي؟</li>
+        <li>هل تحتوي على أخطاء لغوية أو إملائية كثيرة؟</li>
+        <li>هل تطلب منك الضغط على رابط أو تحميل ملف مرفق؟</li>
+        <li>هل تُخبرك بمشكلة لم تسمع عنها من قبل؟</li>
+    </ul>
+</div>
+
+<div class="quote">
+    💬 "لا يوجد مسؤول حقيقي - سواء معلم أو موظف بنك أو شركة ألعاب - سيطلب منك كلمة مرورك أبداً. إذا طلبها أحد، فهو بالتأكيد محتال."
+</div>
+
+<h3>ماذا تفعل إذا شككت؟</h3>
+<ol class="num-list">
+    <li><strong>توقف فوراً</strong> - لا تضغط على أي رابط ولا تُرسل أي معلومات</li>
+    <li><strong>تحقق من المصدر</strong> - تواصل مع الشخص أو الجهة من خلال طريقة أخرى معروفة (اتصل بالرقم الرسمي مثلاً)</li>
+    <li><strong>اسأل شخصاً تثق به</strong> - أخبر والديك أو معلمك بما حدث واطلب رأيهم</li>
+    <li><strong>لا تحذف الرسالة</strong> - احتفظ بها كدليل قد يفيد في التحقيق</li>
+    <li><strong>بلّغ عنها</strong> - أبلغ المدرسة أو الجهات المختصة إذا كانت محاولة احتيال واضحة</li>
+</ol>
+
+<div class="summary-box">
+    <h3>📌 ملخص المحور السادس - ما يجب تذكره</h3>
+    <ul>
+        <li>الهندسة الاجتماعية تستهدف العقل البشري وليس الأجهزة</li>
+        <li>أساليبها الأربعة: انتحال الشخصية، الإغراء، التخويف، والطمع</li>
+        <li>أي جهة رسمية لن تطلب كلمة مرورك أبداً</li>
+        <li>إذا شعرت بضغط للتصرف بسرعة، فهذا أول علامة تحذير</li>
+        <li>عند الشك: توقف، تحقق، واسأل شخصاً تثق به</li>
+        <li>لا ترسل رموز التحقق لأي شخص مهما كانت الأسباب</li>
+    </ul>
+</div>
+</div>
+    <div class="section" id="sec7"><div class="section-header">
+    <div class="section-badge" style="background:#e8eaf6;color:#283593;">⚖️ المحور السابع</div>
+    <h1 class="section-title">الجرائم الإلكترونية والقانون</h1>
+    <p class="section-subtitle">تعرّف على أنواع الجرائم الإلكترونية، والعقوبات القانونية، وكيف تبلّغ عنها لحماية نفسك ومجتمعك</p>
+</div>
+
+<h2>ما هي الجرائم الإلكترونية؟</h2>
+<p><strong>الجرائم الإلكترونية</strong> هي أي أفعال غير قانونية تُرتكب باستخدام الحاسوب أو الإنترنت أو الأجهزة الرقمية. قد تبدو بعض هذه الأفعال "بسيطة" أو "مزحة"، لكنها في الحقيقة جرائم يعاقب عليها القانون.</p>
+
+<table class="data-table">
+    <thead>
+        <tr>
+            <th>#</th>
+            <th>نوع الجريمة</th>
+            <th>الوصف</th>
+            <th>مثال</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>1</td>
+            <td>الاختراق (Hacking)</td>
+            <td>الدخول غير المصرح به لأنظمة أو حسابات الآخرين</td>
+            <td>اختراق حساب زميلك على وسائل التواصل</td>
+        </tr>
+        <tr>
+            <td>2</td>
+            <td>التنمر الإلكتروني</td>
+            <td>التحرش أو الإساءة أو التهديد عبر الإنترنت</td>
+            <td>نشر صور محرجة لزميل أو إرسال رسائل مسيئة</td>
+        </tr>
+        <tr>
+            <td>3</td>
+            <td>الاحتيال الإلكتروني</td>
+            <td>خداع الأشخاص للحصول على أموالهم أو معلوماتهم</td>
+            <td>إنشاء متجر وهمي لبيع منتجات غير موجودة</td>
+        </tr>
+        <tr>
+            <td>4</td>
+            <td>سرقة الهوية</td>
+            <td>انتحال شخصية شخص آخر على الإنترنت</td>
+            <td>إنشاء حساب مزيف باسم وصور شخص حقيقي</td>
+        </tr>
+        <tr>
+            <td>5</td>
+            <td>الابتزاز الإلكتروني</td>
+            <td>تهديد شخص بنشر معلوماته مقابل المال أو خدمات</td>
+            <td>تهديد زميل بنشر محادثاته الخاصة</td>
+        </tr>
+        <tr>
+            <td>6</td>
+            <td>نشر البرمجيات الخبيثة</td>
+            <td>إنشاء أو توزيع فيروسات وبرامج ضارة</td>
+            <td>إرسال ملف يحتوي فيروس لتخريب أجهزة الآخرين</td>
+        </tr>
+        <tr>
+            <td>7</td>
+            <td>انتهاك الخصوصية</td>
+            <td>التجسس على بيانات الآخرين أو نشرها دون إذن</td>
+            <td>تصوير شخص دون علمه ونشر الصور</td>
+        </tr>
+    </tbody>
+</table>
+
+<h2>الاختراق جريمة يعاقب عليها القانون</h2>
+<div class="info-card warning">
+    <div class="card-title">⚠️ تنبيه مهم للطلاب</div>
+    <p>كثير من الطلاب يظنون أن اختراق حساب زميل أو الدخول لشبكة المدرسة هو مجرد "مزحة" أو "تحدٍّ ممتع". لكن الحقيقة أن <strong>القانون لا يفرّق بين المخترق المحترف والطالب الفضولي</strong>. أي دخول غير مصرح به لحساب أو نظام شخص آخر هو جريمة، حتى لو لم تُسبب ضرراً ظاهراً.</p>
+    <p>حتى لو كان "صديقك لا يمانع"، فاختراق الحسابات يُعتبر جريمة قانونية. وحتى مشاركة أدوات الاختراق أو تعليم الآخرين كيفية الاختراق قد يعرّضك للمساءلة.</p>
+</div>
+
+<h3>القانون الفلسطيني</h3>
+<div class="info-card highlight">
+    <div class="card-title">📜 قرار بقانون رقم 10 لسنة 2018 بشأن الجرائم الإلكترونية</div>
+    <p>أصدرت فلسطين قانوناً خاصاً بالجرائم الإلكترونية ينص على عقوبات واضحة:</p>
+    <ul class="custom-list">
+        <li><strong>المادة 4 - الدخول غير المشروع:</strong> كل من دخل عمداً دون وجه حق بأي وسيلة موقعاً أو نظاماً أو شبكة إلكترونية أو وسيلة تقنية معلومات، يُعاقب بالحبس أو بغرامة مالية أو بكلتا العقوبتين. وتُشدد العقوبة إذا ترتّب على الدخول إلغاء أو حذف أو تعديل أو نسخ بيانات.</li>
+        <li><strong>المادة 22 - الابتزاز الإلكتروني:</strong> كل من استخدم الشبكة الإلكترونية أو وسيلة تقنية معلومات في تهديد شخص آخر أو ابتزازه لحمله على القيام بفعل أو الامتناع عنه، يُعاقب بالسجن أو بغرامة أو بكلتا العقوبتين.</li>
+    </ul>
+</div>
+
+<h2>كيف تبلّغ عن جريمة إلكترونية؟</h2>
+<p>إذا تعرّضت أنت أو أحد أفراد عائلتك لجريمة إلكترونية، فلا تسكت ولا تحاول حل الأمر بنفسك. اتّبع الخطوات التالية:</p>
+
+<ol class="num-list">
+    <li><strong>احتفظ بالأدلة</strong> - لا تحذف الرسائل أو الصور أو المحادثات، وخذ لقطات شاشة (Screenshots)</li>
+    <li><strong>أخبر شخصاً بالغاً تثق به</strong> - والدك، والدتك، أو معلمك</li>
+    <li><strong>لا تتواصل مع المجرم</strong> - لا تردّ على رسائله ولا تحاول تهديده</li>
+    <li><strong>بلّغ الجهات المختصة</strong> - استخدم قنوات الإبلاغ الرسمية في بلدك</li>
+    <li><strong>غيّر كلمات مرورك</strong> - إذا كانت حساباتك مخترقة، غيّر كلمات المرور فوراً</li>
+</ol>
+
+<div class="info-card tip">
+    <div class="card-title">📞 قنوات الإبلاغ عن الجرائم الإلكترونية</div>
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>الدولة</th>
+                <th>جهة الإبلاغ</th>
+                <th>رقم التواصل</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>🇵🇸 فلسطين</td>
+                <td>الشرطة - وحدة الجرائم الإلكترونية</td>
+                <td>100 أو 105</td>
+            </tr>
+            <tr>
+                <td>🇸🇦 السعودية</td>
+                <td>تطبيق كلنا أمن - هيئة الاتصالات</td>
+                <td>330330</td>
+            </tr>
+            <tr>
+                <td>🇦🇪 الإمارات</td>
+                <td>خدمة أمان - هيئة تنظيم الاتصالات</td>
+                <td>800 2626</td>
+            </tr>
+            <tr>
+                <td>🇪🇬 مصر</td>
+                <td>مباحث الإنترنت - وزارة الداخلية</td>
+                <td>108</td>
+            </tr>
+            <tr>
+                <td>🇯🇴 الأردن</td>
+                <td>وحدة مكافحة الجرائم الإلكترونية</td>
+                <td>196</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<h2>مسؤوليتك القانونية</h2>
+<p>كطالب، أنت مسؤول عن تصرفاتك على الإنترنت تماماً كما في الحياة الواقعية. إليك ما يجب أن تلتزم به:</p>
+
+<ul class="check-list">
+    <li>لا تدخل لحسابات أو أنظمة لا تملك إذناً بالدخول إليها</li>
+    <li>لا تنشر صوراً أو معلومات خاصة بالآخرين دون إذنهم</li>
+    <li>لا تتنمّر أو تُسيء لأي شخص عبر الإنترنت</li>
+    <li>لا تشارك أدوات اختراق أو تعلّم الآخرين طرق الاختراق لأغراض ضارة</li>
+    <li>لا تنشئ حسابات مزيفة بأسماء أشخاص آخرين</li>
+    <li>أبلغ عن أي جريمة إلكترونية تشهدها ولا تكن شريكاً بالصمت</li>
+    <li>احترم حقوق الملكية الفكرية ولا تسرق محتوى الآخرين</li>
+    <li>استخدم مهاراتك التقنية في الخير وليس في الأذى</li>
+</ul>
+
+<div class="summary-box">
+    <h3>📌 ملخص المحور السابع - ما يجب تذكره</h3>
+    <ul>
+        <li>الجرائم الإلكترونية حقيقية ولها عقوبات قانونية صارمة</li>
+        <li>الاختراق ليس "مزحة" - حتى لو كنت طالباً فضولياً</li>
+        <li>القانون الفلسطيني يعاقب على الدخول غير المشروع والابتزاز الإلكتروني</li>
+        <li>عند التعرض لجريمة: احتفظ بالأدلة، أخبر شخصاً بالغاً، وبلّغ الجهات المختصة</li>
+        <li>أنت مسؤول عن كل تصرفاتك على الإنترنت</li>
+        <li>استخدم مهاراتك التقنية لحماية الآخرين وليس لإيذائهم</li>
+    </ul>
+</div>
+</div>
+    <div class="section" id="sec8"><div class="section-header">
+    <div class="section-badge" style="background:#e0f2f1;color:#00695c;">🚀 المحور الثامن</div>
+    <h1 class="section-title">مستقبل الأمن السيبراني</h1>
+    <p class="section-subtitle">كيف يغيّر الذكاء الاصطناعي عالم الأمن السيبراني، وما هي الفرص الوظيفية التي تنتظرك في هذا المجال المتنامي</p>
+</div>
+
+<h2>الذكاء الاصطناعي والأمن السيبراني</h2>
+<p>الذكاء الاصطناعي (AI) أصبح جزءاً لا يتجزأ من عالم الأمن السيبراني. لكن هذه التقنية سلاح ذو حدّين: يمكن استخدامها للحماية ويمكن استخدامها للهجوم.</p>
+
+<div class="comparison">
+    <div class="compare-card good">
+        <div class="card-title">🛡️ الذكاء الاصطناعي الحامي</div>
+        <ul>
+            <li>كشف الهجمات والتهديدات تلقائياً قبل حدوثها</li>
+            <li>تحليل ملايين البيانات في ثوانٍ للعثور على أنماط مشبوهة</li>
+            <li>فلترة رسائل البريد الاحتيالي وحظرها</li>
+            <li>مراقبة الشبكات على مدار الساعة دون تعب</li>
+            <li>التعلم من الهجمات السابقة لمنع تكرارها</li>
+        </ul>
+    </div>
+    <div class="compare-card bad">
+        <div class="card-title">😈 الذكاء الاصطناعي المهدّد</div>
+        <ul>
+            <li>إنشاء رسائل تصيّد مقنعة جداً يصعب كشفها</li>
+            <li>تطوير برمجيات خبيثة تتكيّف وتتغير لتتجنب الكشف</li>
+            <li>التزييف العميق (Deepfake) لانتحال شخصيات حقيقية</li>
+            <li>كسر كلمات المرور بسرعة فائقة</li>
+            <li>شنّ هجمات آلية واسعة النطاق بدون تدخل بشري</li>
+        </ul>
+    </div>
+</div>
+
+<div class="info-card highlight">
+    <div class="card-title">💡 تشبيه مهم</div>
+    <p>الذكاء الاصطناعي مثل النار تماماً: يمكنك استخدامها للطبخ والتدفئة والإنارة (الاستخدام الإيجابي)، ويمكن أن تحرق منزلك إذا أُسيء استخدامها (الاستخدام السلبي). <strong>التقنية ليست خيّرة أو شريرة بذاتها، بل يعتمد الأمر على من يستخدمها وكيف.</strong></p>
+</div>
+
+<h3>التزييف العميق (Deepfake)</h3>
+<p><strong>التزييف العميق</strong> هو تقنية تستخدم الذكاء الاصطناعي لإنشاء فيديوهات أو صور أو أصوات مزيفة تبدو حقيقية تماماً. يمكنها جعل شخص يبدو وكأنه يقول أو يفعل أشياء لم يقلها أو يفعلها أبداً.</p>
+
+<div class="info-card warning">
+    <div class="card-title">⚠️ خطورة التزييف العميق</div>
+    <p>تخيّل أن شخصاً أنشأ فيديو مزيفاً لمعلمك وهو يقول أشياء لم يقلها أبداً! هذا ممكن تقنياً اليوم. لذلك عليك أن تكون حذراً وتتعلم كيف تكتشف المحتوى المزيف.</p>
+</div>
+
+<p><strong>كيف تكتشف التزييف العميق؟</strong></p>
+<ul class="custom-list purple">
+    <li>حركات الوجه غير طبيعية أو متصلّبة، خاصة حول العينين والفم</li>
+    <li>الإضاءة على الوجه لا تتطابق مع إضاءة الخلفية</li>
+    <li>رمش العينين قليل جداً أو غير طبيعي</li>
+    <li>الصوت لا يتزامن تماماً مع حركة الشفاه</li>
+    <li>تحقق دائماً من المصدر الأصلي للفيديو أو الصورة</li>
+</ul>
+
+<h2>فرص العمل</h2>
+<p>مجال الأمن السيبراني من أسرع المجالات نمواً في العالم. إليك بعض الوظائف المطلوبة بشدة:</p>
+
+<table class="data-table">
+    <thead>
+        <tr>
+            <th>الوظيفة</th>
+            <th>الوصف</th>
+            <th>المهارات المطلوبة</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>🛡️ محلل أمن سيبراني</td>
+            <td>مراقبة الشبكات وكشف التهديدات والاستجابة لها</td>
+            <td>تحليل البيانات، معرفة الشبكات، التفكير النقدي</td>
+        </tr>
+        <tr>
+            <td>🔎 مختبر اختراق (Penetration Tester)</td>
+            <td>محاولة اختراق الأنظمة بإذن لاكتشاف الثغرات قبل المخترقين</td>
+            <td>البرمجة، فهم الأنظمة، التفكير الإبداعي</td>
+        </tr>
+        <tr>
+            <td>🚧 مهندس أمن الشبكات</td>
+            <td>تصميم وبناء شبكات آمنة للشركات والمؤسسات</td>
+            <td>هندسة الشبكات، جدران الحماية، التشفير</td>
+        </tr>
+        <tr>
+            <td>🔬 محقق جرائم رقمية</td>
+            <td>التحقيق في الجرائم الإلكترونية وجمع الأدلة الرقمية</td>
+            <td>التحليل الجنائي، الانتباه للتفاصيل، المعرفة القانونية</td>
+        </tr>
+        <tr>
+            <td>📚 مستشار أمن معلومات</td>
+            <td>تقديم النصائح للشركات لتحسين أمنها وحماية بياناتها</td>
+            <td>التواصل، المعرفة الشاملة، حل المشكلات</td>
+        </tr>
+        <tr>
+            <td>🤖 خبير أمن الذكاء الاصطناعي</td>
+            <td>حماية أنظمة الذكاء الاصطناعي من الهجمات والتلاعب</td>
+            <td>تعلم الآلة، البرمجة المتقدمة، الرياضيات</td>
+        </tr>
+    </tbody>
+</table>
+
+<div class="did-you-know">
+    <div class="title">💡 هل تعلم؟</div>
+    <p>يُتوقع أن يصل عدد الوظائف الشاغرة في مجال الأمن السيبراني عالمياً إلى أكثر من 3.5 مليون وظيفة. هذا يعني أن تعلّمك لهذا المجال الآن يفتح لك أبواب مستقبل مهني واعد جداً!</p>
+</div>
+
+<h2>كيف تبدأ تعلم الأمن السيبراني كطالب؟</h2>
+<ol class="num-list">
+    <li><strong>ابدأ بالأساسيات</strong> - تعلّم كيف يعمل الكمبيوتر والإنترنت والشبكات. الفهم الأساسي هو اللبنة الأولى.</li>
+    <li><strong>تعلّم البرمجة</strong> - ابدأ بلغة Python فهي الأكثر استخداماً في الأمن السيبراني، ثم انتقل لتعلم أساسيات HTML و JavaScript.</li>
+    <li><strong>استخدم منصات التعلم المجانية</strong> - مثل Cyber Aces و TryHackMe و Hack The Box للمبتدئين.</li>
+    <li><strong>شارك في المسابقات</strong> - مسابقات CTF (Capture The Flag) هي طريقة ممتعة لتطبيق ما تعلمته في تحديات حقيقية.</li>
+    <li><strong>ابقَ على اطلاع</strong> - تابع أخبار الأمن السيبراني واقرأ عن أحدث الهجمات والتقنيات.</li>
+    <li><strong>احصل على شهادات معتمدة</strong> - عندما تكبر، يمكنك الحصول على شهادات مثل CompTIA Security+ و CEH كبداية مهنية.</li>
+</ol>
+
+<h3>مهارات مهمة للنجاح</h3>
+<div class="icon-grid">
+    <div class="icon-card">
+        <div class="emoji">🧠</div>
+        <div class="label">التفكير المنطقي</div>
+        <div class="desc">القدرة على تحليل المشكلات وربط الأسباب بالنتائج بشكل منظم ومتسلسل</div>
+    </div>
+    <div class="icon-card">
+        <div class="emoji">😁</div>
+        <div class="label">حل المشكلات</div>
+        <div class="desc">المثابرة في البحث عن حلول إبداعية للتحديات التقنية المعقدة</div>
+    </div>
+    <div class="icon-card">
+        <div class="emoji">⏳</div>
+        <div class="label">الصبر والمثابرة</div>
+        <div class="desc">الأمن السيبراني يتطلب ساعات من التحليل والبحث الدقيق للوصول للنتائج</div>
+    </div>
+    <div class="icon-card">
+        <div class="emoji">📖</div>
+        <div class="label">التعلم المستمر</div>
+        <div class="desc">التقنيات تتطور يومياً، ويجب أن تبقى على اطلاع دائم بكل جديد</div>
+    </div>
+</div>
+
+<div class="info-card story">
+    <div class="card-title">📖 قصة ملهمة: "من طالب إلى خبير"</div>
+    <p>فارس كان طالباً عادياً في المرحلة الإعدادية يحب الألعاب الإلكترونية. في يوم من الأيام، تعرض حسابه في لعبته المفضلة للاختراق وخسر كل تقدمه. بدلاً من الاستسلام، قرر فارس أن يتعلم كيف حدث ذلك.</p>
+    <p>بدأ بتعلم أساسيات الحماية من يوتيوب، ثم انتقل لمنصات تعليمية متخصصة. شارك في أول مسابقة CTF وهو في الصف العاشر وفاز بالمركز الثالث. في الجامعة، تخصص في الأمن السيبراني وحصل على شهادة CEH.</p>
+    <p>اليوم، فارس يعمل كمختبر اختراق في شركة كبرى، ويحمي أنظمة يستخدمها ملايين الأشخاص. <strong>كل رحلة تبدأ بخطوة واحدة، وربما تبدأ رحلتك من هذا الدرس!</strong></p>
+</div>
+
+<div class="summary-box">
+    <h3>📌 ملخص المحور الثامن - ما يجب تذكره</h3>
+    <ul>
+        <li>الذكاء الاصطناعي سلاح ذو حدّين: يُستخدم للحماية وللهجوم</li>
+        <li>التزييف العميق (Deepfake) تقنية خطيرة يمكن كشفها بالملاحظة الدقيقة</li>
+        <li>مجال الأمن السيبراني يوفر ملايين الوظائف الشاغرة عالمياً</li>
+        <li>ابدأ بتعلم الأساسيات والبرمجة وشارك في مسابقات CTF</li>
+        <li>أهم المهارات: التفكير المنطقي، حل المشكلات، الصبر، والتعلم المستمر</li>
+        <li>رحلة الألف ميل تبدأ بخطوة واحدة - ابدأ اليوم!</li>
+    </ul>
+</div>
+</div>
+    <div class="section" id="sec9"><div class="section-header">
+    <div class="section-badge" style="background:#fff3e0;color:#e65100;">📱 المحور التاسع</div>
+    <h1 class="section-title">أمن الأجهزة المحمولة (Mobile Security)</h1>
+    <p class="section-subtitle">هاتفك الذكي يحمل حياتك الرقمية كاملة - تعلّم كيف تحميه من المخاطر والتهديدات</p>
+</div>
+
+<p>هاتفك الذكي ليس مجرد جهاز اتصال، بل هو <strong>حاسوب صغير قوي</strong> تحمله معك في كل مكان. يحتوي على صورك، رسائلك، حساباتك، موقعك الجغرافي، وربما حتى بيانات بطاقات الدفع الخاصة بعائلتك. لذلك فإن حماية هاتفك لا تقل أهمية عن حماية حاسوبك المنزلي، بل قد تكون أهم!</p>
+
+<h2>مخاطر خاصة بالهواتف الذكية</h2>
+<ul class="custom-list danger">
+    <li><strong>الفقدان أو السرقة:</strong> هاتفك صغير الحجم وسهل الفقدان. إذا لم يكن مقفلاً بكلمة مرور، فكل بياناتك ستكون مكشوفة لمن يجده.</li>
+    <li><strong>التطبيقات الخبيثة:</strong> بعض التطبيقات تبدو عادية لكنها في الخفاء تسرق بياناتك أو تتجسس عليك. خاصة التطبيقات التي تُحمّل من خارج المتجر الرسمي.</li>
+    <li><strong>الاتصال التلقائي بشبكات WiFi:</strong> قد يتصل هاتفك تلقائياً بشبكات WiFi مفتوحة وغير آمنة، مما يسمح للمتسللين بالتجسس على بياناتك.</li>
+    <li><strong>البلوتوث المفتوح:</strong> ترك البلوتوث مفعّلاً دائماً يجعل هاتفك مرئياً للأجهزة القريبة، وقد يستغل المخترقون ذلك للوصول لجهازك.</li>
+    <li><strong>التصيد عبر الرسائل القصيرة (Smishing):</strong> رسائل SMS احتيالية تحتوي على روابط خبيثة تنتحل صفة بنوك أو شركات توصيل أو جهات رسمية.</li>
+</ul>
+
+<h2>قواعد أمان الهاتف للطلاب</h2>
+<ol class="num-list">
+    <li><strong>اقفل هاتفك دائماً</strong> - استخدم رمز PIN مكوّن من 6 أرقام على الأقل، أو بصمة الإصبع، أو التعرف على الوجه. لا تستخدم أنماطاً بسيطة يسهل تخمينها.</li>
+    <li><strong>حمّل التطبيقات من المتجر الرسمي فقط</strong> - استخدم Google Play أو Apple App Store حصراً. لا تُحمّل تطبيقات من روابط مجهولة أو مواقع غير معروفة.</li>
+    <li><strong>راجع أذونات التطبيقات</strong> - لماذا يحتاج تطبيق الآلة الحاسبة إلى الوصول لكاميرتك وميكروفونك؟ ارفض أي إذن غير منطقي.</li>
+    <li><strong>حدّث نظام التشغيل والتطبيقات باستمرار</strong> - التحديثات تُصلح ثغرات أمنية خطيرة. فعّل التحديث التلقائي إن أمكن.</li>
+    <li><strong>أوقف WiFi والبلوتوث عند عدم الاستخدام</strong> - لا تتركهما مفعّلين طوال اليوم دون حاجة، خاصة في الأماكن العامة.</li>
+    <li><strong>فعّل خاصية "العثور على هاتفي"</strong> - سواء Find My iPhone أو Find My Device في أندرويد، هذه الخاصية تساعدك في تحديد موقع هاتفك أو مسح بياناته عن بُعد في حالة الفقدان.</li>
+    <li><strong>لا تكسر حماية الهاتف (Jailbreak/Root)</strong> - هذا يُزيل طبقات الحماية المدمجة ويجعل هاتفك عرضة للبرمجيات الخبيثة.</li>
+</ol>
+
+<h2>التصيد عبر الرسائل (Smishing)</h2>
+<p><strong>Smishing</strong> هو اختصار لـ SMS + Phishing، وهو نوع من الاحتيال يتم عبر الرسائل النصية القصيرة. يُرسل المحتال رسالة تبدو رسمية تحتوي على رابط خبيث.</p>
+
+<div class="info-card warning">
+    <div class="card-title">⚠️ أمثلة على رسائل Smishing</div>
+    <ul class="x-list">
+        <li>"تم إيقاف حسابك البنكي. اضغط هنا لإعادة تفعيله فوراً"</li>
+        <li>"لديك طرد في شركة التوصيل. أكّد عنوانك من خلال هذا الرابط"</li>
+        <li>"مبروك! ربحت قسيمة شراء بقيمة 500$. سجّل بياناتك الآن"</li>
+        <li>"تنبيه أمني: شخص حاول الدخول لحسابك. غيّر كلمة المرور فوراً"</li>
+    </ul>
+</div>
+
+<div class="quote">
+    💬 "القاعدة الذهبية: لا تضغط أبداً على رابط في رسالة SMS من مصدر مجهول. إذا كانت الرسالة من بنك أو شركة حقيقية، ادخل لموقعهم الرسمي مباشرة من المتصفح بدلاً من الرابط في الرسالة."
+</div>
+
+<h2>أمان تطبيقات المراسلة</h2>
+<p>تطبيقات المراسلة مثل واتساب وتيليجرام أصبحت جزءاً أساسياً من حياتنا اليومية. إليك نصائح لاستخدامها بأمان:</p>
+
+<ul class="custom-list success">
+    <li><strong>فعّل التحقق بخطوتين</strong> - أضف رمز PIN إضافياً لحماية حسابك من السرقة حتى لو حصل أحد على رمز التحقق.</li>
+    <li><strong>لا تُرسل رمز التحقق لأي شخص</strong> - هذا الرمز خاص بك فقط. أي شخص يطلبه يحاول سرقة حسابك.</li>
+    <li><strong>تحكّم في إعدادات الخصوصية</strong> - اجعل صورة الملف الشخصي والحالة ووقت آخر ظهور مرئية لجهات الاتصال فقط.</li>
+    <li><strong>احذر من المجموعات المجهولة</strong> - لا تنضم لمجموعات يُضيفك إليها أشخاص لا تعرفهم، واضبط الإعدادات ليُضيفك فقط من تعرفهم.</li>
+    <li><strong>لا تُعيد توجيه الرسائل المشبوهة</strong> - إذا وصلتك رسالة تحتوي على رابط مشبوه أو معلومة غريبة، لا تُرسلها لأصدقائك.</li>
+    <li><strong>احذر من رسائل "أعد التوجيه لـ 10 أشخاص"</strong> - معظم هذه الرسائل خدع أو تحتوي على روابط ضارة.</li>
+</ul>
+
+<div class="summary-box">
+    <h3>📌 ملخص المحور التاسع - ما يجب تذكره</h3>
+    <ul>
+        <li>هاتفك حاسوب صغير يحتاج حماية كاملة مثل أي جهاز آخر</li>
+        <li>اقفل هاتفك دائماً وحمّل التطبيقات من المتجر الرسمي فقط</li>
+        <li>راجع أذونات التطبيقات وارفض أي إذن غير منطقي</li>
+        <li>أوقف WiFi والبلوتوث في الأماكن العامة عند عدم الاستخدام</li>
+        <li>لا تضغط على روابط في رسائل SMS مجهولة المصدر</li>
+        <li>فعّل التحقق بخطوتين في جميع تطبيقات المراسلة</li>
+    </ul>
+</div>
+</div>
+    <div class="section" id="sec10"><div class="section-header">
+    <div class="section-badge" style="background:#f3e5f5;color:#6a1b9a;">🎮 المحور العاشر</div>
+    <h1 class="section-title">أمان الألعاب الإلكترونية (Gaming Security)</h1>
+    <p class="section-subtitle">استمتع بألعابك المفضلة بأمان وتعلّم كيف تحمي حساباتك وبياناتك من مخاطر عالم الألعاب</p>
+</div>
+
+<p>الألعاب الإلكترونية أصبحت جزءاً كبيراً من حياة الطلاب اليومية، وهي وسيلة ممتعة للترفيه والتعلم. لكنها في الوقت نفسه تُعتبر <strong>بوابة واسعة للإنترنت</strong> قد تُعرّضك لمخاطر أمنية حقيقية إذا لم تكن حذراً. كثير من المخترقين يستهدفون اللاعبين تحديداً لأنهم يعرفون أن الطلاب قد يكونون أقل حذراً أثناء اللعب والاستمتاع.</p>
+
+<h2>المخاطر الخاصة بالألعاب</h2>
+<ul class="custom-list danger">
+    <li><strong>سرقة حسابات الألعاب:</strong> حسابك في اللعبة قد يحتوي على عملات افتراضية وعناصر نادرة تستحق أموالاً حقيقية. المخترقون يستهدفون هذه الحسابات لبيعها أو سرقة محتوياتها.</li>
+    <li><strong>التنمر داخل اللعبة:</strong> بعض اللاعبين يستخدمون الدردشة الصوتية أو النصية للإساءة والتنمر والتحرش بالآخرين، مما يؤثر على الصحة النفسية للاعبين الأصغر سناً.</li>
+    <li><strong>التواصل مع الغرباء (Grooming):</strong> قد يتظاهر أشخاص بالغون بأنهم لاعبون صغار في السن لبناء علاقة ثقة مع الطلاب واستدراجهم لمشاركة معلومات شخصية أو صور خاصة.</li>
+    <li><strong>المحتالون في الألعاب:</strong> عروض مغرية مثل "عملات مجانية" أو "ترقية حسابك مجاناً" غالباً ما تكون فخاخاً لسرقة بيانات تسجيل الدخول أو معلومات الدفع.</li>
+    <li><strong>الروابط الخبيثة في الدردشة:</strong> يُرسل المخترقون روابط في دردشة اللعبة تبدو وكأنها لمواقع اللعبة الرسمية، لكنها صفحات تصيّد مصممة لسرقة حساباتك.</li>
+    <li><strong>برامج الغش (Cheats/Hacks):</strong> تحميل برامج غش للألعاب هو أحد أشهر طرق الإصابة بالفيروسات والبرمجيات الخبيثة. معظم هذه البرامج تحتوي على أكواد ضارة مخفية.</li>
+</ul>
+
+<h2>كيف تحمي نفسك في الألعاب؟</h2>
+<ol class="num-list">
+    <li><strong>استخدم كلمة مرور قوية وفريدة لكل لعبة</strong> - لا تستخدم نفس كلمة المرور التي تستخدمها لبريدك الإلكتروني أو حساباتك الأخرى.</li>
+    <li><strong>فعّل المصادقة الثنائية (2FA)</strong> - معظم منصات الألعاب مثل Steam و PlayStation و Xbox و Epic Games تدعم المصادقة الثنائية. فعّلها فوراً.</li>
+    <li><strong>لا تشارك معلوماتك الشخصية</strong> - لا تُخبر أي لاعب باسمك الحقيقي أو مدرستك أو عنوانك أو رقم هاتفك مهما بدا ودوداً.</li>
+    <li><strong>لا تضغط على روابط في دردشة اللعبة</strong> - إذا أراد شخص مشاركة شيء معك، اطلب منه إخبارك باسم الموقع لتبحث عنه بنفسك.</li>
+    <li><strong>لا تُحمّل برامج غش أبداً</strong> - بالإضافة لخطر الفيروسات، استخدام الغش يُعرّض حسابك للحظر الدائم من اللعبة.</li>
+    <li><strong>أبلغ عن المتنمرين والمتحرشين</strong> - كل لعبة فيها خاصية الإبلاغ (Report). استخدمها لحماية نفسك والآخرين، وأخبر والديك.</li>
+    <li><strong>اضبط إعدادات الخصوصية</strong> - اجعل ملفك الشخصي خاصاً، وتحكّم في من يمكنه إرسال رسائل لك أو إضافتك كصديق.</li>
+</ol>
+
+<div class="info-card story">
+    <div class="card-title">📖 قصة: "درس تعلّمه سامر من لعبة"</div>
+    <p>سامر طالب في الصف التاسع، يحب لعبة شهيرة على الإنترنت. يوماً ما، أرسل له لاعب رسالة: "أنا مطوّر في شركة اللعبة، يمكنني ترقية حسابك للمستوى الأعلى مجاناً. أرسل لي اسم المستخدم وكلمة المرور."</p>
+    <p>سامر كان متحمساً وأرسل بياناته! في اليوم التالي، وجد أن حسابه سُرق بالكامل: كل العناصر النادرة التي جمعها خلال سنتين اختفت، وتم تغيير كلمة المرور والبريد الإلكتروني المرتبط بالحساب.</p>
+    <p>حاول سامر التواصل مع دعم اللعبة، لكن استعادة الحساب استغرقت أسابيع، وبعض العناصر لم يستطع استردادها أبداً.</p>
+    <p><strong>الدرس المستفاد:</strong> لا يوجد مطوّر حقيقي سيتواصل معك عبر دردشة اللعبة ويطلب كلمة مرورك. أي شخص يطلب بياناتك هو محتال بلا استثناء.</p>
+</div>
+
+<h2>حماية البطاقات الائتمانية</h2>
+<p>كثير من الألعاب تتطلب شراء عناصر أو اشتراكات. إليك نصائح لحماية البيانات المالية:</p>
+
+<ul class="custom-list success">
+    <li><strong>استخدم بطاقات الهدايا (Gift Cards)</strong> - بدلاً من ربط بطاقة والديك الائتمانية مباشرة، استخدم بطاقات شحن الألعاب المدفوعة مسبقاً.</li>
+    <li><strong>لا تحفظ بيانات البطاقة في الحساب</strong> - أدخل البيانات عند كل عملية شراء بدلاً من حفظها، لحمايتها في حال اختراق حسابك.</li>
+    <li><strong>فعّل إشعارات الشراء</strong> - اطلب من والديك تفعيل إشعارات SMS عند أي عملية شراء على البطاقة لكشف أي استخدام غير مصرح به فوراً.</li>
+    <li><strong>استأذن والديك قبل أي عملية شراء</strong> - لا تشترِ أي شيء دون موافقتهم، وناقش معهم ميزانية الألعاب الشهرية.</li>
+    <li><strong>احذر من العروض "المجانية"</strong> - إذا وعدك موقع بعملات مجانية مقابل إدخال بيانات بطاقتك، فهو موقع احتيالي بالتأكيد.</li>
+</ul>
+
+<div class="did-you-know">
+    <div class="title">💡 هل تعلم؟</div>
+    <p>سوق سرقة حسابات الألعاب تُقدّر بمليارات الدولارات سنوياً! حسابك في لعبتك المفضلة قد يكون أكثر قيمة مما تتخيل، لذلك حمايته ليست رفاهية بل ضرورة.</p>
+</div>
+
+<div class="summary-box">
+    <h3>📌 ملخص المحور العاشر - ما يجب تذكره</h3>
+    <ul>
+        <li>الألعاب الإلكترونية بيئة ممتعة لكنها تحمل مخاطر أمنية حقيقية</li>
+        <li>لا تشارك معلوماتك الشخصية مع أي لاعب مهما بدا ودوداً</li>
+        <li>فعّل المصادقة الثنائية في جميع منصات الألعاب</li>
+        <li>لا تُحمّل برامج غش - فهي غالباً تحتوي على فيروسات</li>
+        <li>استخدم بطاقات الهدايا بدلاً من البطاقات الائتمانية في الألعاب</li>
+        <li>أبلغ عن أي سلوك مشبوه أو تنمر وأخبر والديك</li>
+    </ul>
+</div>
+</div>
+    <div class="section" id="sec11"><div class="section-header">
+    <div class="section-badge" style="background:#fce4ec;color:#c62828;">🚨 المحور الحادي عشر</div>
+    <h1 class="section-title">التصرف السليم عند حدوث اختراق</h1>
+    <p class="section-subtitle">دليل خطوة بخطوة للتصرف بذكاء وهدوء عند التعرض لأي حادثة أمنية رقمية</p>
+</div>
+
+<h2>كيف تعرف أنك ربما اخترقت؟</h2>
+<p>قبل أن تتصرف، يجب أن تعرف العلامات التي قد تدل على أن حسابك أو جهازك تعرض للاختراق:</p>
+
+<ul class="custom-list danger">
+    <li>جهازك أصبح بطيئاً جداً فجأة دون سبب واضح</li>
+    <li>ظهور نوافذ منبثقة وإعلانات غريبة بشكل متكرر</li>
+    <li>أصدقاؤك يخبرونك أنهم تلقوا رسائل غريبة منك لم ترسلها</li>
+    <li>لا تستطيع تسجيل الدخول إلى حسابك رغم أنك متأكد من كلمة المرور</li>
+    <li>نشاط غير عادي في حساباتك مثل عمليات شراء أو تغييرات لم تقم بها</li>
+    <li>برنامج مكافحة الفيروسات يعرض تحذيرات متكررة أو تم تعطيله تلقائياً</li>
+</ul>
+
+<h2>إذا اخترق حسابك (وتستطيع الدخول)</h2>
+<p>إذا لاحظت نشاطاً مشبوهاً لكنك لا تزال تستطيع الدخول إلى حسابك، اتبع هذه الخطوات فوراً:</p>
+
+<ol class="num-list">
+    <li><strong>غيّر كلمة المرور فوراً:</strong> اختر كلمة مرور قوية وجديدة تماماً لا تشبه القديمة</li>
+    <li><strong>فعّل المصادقة الثنائية (2FA):</strong> أضف طبقة حماية إضافية حتى لو حصل المخترق على كلمة المرور</li>
+    <li><strong>راجع الأجهزة المتصلة:</strong> ادخل إلى إعدادات الأمان وسجّل خروجاً من جميع الأجهزة الأخرى</li>
+    <li><strong>تحقق من معلومات الاسترداد:</strong> تأكد أن البريد الإلكتروني ورقم الهاتف المرتبطين بالحساب لا يزالان لك</li>
+    <li><strong>أبلغ جهات الاتصال:</strong> أخبر أصدقاءك وعائلتك أن حسابك تعرض للاختراق وألا يثقوا بأي رسائل مشبوهة منك</li>
+</ol>
+
+<h2>إذا لم تستطع الدخول لحسابك</h2>
+<p>في بعض الأحيان يغيّر المخترق كلمة المرور ويمنعك من الدخول. لا تقلق، اتبع هذه الخطوات:</p>
+
+<ol class="num-list">
+    <li><strong>استخدم خيار "نسيت كلمة المرور":</strong> معظم المنصات توفر طريقة لاستعادة الحساب عبر البريد الإلكتروني أو رقم الهاتف</li>
+    <li><strong>تواصل مع الدعم الفني للمنصة:</strong> أرسل طلب استرداد حساب وقدّم إثبات هويتك كمالك أصلي للحساب</li>
+    <li><strong>غيّر كلمات مرور الحسابات المرتبطة:</strong> إذا كنت تستخدم نفس كلمة المرور في حسابات أخرى، غيّرها فوراً لمنع اختراقها أيضاً</li>
+</ol>
+
+<h2>إذا اخترق جهازك (فيروس أو فدية)</h2>
+<p>إذا أصيب جهازك بفيروس أو برنامج فدية، من المهم جداً أن تتصرف بحكمة:</p>
+
+<div class="comparison">
+    <div class="compare-card bad">
+        <h3>❌ لا تفعل</h3>
+        <ul class="x-list">
+            <li>لا تدفع أي فدية مهما كان التهديد</li>
+            <li>لا تحاول فتح ملفات مشبوهة أو روابط غريبة ظهرت لك</li>
+            <li>لا تُبقِ الجهاز متصلاً بالإنترنت أو بأجهزة أخرى</li>
+            <li>لا تحذف الملفات عشوائياً فقد تزيد الضرر</li>
+        </ul>
+    </div>
+    <div class="compare-card good">
+        <h3>✅ افعل</h3>
+        <ul class="check-list">
+            <li>افصل الجهاز عن الإنترنت والشبكة فوراً</li>
+            <li>أخبر والديك أو معلمك أو شخصاً بالغاً تثق به</li>
+            <li>شغّل فحصاً كاملاً ببرنامج مكافحة الفيروسات</li>
+            <li>إذا لزم الأمر، أعد تهيئة الجهاز (فورمات) بمساعدة متخصص</li>
+        </ul>
+    </div>
+</div>
+
+<h2>إذا تعرضت للابتزاز الإلكتروني</h2>
+
+<div class="info-card warning">
+    <div class="card-title">⚠️ خطوات ذهبية عند التعرض للابتزاز</div>
+    <p>الابتزاز الإلكتروني جريمة يعاقب عليها القانون. إذا تعرضت له، اتبع هذه الخطوات:</p>
+    <ol class="num-list">
+        <li><strong>لا تستجب للمبتز:</strong> لا ترسل أموالاً أو صوراً أو أي معلومات إضافية مهما هددك</li>
+        <li><strong>لا تحذف المحادثات:</strong> احتفظ بجميع الرسائل والأدلة كلقطات شاشة فهي ضرورية للإبلاغ</li>
+        <li><strong>أخبر شخصاً بالغاً تثق به فوراً:</strong> والديك، معلمك، أو المرشد المدرسي</li>
+        <li><strong>أبلغ الجهات المختصة:</strong> تواصل مع الشرطة الإلكترونية أو الجهات الرسمية في بلدك</li>
+        <li><strong>احظر المبتز:</strong> بعد حفظ الأدلة، قم بحظره والإبلاغ عنه على المنصة</li>
+    </ol>
+</div>
+
+<div class="quote">
+    <p>💬 تذكر: أنت الضحية، لست المخطئ. لا تخجل من طلب المساعدة. الصمت هو ما يريده المبتز منك، وكسر الصمت هو أول خطوة نحو الأمان.</p>
+</div>
+
+<h2>الدعم النفسي بعد الاختراق</h2>
+<p>من الطبيعي أن تشعر بالخوف أو الغضب أو الإحراج بعد التعرض لاختراق أو ابتزاز إلكتروني. هذه مشاعر طبيعية ولا تعني أنك ضعيف. المهم هو كيف تتعامل معها:</p>
+
+<ul class="custom-list success">
+    <li>تحدث مع شخص تثق به عن مشاعرك ولا تكتمها</li>
+    <li>تذكر أنك لست وحدك، كثيرون تعرضوا لمواقف مشابهة وتجاوزوها</li>
+    <li>لا تلم نفسك بشكل مبالغ فيه، بل تعلم من التجربة</li>
+    <li>إذا استمر القلق أو الخوف، لا تتردد في طلب مساعدة متخصص نفسي</li>
+    <li>حوّل التجربة إلى درس: حدّث كلمات مرورك وعزز حمايتك الرقمية</li>
+</ul>
+
+<div class="summary-box">
+    <h3>📌 ملخص المحور الحادي عشر - ما يجب تذكره</h3>
+    <ul>
+        <li>تعرّف على علامات الاختراق: بطء الجهاز، رسائل غريبة، تسجيل دخول مرفوض</li>
+        <li>إذا استطعت الدخول: غيّر كلمة المرور فوراً وفعّل المصادقة الثنائية</li>
+        <li>إذا لم تستطع الدخول: استخدم استعادة الحساب وتواصل مع الدعم الفني</li>
+        <li>لا تدفع فدية أبداً وافصل جهازك عن الإنترنت فوراً</li>
+        <li>عند الابتزاز: لا تستجب، احفظ الأدلة، وأبلغ شخصاً بالغاً والجهات المختصة</li>
+        <li>مشاعر الخوف والغضب طبيعية بعد الاختراق - اطلب الدعم ولا تخجل</li>
+    </ul>
+</div>
+</div>
+    <div class="section" id="sec12"><div class="section-header">
+    <div class="section-badge" style="background:#e8f5e9;color:#2e7d32;">🌱 المحور الثاني عشر</div>
+    <h1 class="section-title">الصحة الرقمية والمواطنة الصالحة</h1>
+    <p class="section-subtitle">الأخلاق قبل التكنولوجيا: كيف نكون مواطنين رقميين صالحين ونحافظ على صحتنا في العالم الرقمي</p>
+</div>
+
+<h2>الأخلاقيات الرقمية</h2>
+<p>كما أن هناك أخلاقاً وقيماً نلتزم بها في حياتنا اليومية، هناك أيضاً أخلاقيات يجب أن نلتزم بها في العالم الرقمي. المواطن الرقمي الصالح هو من يستخدم التكنولوجيا بمسؤولية واحترام:</p>
+
+<ul class="custom-list success">
+    <li><strong>احترام الملكية الفكرية:</strong> لا تنسخ أعمال الآخرين أو تنسبها لنفسك. إذا استخدمت محتوى شخص آخر، اذكر المصدر</li>
+    <li><strong>الأمانة الرقمية:</strong> لا تغش في الامتحانات الإلكترونية أو تنتحل شخصية غيرك على الإنترنت</li>
+    <li><strong>اللطف والاحترام:</strong> تعامل مع الآخرين على الإنترنت كما تحب أن يعاملوك. لا تنشر تعليقات مسيئة أو جارحة</li>
+    <li><strong>احترام الخصوصية:</strong> لا تنشر صوراً أو معلومات عن الآخرين دون إذنهم، حتى لو كانوا أصدقاءك</li>
+</ul>
+
+<h2>الإدمان الرقمي كتهديد للأمن</h2>
+<p>قضاء وقت طويل جداً أمام الشاشات لا يؤثر فقط على صحتك، بل يؤثر أيضاً على أمنك السيبراني. الشخص المدمن رقمياً يكون أقل انتباهاً وأكثر عرضة للنقر على روابط مشبوهة أو مشاركة معلومات شخصية دون تفكير.</p>
+
+<h3>علامات الإدمان الرقمي</h3>
+<ul class="custom-list danger">
+    <li>تشعر بالقلق أو الانزعاج الشديد عندما لا يكون هاتفك معك</li>
+    <li>تقضي ساعات على وسائل التواصل دون أن تشعر بمرور الوقت</li>
+    <li>تفضل استخدام الهاتف على التحدث مع عائلتك أو أصدقائك وجهاً لوجه</li>
+    <li>تسهر لأوقات متأخرة بسبب الألعاب أو وسائل التواصل</li>
+    <li>تراجع أداؤك الدراسي بسبب الوقت الذي تقضيه على الأجهزة</li>
+    <li>تستخدم الهاتف كأول شيء عند الاستيقاظ وآخر شيء قبل النوم</li>
+</ul>
+
+<h2>الصحة البدنية والنفسية</h2>
+
+<div class="info-card tip">
+    <div class="card-title">💡 قاعدة 20-20-20 لحماية عينيك</div>
+    <p>كل <strong>20 دقيقة</strong> من النظر إلى الشاشة، انظر إلى شيء يبعد <strong>20 قدماً</strong> (حوالي 6 أمتار) لمدة <strong>20 ثانية</strong>. هذه القاعدة البسيطة تساعد في تقليل إجهاد العين الرقمي بشكل كبير.</p>
+</div>
+
+<ul class="custom-list success">
+    <li><strong>خذ استراحات منتظمة:</strong> قم بالتحرك والمشي كل ساعة على الأقل</li>
+    <li><strong>حافظ على وضعية جلوس صحية:</strong> اجعل الشاشة على مستوى العين وظهرك مستقيماً</li>
+    <li><strong>قلل السطوع ليلاً:</strong> استخدم الوضع الليلي أو فلتر الضوء الأزرق قبل النوم</li>
+    <li><strong>حدد وقتاً للشاشة:</strong> ضع لنفسك حداً يومياً واستخدم تطبيقات تتبع وقت الاستخدام</li>
+    <li><strong>مارس أنشطة بعيداً عن الشاشة:</strong> الرياضة، القراءة، الرسم، أو أي هواية تحبها</li>
+    <li><strong>لا تأخذ الهاتف للسرير:</strong> اجعل غرفة النوم منطقة خالية من الشاشات</li>
+</ul>
+
+<div class="summary-box">
+    <h3>📌 ملخص المحور الثاني عشر - ما يجب تذكره</h3>
+    <ul>
+        <li>كن مواطناً رقمياً صالحاً: احترم الملكية الفكرية والخصوصية وعامل الآخرين بلطف</li>
+        <li>الإدمان الرقمي يهدد صحتك وأمنك السيبراني في نفس الوقت</li>
+        <li>طبّق قاعدة 20-20-20 لحماية عينيك من إجهاد الشاشة</li>
+        <li>حدد وقت استخدام الشاشة وخذ استراحات منتظمة</li>
+        <li>وازن بين حياتك الرقمية وحياتك الواقعية</li>
+    </ul>
+</div>
+</div>
+    <div class="section" id="sec13"><div class="section-header">
+    <div class="section-badge" style="background:#e3f2fd;color:#1565c0;">📡 المحور الثالث عشر</div>
+    <h1 class="section-title">إنترنت الأشياء (IoT) والبيوت الذكية</h1>
+    <p class="section-subtitle">أجهزتك الذكية تتحدث خلف ظهرك! تعرّف على مخاطرها وكيف تحمي بيتك المتصل</p>
+</div>
+
+<h2>ما هو إنترنت الأشياء؟</h2>
+<p><strong>إنترنت الأشياء (Internet of Things - IoT)</strong> هو مصطلح يصف الأجهزة اليومية المتصلة بالإنترنت والتي يمكنها إرسال واستقبال البيانات. لم يعد الإنترنت مقتصراً على الهواتف والحواسيب فقط، بل أصبح يشمل أشياء كثيرة من حولنا:</p>
+
+<div class="icon-grid">
+    <div class="icon-card">
+        <div class="emoji">⌨</div>
+        <div class="label">الساعات الذكية</div>
+        <div class="desc">تراقب صحتك وتتصل بهاتفك وتتبع موقعك</div>
+    </div>
+    <div class="icon-card">
+        <div class="emoji">🏷</div>
+        <div class="label">الثلاجات الذكية</div>
+        <div class="desc">تتصل بالإنترنت وتعرف ما بداخلها</div>
+    </div>
+    <div class="icon-card">
+        <div class="emoji">🎮</div>
+        <div class="label">الألعاب الذكية</div>
+        <div class="desc">دمى وألعاب متصلة بالإنترنت يمكنها التحدث والاستماع</div>
+    </div>
+    <div class="icon-card">
+        <div class="emoji">📷</div>
+        <div class="label">كاميرات المراقبة</div>
+        <div class="desc">كاميرات منزلية يمكن مشاهدتها عن بعد عبر الهاتف</div>
+    </div>
+</div>
+
+<h2>مخاطر الألعاب والكاميرات الذكية</h2>
+<p>رغم أن هذه الأجهزة مفيدة وممتعة، إلا أنها قد تشكل تهديداً أمنياً خطيراً إذا لم تكن محمية بشكل صحيح:</p>
+
+<ul class="custom-list danger">
+    <li><strong>التجسس والاستماع:</strong> بعض الألعاب الذكية تحتوي على ميكروفونات وكاميرات يمكن للمخترقين استخدامها للتنصت على محادثاتك داخل المنزل</li>
+    <li><strong>تتبع الموقع:</strong> كثير من أجهزة IoT تجمع بيانات موقعك الجغرافي وتحركاتك اليومية، مما يسمح لأي مخترق بمعرفة أين تكون</li>
+    <li><strong>التحكم عن بعد:</strong> إذا لم يتم تأمين الأجهزة الذكية، يمكن للمخترقين التحكم بها عن بعد مثل فتح أقفال الأبواب الذكية أو تشغيل الكاميرات دون علمك</li>
+</ul>
+
+<div class="did-you-know">
+    <div class="title">💡 هل تعلم؟</div>
+    <p>في عام 2017، تم اكتشاف أن دمية ذكية شهيرة للأطفال كانت تسجل محادثات الأطفال وترسلها إلى خوادم خارجية دون علم الأهل! وتم حظرها في عدة دول بسبب مخاطرها على الخصوصية.</p>
+</div>
+
+<h2>كيف تحمي بيتك الذكي؟</h2>
+
+<ol class="num-list">
+    <li><strong>غيّر كلمة المرور الافتراضية فوراً:</strong> معظم أجهزة IoT تأتي بكلمة مرور افتراضية مثل "admin" أو "1234" يعرفها الجميع. غيّرها إلى كلمة مرور قوية وفريدة فور تشغيل الجهاز</li>
+    <li><strong>أطفئ الأجهزة عند عدم الاستخدام:</strong> لا تترك الكاميرات أو الألعاب الذكية تعمل طوال الوقت. أطفئها عندما لا تحتاجها لتقليل فرص الاختراق</li>
+    <li><strong>غطِّ الكاميرات عند عدم الحاجة:</strong> استخدم غطاءً بسيطاً أو شريطاً لاصقاً لتغطية عدسة الكاميرا عندما لا تستخدمها</li>
+    <li><strong>حدّث البرامج الثابتة (Firmware) باستمرار:</strong> تحقق بانتظام من وجود تحديثات أمنية لأجهزتك الذكية وثبّتها فوراً، فالتحديثات تسد الثغرات الأمنية المكتشفة</li>
+</ol>
+
+<div class="summary-box">
+    <h3>📌 ملخص المحور الثالث عشر - ما يجب تذكره</h3>
+    <ul>
+        <li>إنترنت الأشياء يشمل كل جهاز متصل بالإنترنت: ساعات، كاميرات، ألعاب، وأجهزة منزلية</li>
+        <li>الأجهزة الذكية غير المحمية قد تُستخدم للتجسس وتتبع الموقع والتحكم عن بعد</li>
+        <li>غيّر كلمات المرور الافتراضية فوراً وحدّث البرامج الثابتة باستمرار</li>
+        <li>أطفئ الأجهزة الذكية عند عدم استخدامها وغطِّ الكاميرات</li>
+    </ul>
+</div>
+</div>
+    <div class="section" id="sec14"><div class="section-header">
+    <div class="section-badge" style="background:#fff3e0;color:#e65100;">🧠 المحور الرابع عشر</div>
+    <h1 class="section-title">التفكير النقدي والأخبار الكاذبة</h1>
+    <p class="section-subtitle">ليس كل ما تقرأه على الإنترنت صحيحاً! تعلّم كيف تفرّق بين الحقيقة والخداع</p>
+</div>
+
+<h2>لماذا التفكير النقدي مهم؟</h2>
+<p>الإنترنت مليء بالمعلومات، لكن ليست كل المعلومات صحيحة أو دقيقة. كل يوم تُنشر ملايين المنشورات والأخبار والصور والفيديوهات، وبعضها مصمم خصيصاً لخداعك أو التأثير على رأيك أو سرقة معلوماتك. التفكير النقدي هو قدرتك على التوقف والتساؤل قبل أن تصدق أو تشارك أي محتوى. بدونه، قد تقع ضحية للأكاذيب أو تساهم في نشرها دون قصد.</p>
+
+<h2>أنواع المعلومات المضللة</h2>
+<p>تتنوع أشكال المعلومات المضللة التي قد تصادفها على الإنترنت:</p>
+
+<ul class="custom-list danger">
+    <li><strong>الأخبار الكاذبة (Fake News):</strong> أخبار مختلقة بالكامل تُكتب بأسلوب يشبه الأخبار الحقيقية لتبدو مقنعة</li>
+    <li><strong>الصور المعدّلة:</strong> صور حقيقية يتم تعديلها باستخدام برامج التصميم لتغيير سياقها أو معناها</li>
+    <li><strong>التزييف العميق (Deepfakes):</strong> فيديوهات مزيفة تُنشأ بالذكاء الاصطناعي تُظهر أشخاصاً يقولون أو يفعلون أشياء لم تحدث</li>
+    <li><strong>الشائعات:</strong> معلومات غير موثقة تنتشر بسرعة عبر وسائل التواصل دون مصدر واضح</li>
+    <li><strong>المحتوى المضلل:</strong> معلومات تحتوي على جزء من الحقيقة لكنها مقدمة بطريقة مضللة تقود إلى استنتاجات خاطئة</li>
+</ul>
+
+<h2>كيف تتحقق من المعلومات؟</h2>
+<p>قبل أن تصدق أو تشارك أي خبر أو معلومة، اتبع هذه الخطوات:</p>
+
+<ol class="num-list">
+    <li><strong>تحقق من المصدر:</strong> هل الخبر منشور على موقع إخباري معروف وموثوق؟ أم على صفحة مجهولة؟</li>
+    <li><strong>ابحث عن المصادر الأخرى:</strong> هل نشرت وسائل إعلام أخرى موثوقة نفس الخبر؟ إذا كان الخبر حصرياً على مصدر واحد مجهول، فكن حذراً</li>
+    <li><strong>انظر إلى التاريخ:</strong> بعض الأخبار القديمة تُعاد مشاركتها وكأنها جديدة لإثارة الفوضى</li>
+    <li><strong>اقرأ ما بعد العنوان:</strong> العناوين المثيرة قد تكون مضللة. اقرأ المقال كاملاً قبل الحكم عليه</li>
+    <li><strong>تحقق من الصور:</strong> استخدم البحث العكسي عن الصور (مثل Google Images) لمعرفة إذا كانت الصورة قديمة أو معدّلة</li>
+    <li><strong>اسأل نفسك:</strong> هل هذا الخبر يحاول إثارة مشاعرك بقوة (غضب، خوف، فرح مبالغ)؟ المحتوى المضلل غالباً ما يلعب على المشاعر</li>
+</ol>
+
+<div class="info-card tip">
+    <div class="card-title">💡 القاعدة الذهبية</div>
+    <p>إذا بدا الخبر <strong>جيداً جداً لدرجة يصعب تصديقها</strong> أو <strong>صادماً جداً لدرجة لا تُحتمل</strong>، فعلى الأرجح هو غير حقيقي. توقف، تحقق، ثم قرر إذا كان يستحق المشاركة.</p>
+</div>
+
+<div class="summary-box">
+    <h3>📌 ملخص المحور الرابع عشر - ما يجب تذكره</h3>
+    <ul>
+        <li>ليس كل ما تقرأه على الإنترنت صحيحاً - فكّر بشكل نقدي دائماً</li>
+        <li>تعرّف على أنواع المعلومات المضللة: أخبار كاذبة، صور معدّلة، تزييف عميق، شائعات</li>
+        <li>تحقق من المصدر، ابحث عن مصادر أخرى، واقرأ ما بعد العنوان</li>
+        <li>إذا بدا الخبر مبالغاً فيه أو مثيراً للمشاعر بشدة، فكن حذراً</li>
+        <li>لا تشارك أي محتوى قبل التحقق من صحته - أنت مسؤول عما تنشره</li>
+    </ul>
+</div>
+</div>
+    <div class="section" id="levels"><div class="section-header">
+    <div class="section-badge" style="background:#fff7ed;color:#f97316;">🏆 المستويات التطبيقية</div>
+    <h1 class="section-title">المستويات الخمسة للتطبيق العملي في الأمن السيبراني</h1>
+    <p class="section-subtitle">من المبتدئ إلى المحترف — رحلة متدرّجة لبناء مهاراتك في حماية نفسك والآخرين في العالم الرقمي</p>
+</div>
+
+<p>النظرية وحدها لا تكفي لبناء مهارات حقيقية في الأمن السيبراني. تماماً كما لا يمكنك تعلُّم السباحة بقراءة كتاب فقط، لا يمكنك أن تصبح ماهراً في الحماية الرقمية دون تطبيق عملي. في هذا القسم، ستنتقل من المعرفة النظرية إلى الممارسة الفعلية عبر خمسة مستويات متدرّجة، كل مستوى يبني على ما قبله ويُعدّك لما بعده.</p>
+
+<p>صُمّمت هذه المستويات لتناسب جميع الفئات: الطالب المبتدئ الذي يتعامل مع الإنترنت يومياً، والطالب المتقدم الذي يريد فهم أعمق، والمحترف الذي يسعى لإتقان الاستجابة للحوادث الأمنية. اختر المستوى الذي يناسبك وابدأ رحلتك!</p>
+
+<div class="info-card highlight">
+    <div class="card-title">📊 نظرة عامة على المستويات الخمسة</div>
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>المستوى</th>
+                <th>الموضوع الرئيسي</th>
+                <th>الفئة المستهدفة</th>
+                <th>الصعوبة</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>المستوى 1</strong></td>
+                <td>حماية كلمات المرور</td>
+                <td>مبتدئ &amp; متوسط</td>
+                <td>⭐</td>
+            </tr>
+            <tr>
+                <td><strong>المستوى 2</strong></td>
+                <td>أمن الشبكات</td>
+                <td>مبتدئ &amp; متوسط</td>
+                <td>⭐⭐</td>
+            </tr>
+            <tr>
+                <td><strong>المستوى 3</strong></td>
+                <td>السلامة على الإنترنت</td>
+                <td>متوسط &amp; متقدم</td>
+                <td>⭐⭐⭐</td>
+            </tr>
+            <tr>
+                <td><strong>المستوى 4</strong></td>
+                <td>حماية البيانات</td>
+                <td>متوسط &amp; متقدم</td>
+                <td>⭐⭐⭐⭐</td>
+            </tr>
+            <tr>
+                <td><strong>المستوى 5</strong></td>
+                <td>الاستجابة للحوادث</td>
+                <td>متقدم فقط</td>
+                <td>⭐⭐⭐⭐⭐</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<!-- ================= المستوى الأول ================= -->
+<h2 style="color:#f59e0b;border-bottom-color:#f59e0b;">🔒 المستوى الأول: حماية كلمات المرور (Password Protection)</h2>
+
+<div class="info-card tip">
+    <div class="card-title">🎯 الفئة المستهدفة</div>
+    <p>هذا المستوى مُصمَّم لطلاب المرحلة <strong>الإعدادية والثانوية (Junior &amp; Senior)</strong>. لا يتطلب خبرة تقنية مسبقة — فقط الرغبة في تعلّم كيف تحمي حساباتك.</p>
+</div>
+
+<p>كلمة المرور هي خط دفاعك الأول في العالم الرقمي. إنها المفتاح الذي يحمي بريدك الإلكتروني، حساباتك على وسائل التواصل، ألعابك، وحتى معلوماتك المصرفية. في هذا المستوى ستتعلم كيف تُنشئ كلمات مرور لا يستطيع أحد كسرها، وكيف يفكر المهاجمون عند محاولة اختراقها، وكيف تدير عشرات كلمات المرور بسهولة وأمان.</p>
+
+<h3>🔹 المهمة 1: إنشاء كلمة مرور قوية</h3>
+
+<p>قبل أن تتعلم بناء كلمة مرور قوية، عليك أن تفهم لماذا تُعدّ كلمات المرور الضعيفة خطيرة. المهاجمون يستخدمون عدة أساليب لكسر كلمات المرور:</p>
+
+<ul class="custom-list danger">
+    <li><strong>هجوم القوة الغاشمة (Brute Force):</strong> يجرّب المهاجم كل الاحتمالات الممكنة حرفاً حرفاً. كلمة مرور من 4 أحرف صغيرة يمكن كسرها في أقل من ثانية، بينما كلمة من 12 حرفاً متنوعاً قد تحتاج ملايين السنين.</li>
+    <li><strong>هجوم القاموس (Dictionary Attack):</strong> يستخدم المهاجم قائمة ضخمة من الكلمات الشائعة وكلمات المرور المسرّبة. كلمات مثل "password" و"123456" و"qwerty" تُكسر فوراً لأنها في أعلى كل قائمة.</li>
+    <li><strong>التخمين الاجتماعي (Social Guessing):</strong> يجمع المهاجم معلومات عنك من وسائل التواصل — اسمك، تاريخ ميلادك، اسم حيوانك الأليف، فريقك المفضل — ويستخدمها لتخمين كلمة مرورك.</li>
+    <li><strong>القوائم المسرّبة (Leaked Lists):</strong> عند اختراق أي موقع، تُنشر كلمات المرور على الإنترنت المظلم. إذا كنت تستخدم نفس كلمة المرور في أكثر من موقع، فاختراق موقع واحد يعني اختراق جميع حساباتك.</li>
+</ul>
+
+<h4>⏱ جدول قوة كلمة المرور مقابل زمن الكسر</h4>
+<table class="data-table">
+    <thead>
+        <tr>
+            <th>نوع كلمة المرور</th>
+            <th>مثال</th>
+            <th>الطول</th>
+            <th>زمن الكسر التقريبي</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>أرقام فقط</td>
+            <td><code>123456</code></td>
+            <td>6 خانات</td>
+            <td>أقل من ثانية ⚠️</td>
+        </tr>
+        <tr>
+            <td>أحرف صغيرة فقط</td>
+            <td><code>abcdef</code></td>
+            <td>6 أحرف</td>
+            <td>10 ثوانٍ</td>
+        </tr>
+        <tr>
+            <td>أحرف صغيرة وكبيرة</td>
+            <td><code>AbCdEf</code></td>
+            <td>6 أحرف</td>
+            <td>10 دقائق</td>
+        </tr>
+        <tr>
+            <td>أحرف + أرقام</td>
+            <td><code>P4ssw0rd</code></td>
+            <td>8 أحرف</td>
+            <td>8 ساعات</td>
+        </tr>
+        <tr>
+            <td>أحرف + أرقام + رموز</td>
+            <td><code>K#9mL!2x</code></td>
+            <td>8 أحرف</td>
+            <td>8 أيام</td>
+        </tr>
+        <tr>
+            <td>عبارة مرور طويلة</td>
+            <td><code>أحبُّ_القهوة@الصباح3!</code></td>
+            <td>16+ حرف</td>
+            <td>ملايين السنين 🔒</td>
+        </tr>
+    </tbody>
+</table>
+
+<h4>✍️ التمرين العملي: طريقة العبارة (Passphrase Method)</h4>
+<p>بدلاً من محاولة تذكّر خليط عشوائي من الحروف والرموز، استخدم <strong>طريقة العبارة</strong>: اختر جملة ذات معنى شخصي لك وحوّلها إلى كلمة مرور قوية.</p>
+
+<div class="info-card highlight">
+    <div class="card-title">💡 مثال عملي خطوة بخطوة</div>
+    <ul class="num-list">
+        <li><strong>اختر جملة تحبها:</strong> "أنا أحب قراءة الكتب كل ليلة قبل النوم"</li>
+        <li><strong>خذ أول حرف من كل كلمة:</strong> أ أ ق ا ك ل ق ا ن</li>
+        <li><strong>حوّل بعض الأحرف إلى أرقام:</strong> استبدل "ا" بـ "1" مثلاً</li>
+        <li><strong>أضف رموزاً خاصة:</strong> أضف @ أو # أو ! في مواقع محددة</li>
+        <li><strong>النتيجة النهائية:</strong> <code>أ1ق#كلق1ن!</code> — كلمة مرور قوية وسهلة التذكّر!</li>
+    </ul>
+</div>
+
+<h3>🔹 المهمة 2: كسر خزنة محمية (محاكاة تعليمية)</h3>
+
+<p>الهدف من هذه المهمة ليس تعليمك الاختراق، بل أن تفهم <strong>كيف يفكر المهاجمون</strong> حتى تتمكن من حماية نفسك بشكل أفضل. تخيّل أنك محقق أمني يختبر قوة نظام حماية — هذا ما يُسمّى "الاختراق الأخلاقي" (Ethical Hacking).</p>
+
+<p>في هذه المحاكاة التعليمية، ستحاول كسر مجموعة من كلمات المرور لفهم نقاط ضعفها:</p>
+
+<div class="info-card">
+    <div class="card-title">🔍 كيف يختبر المحترفون قوة كلمات المرور؟</div>
+    <p>يستخدم خبراء الأمن أدوات متخصصة لاختبار قوة كلمات المرور. هذه الأدوات ليست للاختراق، بل <strong>للتأكد من أن كلمات المرور قوية بما يكفي</strong>. من أشهر هذه الأدوات التعليمية:</p>
+    <ul class="custom-list">
+        <li><strong>howsecureismypassword.net:</strong> موقع آمن يُظهر لك كم من الوقت يحتاج المهاجم لكسر كلمة مرورك. جرّب إدخال كلمات مرور مختلفة (لا تُدخل كلمات مرورك الحقيقية!) وقارن النتائج.</li>
+        <li><strong>Have I Been Pwned:</strong> موقع يتيح لك التحقق مما إذا كان بريدك الإلكتروني قد ظهر في أي تسريب بيانات سابق.</li>
+        <li><strong>مُولّدات كلمات المرور:</strong> أدوات تُنشئ كلمات مرور عشوائية قوية تلقائياً، موجودة في معظم متصفحات الإنترنت ومديري كلمات المرور.</li>
+    </ul>
+</div>
+
+<div class="info-card success">
+    <div class="card-title">🎓 الدروس المستفادة من المحاكاة</div>
+    <ul class="check-list">
+        <li>كلمات المرور القصيرة (أقل من 8 أحرف) يمكن كسرها في ثوانٍ معدودة</li>
+        <li>استخدام معلومات شخصية (تاريخ الميلاد، اسم الحيوان) يجعل كلمة المرور سهلة التخمين</li>
+        <li>إعادة استخدام نفس كلمة المرور في مواقع متعددة خطر كبير</li>
+        <li>إضافة رموز خاصة وأرقام تزيد صعوبة الكسر بشكل هائل</li>
+        <li>عبارات المرور الطويلة أقوى وأسهل تذكّراً من الخلطات القصيرة</li>
+        <li>كلمة المرور القوية هي خط دفاعك الأول — لا تتهاون فيها أبداً</li>
+    </ul>
+</div>
+
+<h3>🔹 المهمة 3: مدير كلمات المرور (Password Manager)</h3>
+
+<p>إذا كنت تستخدم عشرات المواقع والتطبيقات، كيف تتذكر كلمة مرور مختلفة وقوية لكل واحد منها؟ الجواب هو <strong>مدير كلمات المرور</strong>: تطبيق آمن يحفظ جميع كلمات مرورك في "خزنة" مُشفّرة، ولا تحتاج إلا لتذكّر كلمة مرور واحدة فقط (كلمة المرور الرئيسية).</p>
+
+<h4>⚙️ كيف يعمل مدير كلمات المرور؟</h4>
+
+<ul class="num-list">
+    <li><strong>التخزين المُشفّر:</strong> يحفظ جميع كلمات مرورك في قاعدة بيانات مُشفّرة بخوارزمية AES-256 (نفس مستوى تشفير الجيوش). حتى لو سُرق الملف، لا يمكن قراءته بدون كلمة المرور الرئيسية.</li>
+    <li><strong>التوليد التلقائي:</strong> يُنشئ لك كلمات مرور عشوائية فائقة القوة (مثل: <code>X#9kL!m2@vQ4nR7</code>) لكل حساب جديد، فلا تحتاج لابتكارها بنفسك.</li>
+    <li><strong>الملء التلقائي (Auto-fill):</strong> يملأ حقول تسجيل الدخول تلقائياً في المتصفح والتطبيقات، فلا حاجة للنسخ واللصق أو الكتابة اليدوية.</li>
+    <li><strong>تنبيهات الأمان:</strong> يُنبّهك عند استخدام كلمة مرور مكررة أو ضعيفة أو ظهرت في تسريب بيانات.</li>
+    <li><strong>المزامنة بين الأجهزة:</strong> يتيح لك الوصول لكلمات مرورك من الهاتف والكمبيوتر والجهاز اللوحي بأمان.</li>
+</ul>
+
+<h4>📊 مقارنة بين أشهر مديري كلمات المرور</h4>
+<table class="data-table">
+    <thead>
+        <tr>
+            <th>البرنامج</th>
+            <th>السعر</th>
+            <th>المنصات</th>
+            <th>مفتوح المصدر؟</th>
+            <th>الميزة الأبرز</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><strong>Bitwarden</strong></td>
+            <td>مجاني (مع خطة مدفوعة)</td>
+            <td>جميع المنصات</td>
+            <td>✓ نعم</td>
+            <td>مفتوح المصدر وآمن جداً</td>
+        </tr>
+        <tr>
+            <td><strong>KeePass</strong></td>
+            <td>مجاني بالكامل</td>
+            <td>Windows أساساً + إضافات</td>
+            <td>✓ نعم</td>
+            <td>تخزين محلي بالكامل</td>
+        </tr>
+        <tr>
+            <td><strong>مدير المتصفح المدمج</strong></td>
+            <td>مجاني</td>
+            <td>حسب المتصفح</td>
+            <td>يعتمد على المتصفح</td>
+            <td>مدمج ولا يحتاج تثبيت</td>
+        </tr>
+    </tbody>
+</table>
+
+<div class="info-card warning">
+    <div class="card-title">⚠️ تحذير مهم: كلمة المرور الرئيسية</div>
+    <p>كلمة المرور الرئيسية (Master Password) هي المفتاح الوحيد لخزنتك. إذا نسيتها، <strong>لن تتمكن من استعادة أي كلمة مرور</strong> محفوظة بداخلها. لذلك:</p>
+    <ul class="custom-list danger">
+        <li>اجعلها طويلة جداً (16 حرفاً على الأقل) ومُعقّدة</li>
+        <li>استخدم طريقة العبارة التي تعلمتها في المهمة الأولى</li>
+        <li>لا تشاركها مع أي شخص مهما كان</li>
+        <li>اكتبها على ورقة واحفظها في مكان آمن فعلي (خزنة حقيقية) كنسخة احتياطية</li>
+        <li>فعّل المصادقة الثنائية (2FA) على مدير كلمات المرور نفسه لحماية إضافية</li>
+    </ul>
+</div>
+
+<div class="summary-box">
+    <h3>📌 ملخص المستوى الأول — حماية كلمات المرور</h3>
+    <ul>
+        <li>كلمات المرور الضعيفة هي السبب الأول لاختراق الحسابات</li>
+        <li>استخدم عبارات مرور طويلة ومتنوعة بدلاً من كلمات قصيرة</li>
+        <li>لا تُعِد استخدام نفس كلمة المرور أبداً</li>
+        <li>استخدم مدير كلمات مرور لإدارة جميع حساباتك</li>
+        <li>فعّل المصادقة الثنائية كلما أمكن ذلك</li>
+        <li>افهم كيف يفكر المهاجمون لتحمي نفسك منهم</li>
+    </ul>
+</div>
+
+<!-- ================= المستوى الثاني ================= -->
+<h2 style="color:#34a853;border-bottom-color:#34a853;">🌐 المستوى الثاني: أمن الشبكات (Network Security)</h2>
+
+<div class="info-card tip">
+    <div class="card-title">🎯 الفئة المستهدفة</div>
+    <p>هذا المستوى مُصمَّم لطلاب المرحلة <strong>الإعدادية والثانوية (Junior &amp; Senior)</strong>. ستتعلم كيف تعمل الشبكات وكيف تؤمّن شبكتك المنزلية من التهديدات.</p>
+</div>
+
+<p>كل جهاز تستخدمه متصل بشبكة — سواء شبكة Wi-Fi في منزلك أو شبكة المدرسة أو بيانات الهاتف المحمول. فهم كيف تعمل هذه الشبكات وكيف تحميها هو أساس الأمن السيبراني العملي. في هذا المستوى، ستنتقل من مستخدم عادي للشبكة إلى شخص يفهم ما يحدث "خلف الكواليس" ويستطيع حماية نفسه.</p>
+
+<h3>🔹 المهمة 1: فهم كيف تعمل الشبكات</h3>
+
+<h4>ما هي الشبكة؟</h4>
+<p>الشبكة هي مجموعة من الأجهزة المتصلة ببعضها البعض لتبادل البيانات والمعلومات. عندما تفتح موقعاً على الإنترنت، يمر طلبك عبر عدة مراحل وأجهزة قبل أن تظهر لك الصفحة. فهم هذه المراحل يساعدك على معرفة أين يمكن أن تحدث الهجمات وكيف تمنعها.</p>
+
+<h4>مكونات الشبكة الأساسية</h4>
+<div class="icon-grid">
+    <div class="icon-card">
+        <div class="emoji">💻</div>
+        <div class="label">الأجهزة (Devices)</div>
+        <div class="desc">الكمبيوتر، الهاتف، الطابعة — أي جهاز يتصل بالشبكة</div>
+    </div>
+    <div class="icon-card">
+        <div class="emoji">📡</div>
+        <div class="label">الراوتر (Router)</div>
+        <div class="desc">الموجّه الذي يربط شبكتك المنزلية بالإنترنت ويوزّع الاتصال</div>
+    </div>
+    <div class="icon-card">
+        <div class="emoji">🛡️</div>
+        <div class="label">جدار الحماية (Firewall)</div>
+        <div class="desc">حارس البوابة الذي يفلّتر حركة البيانات ويمنع الدخول غير المصرح</div>
+    </div>
+    <div class="icon-card">
+        <div class="emoji">🔄</div>
+        <div class="label">المحوّل (Switch)</div>
+        <div class="desc">يربط الأجهزة داخل الشبكة المحلية ببعضها البعض</div>
+    </div>
+</div>
+
+<h4>ما هو عنوان IP؟</h4>
+<p>عنوان IP يشبه عنوان منزلك في العالم الحقيقي. كل جهاز متصل بالإنترنت لديه عنوان IP فريد (مثل: <code>192.168.1.5</code>) يُستخدم لتحديد هويته وإيصال البيانات إليه. توجد نسختان: <strong>IPv4</strong> (مثل: 192.168.1.1) و<strong>IPv6</strong> (أحدث وأطول، لتوفير عناوين أكثر للأجهزة المتزايدة).</p>
+
+<h4>البروتوكولات الأساسية</h4>
+<table class="data-table">
+    <thead>
+        <tr>
+            <th>البروتوكول</th>
+            <th>الاسم الكامل</th>
+            <th>الوظيفة</th>
+            <th>تشبيه من الحياة</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><strong>TCP/IP</strong></td>
+            <td>Transmission Control Protocol / Internet Protocol</td>
+            <td>القاعدة الأساسية لنقل البيانات عبر الإنترنت</td>
+            <td>نظام البريد الذي يُقسّم الرسالة لأجزاء ويعيد تجميعها</td>
+        </tr>
+        <tr>
+            <td><strong>DNS</strong></td>
+            <td>Domain Name System</td>
+            <td>يحوّل أسماء المواقع إلى عناوين IP</td>
+            <td>دليل الهاتف الذي يحوّل الأسماء إلى أرقام</td>
+        </tr>
+        <tr>
+            <td><strong>HTTP / HTTPS</strong></td>
+            <td>HyperText Transfer Protocol (Secure)</td>
+            <td>نقل صفحات الويب بين المتصفح والخادم</td>
+            <td>HTTP = بطاقة بريدية مكشوفة، HTTPS = رسالة في ظرف مختوم</td>
+        </tr>
+        <tr>
+            <td><strong>Wi-Fi</strong></td>
+            <td>Wireless Fidelity</td>
+            <td>بروتوكول الاتصال اللاسلكي بين الأجهزة والراوتر</td>
+            <td>موجات الراديو التي تحمل بياناتك عبر الهواء</td>
+        </tr>
+    </tbody>
+</table>
+
+<h3>🔹 المهمة 2: إعداد شبكة محاكاة آمنة</h3>
+
+<p>الآن بعد أن فهمت مكونات الشبكة، حان الوقت لتطبيق ما تعلمته. إليك <strong>7 خطوات عملية</strong> لتأمين الراوتر المنزلي وجعل شبكتك حصناً رقمياً:</p>
+
+<ul class="num-list">
+    <li><strong>تغيير كلمة المرور الافتراضية للراوتر:</strong> معظم أجهزة الراوتر تأتي بكلمة مرور افتراضية (مثل admin/admin). المهاجمون يعرفون هذه الكلمات. غيّرها فوراً إلى كلمة مرور قوية باستخدام ما تعلمته في المستوى الأول.</li>
+    <li><strong>تغيير اسم الشبكة (SSID):</strong> لا تستخدم الاسم الافتراضي (مثل TP-Link_A4F2) لأنه يكشف نوع الراوتر. اختر اسماً لا يدل على هويتك أو عنوانك. تجنّب أسماء مثل "شبكة عائلة أحمد" أو "شقة 5 الطابق 3".</li>
+    <li><strong>استخدام تشفير WPA3 أو WPA2:</strong> في إعدادات الراوتر، اختر WPA3 (الأحدث والأقوى) أو WPA2 كحد أدنى. لا تستخدم WEP أبداً لأنه قابل للكسر في دقائق. تشفير WPA يحمي بياناتك أثناء انتقالها عبر الهواء.</li>
+    <li><strong>تفعيل جدار الحماية المُدمج:</strong> معظم أجهزة الراوتر تحتوي على جدار حماية مُدمج. تأكد من تفعيله عبر صفحة إعدادات الراوتر (عادة 192.168.1.1 أو 192.168.0.1).</li>
+    <li><strong>تعطيل WPS:</strong> خاصية WPS (Wi-Fi Protected Setup) تسهّل الاتصال بالشبكة بضغطة زر، لكنها تحتوي على ثغرة أمنية خطيرة تسمح للمهاجمين بكسر الشبكة. عطّلها من إعدادات الراوتر.</li>
+    <li><strong>تحديث البرنامج الثابت (Firmware):</strong> تصدر الشركات المصنّعة تحديثات أمنية لإصلاح الثغرات. ادخل إلى صفحة إعدادات الراوتر بشكل دوري وتحقق من وجود تحديثات.</li>
+    <li><strong>إنشاء شبكة ضيوف (Guest Network):</strong> أنشئ شبكة منفصلة للزوار والأجهزة الذكية (IoT). هذا يعزل أجهزتك الرئيسية عن أي جهاز ضيف قد يكون مصاباً ببرمجيات خبيثة.</li>
+</ul>
+
+<h3>🔹 المهمة 3: اكتشاف ومنع البرمجيات الخبيثة على الشبكة</h3>
+
+<p>الشبكة ليست فقط وسيلة اتصال — بل يمكن أن تكون طريقاً لانتشار البرمجيات الخبيثة. إليك أبرز طرق الانتشار عبر الشبكات:</p>
+
+<ul class="custom-list danger">
+    <li><strong>الديدان (Worms):</strong> برمجيات خبيثة تنتشر تلقائياً عبر الشبكة دون تدخل المستخدم. يكفي أن يكون جهاز واحد مصاباً لينتشر الضرر لكل الأجهزة المتصلة.</li>
+    <li><strong>هجوم الرجل في المنتصف (MITM):</strong> يتموضع المهاجم بين جهازك والراوتر، فيستطيع قراءة كل بياناتك أو تعديلها دون علمك. شائع جداً في شبكات Wi-Fi العامة.</li>
+    <li><strong>انتحال ARP (ARP Spoofing):</strong> يخدع المهاجم الأجهزة على الشبكة لتوجيه بياناتها إليه بدلاً من الراوتر الحقيقي، مما يتيح له التنصّت أو تعديل البيانات.</li>
+</ul>
+
+<h4>أدوات الحماية على الشبكة</h4>
+<table class="data-table">
+    <thead>
+        <tr>
+            <th>الأداة</th>
+            <th>الوظيفة</th>
+            <th>تشبيه</th>
+            <th>أمثلة</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><strong>جدار الحماية (Firewall)</strong></td>
+            <td>فلترة حركة البيانات ومنع الاتصالات المشبوهة</td>
+            <td>حارس البوابة</td>
+            <td>Windows Firewall, pfSense</td>
+        </tr>
+        <tr>
+            <td><strong>مضاد الفيروسات (Antivirus)</strong></td>
+            <td>كشف وإزالة البرمجيات الخبيثة</td>
+            <td>جهاز المناعة</td>
+            <td>Windows Defender, Malwarebytes</td>
+        </tr>
+        <tr>
+            <td><strong>نظام كشف التسلل (IDS)</strong></td>
+            <td>مراقبة الشبكة واكتشاف الأنشطة غير الطبيعية</td>
+            <td>كاميرا المراقبة</td>
+            <td>Snort, Suricata</td>
+        </tr>
+        <tr>
+            <td><strong>VPN</strong></td>
+            <td>تشفير اتصالك وإخفاء عنوان IP الخاص بك</td>
+            <td>نفق سري مُشفّر</td>
+            <td>ProtonVPN, WireGuard</td>
+        </tr>
+    </tbody>
+</table>
+
+<div class="info-card highlight">
+    <div class="card-title">🔨 تمرين عملي: فحص شبكتك المنزلية</div>
+    <p>جرّب الخطوات التالية لفحص أمان شبكتك المنزلية:</p>
+    <ul class="check-list">
+        <li>ادخل إلى إعدادات الراوتر (عادة <code>192.168.1.1</code>) وتحقق من نوع التشفير</li>
+        <li>تحقق من قائمة الأجهزة المتصلة — هل تعرف كل جهاز؟</li>
+        <li>تأكد من تعطيل خاصية WPS</li>
+        <li>تحقق من تحديث البرنامج الثابت للراوتر</li>
+        <li>غيّر كلمة مرور الراوتر إذا كانت لا تزال الافتراضية</li>
+        <li>أنشئ شبكة ضيوف إذا لم تكن موجودة</li>
+    </ul>
+</div>
+
+<div class="summary-box">
+    <h3>📌 ملخص المستوى الثاني — أمن الشبكات</h3>
+    <ul>
+        <li>الشبكة تتكوّن من أجهزة وراوتر ومحوّل وجدار حماية</li>
+        <li>عنوان IP هو هوية جهازك على الشبكة</li>
+        <li>HTTPS أفضل من HTTP لأنه يُشفّر البيانات أثناء النقل</li>
+        <li>أمّن راوترك المنزلي بـ 7 خطوات أساسية</li>
+        <li>الديدان وهجمات MITM من أخطر تهديدات الشبكات</li>
+        <li>استخدم VPN عند الاتصال بشبكات Wi-Fi عامة</li>
+    </ul>
+</div>
+
+<!-- ================= المستوى الثالث ================= -->
+<h2 style="color:#d97706;border-bottom-color:#d97706;">🌐 المستوى الثالث: السلامة على الإنترنت (Online Safety)</h2>
+
+<div class="info-card tip">
+    <div class="card-title">🎯 الفئة المستهدفة</div>
+    <p>هذا المستوى مُصمَّم للطلاب <strong>المتقدمين والمحترفين (Senior &amp; Professional)</strong>. يتناول مهارات حياتية رقمية ضرورية للبقاء آمناً على الإنترنت.</p>
+</div>
+
+<p>الإنترنت عالم مفتوح يحتوي على فرص هائلة، لكنه يحتوي أيضاً على مخاطر كثيرة: حسابات مزيفة تحاول خداعك، رسائل تصيّد تسرق بياناتك، ومحتوى مُضلّل ينتشر بسرعة. في هذا المستوى ستتعلم كيف تُميّز الحقيقي من المزيف وتحمي نفسك أثناء تواجدك على الإنترنت.</p>
+
+<h3>🔹 المهمة 1: التعرف على الحسابات المزيفة</h3>
+
+<h4>لماذا تُنشأ الحسابات المزيفة؟</h4>
+<ul class="custom-list danger">
+    <li><strong>الاحتيال المالي:</strong> خداعك لإرسال أموال أو مشاركة بيانات بطاقتك المصرفية</li>
+    <li><strong>سرقة المعلومات:</strong> جمع بياناتك الشخصية لاستخدامها في هجمات مستهدفة</li>
+    <li><strong>نشر البرمجيات الخبيثة:</strong> إرسال روابط تحتوي على فيروسات أو برامج تجسس</li>
+    <li><strong>التنمّر الإلكتروني:</strong> مضايقة الآخرين مع إخفاء الهوية الحقيقية</li>
+    <li><strong>التلاعب بالرأي العام:</strong> نشر أخبار كاذبة أو دعاية سياسية</li>
+    <li><strong>الابتزاز:</strong> بناء علاقة ثقة مزيفة ثم استغلالها للابتزاز</li>
+</ul>
+
+<h4>🔍 قائمة فحص الحسابات المزيفة</h4>
+<table class="data-table">
+    <thead>
+        <tr>
+            <th>العلامة</th>
+            <th>التفاصيل</th>
+            <th>مستوى الخطر</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>📷 صورة شخصية مثالية جداً</td>
+            <td>صور مأخوذة من الإنترنت أو مُولّدة بالذكاء الاصطناعي</td>
+            <td style="color:#ea4335;"><strong>مرتفع</strong></td>
+        </tr>
+        <tr>
+            <td>📅 حساب جديد جداً</td>
+            <td>تاريخ إنشاء حديث مع نشاط مكثف مفاجئ</td>
+            <td style="color:#ea4335;"><strong>مرتفع</strong></td>
+        </tr>
+        <tr>
+            <td>👥 أصدقاء قليلون أو وهميون</td>
+            <td>عدد أصدقاء قليل جداً أو أصدقاء من بلدان متباعدة بلا رابط</td>
+            <td style="color:#f59e0b;"><strong>متوسط</strong></td>
+        </tr>
+        <tr>
+            <td>💬 رسائل سريعة وعاطفية</td>
+            <td>يتواصل بسرعة غير طبيعية ويستخدم عبارات عاطفية مبالغ فيها</td>
+            <td style="color:#ea4335;"><strong>مرتفع</strong></td>
+        </tr>
+        <tr>
+            <td>🔗 يرسل روابط باستمرار</td>
+            <td>يشارك روابط مشبوهة أو عروض "رابحة" بشكل متكرر</td>
+            <td style="color:#ea4335;"><strong>مرتفع</strong></td>
+        </tr>
+        <tr>
+            <td>👤 لا يوجد محتوى شخصي حقيقي</td>
+            <td>لا صور عائلية، لا تفاعل حقيقي، منشورات منسوخة</td>
+            <td style="color:#f59e0b;"><strong>متوسط</strong></td>
+        </tr>
+        <tr>
+            <td>💰 يطلب مالاً أو معلومات</td>
+            <td>يطلب تحويل أموال أو مشاركة بيانات شخصية حساسة</td>
+            <td style="color:#ea4335;"><strong>مرتفع جداً</strong></td>
+        </tr>
+    </tbody>
+</table>
+
+<h4>كيف تتحقق من صور الملفات الشخصية؟</h4>
+<ul class="num-list">
+    <li><strong>البحث العكسي بالصور (Google Images):</strong> انقر بزر الفأرة الأيمن على الصورة واختر "البحث عن الصورة في Google". إذا ظهرت الصورة في مواقع أخرى بأسماء مختلفة، فهي مسروقة.</li>
+    <li><strong>فحص تفاصيل الصورة:</strong> الصور المُولّدة بالذكاء الاصطناعي غالباً تحتوي على أخطاء دقيقة: أذن مشوّهة، خلفية ضبابية غير طبيعية، أصابع زائدة أو مفقودة.</li>
+    <li><strong>استخدام أدوات كشف AI:</strong> مواقع مثل "AI or Not" و"Hive Moderation" تساعد في كشف الصور المُولّدة بالذكاء الاصطناعي.</li>
+</ul>
+
+<h4>كيف تُبلّغ عن حساب مزيف؟</h4>
+<ul class="num-list">
+    <li>انتقل إلى الملف الشخصي المشبوه</li>
+    <li>انقر على النقاط الثلاث (…) أو زر "الإبلاغ"</li>
+    <li>اختر "حساب مزيف" أو "انتحال شخصية"</li>
+    <li>أضف أي تفاصيل إضافية تدعم البلاغ</li>
+    <li>احظر الحساب فوراً لحماية نفسك أثناء معالجة البلاغ</li>
+</ul>
+
+<h3>🔹 المهمة 2: التعرف على رسائل التصيد الاحتيالي</h3>
+
+<p>رسائل التصيد (Phishing) هي رسائل بريد إلكتروني أو رسائل نصية تبدو وكأنها من جهة موثوقة (بنك، شركة، جامعة) لكنها في الحقيقة من مهاجمين يحاولون سرقة بياناتك. إليك <strong>7 عناصر يجب فحصها</strong> في أي رسالة مشبوهة:</p>
+
+<ul class="num-list">
+    <li><strong>عنوان المُرسل:</strong> تحقق من البريد الإلكتروني بالكامل. المهاجمون يستخدمون عناوين مشابهة مثل <code>support@paypa1.com</code> (رقم 1 بدل حرف l) أو <code>noreply@bankk.com</code> (حرف مكرر).</li>
+    <li><strong>الاستعجال المبالغ فيه:</strong> "حسابك سيُغلق خلال 24 ساعة!" أو "اضغط الآن وإلا ستخسر!" — الجهات الحقيقية نادراً ما تُهدّد بهذا الشكل.</li>
+    <li><strong>الأخطاء اللغوية:</strong> رسائل التصيد غالباً تحتوي على أخطاء إملائية ونحوية وترجمة آلية سيئة.</li>
+    <li><strong>الروابط المشبوهة:</strong> مرّر الفأرة فوق الرابط (دون النقر!) وتحقق من العنوان الحقيقي. إذا كان مختلفاً عن ما هو مكتوب — لا تضغط.</li>
+    <li><strong>المرفقات غير المتوقعة:</strong> لا تفتح ملفات مرفقة من مصادر مجهولة، خاصة ملفات <code>.exe</code> و<code>.zip</code> و<code>.docm</code>.</li>
+    <li><strong>طلب معلومات حساسة:</strong> لن يطلب منك بنك حقيقي كلمة مرورك أو رقم بطاقتك عبر البريد الإلكتروني أبداً.</li>
+    <li><strong>التحية العامة:</strong> "عزيزي العميل" بدلاً من اسمك الحقيقي قد تكون علامة على رسالة جماعية مُرسلة لآلاف الأشخاص.</li>
+</ul>
+
+<div class="info-card warning">
+    <div class="card-title">⚠️ أمثلة شائعة لرسائل التصيد</div>
+    <ul class="custom-list danger">
+        <li>"مبروك! لقد ربحت جائزة بقيمة 10,000$. اضغط هنا لاستلامها" — لا أحد يُعطيك مالاً مجاناً</li>
+        <li>"تم رصد نشاط مشبوه على حسابك. أدخل كلمة مرورك للتحقق" — البنك الحقيقي سيطلب منك الاتصال هاتفياً</li>
+        <li>"لديك طرد ينتظرك. ادفع 2$ لرسوم التوصيل" — يريدون بيانات بطاقتك</li>
+        <li>"صديقك أرسل لك صورة!" مع رابط غريب — حساب صديقك قد يكون مخترقاً</li>
+        <li>"أنا أمير نيجيري وأحتاج مساعدتك لتحويل 5 ملايين دولار" — من أقدم وأشهر عمليات الاحتيال</li>
+    </ul>
+</div>
+
+<h3>🔹 المهمة 3: آداب الإنترنت (Netiquette)</h3>
+
+<p>آداب الإنترنت (Netiquette) هي مجموعة من القواعد السلوكية التي تجعل الإنترنت مكاناً أفضل وأكثر أماناً للجميع. اتباع هذه القواعد يحميك ويحمي الآخرين:</p>
+
+<ul class="check-list">
+    <li><strong>فكّر قبل أن تنشر:</strong> أي شيء تنشره على الإنترنت قد يبقى للأبد. اسأل نفسك: "هل سأكون مرتاحاً لو رأى هذا المنشور والداي أو معلمي؟"</li>
+    <li><strong>احترم خصوصية الآخرين:</strong> لا تنشر صور أو معلومات أشخاص آخرين دون إذنهم الصريح.</li>
+    <li><strong>لا تشارك في التنمّر الإلكتروني:</strong> لا تنشر تعليقات مسيئة أو تشارك في السخرية من الآخرين. وإذا شهدت تنمّراً، بلّغ عنه.</li>
+    <li><strong>تحقّق قبل أن تُشارك:</strong> لا تُعِد نشر أخبار أو معلومات دون التأكد من صحتها. الأخبار الكاذبة تنتشر أسرع من الحقيقية.</li>
+    <li><strong>استخدم لغة محترمة:</strong> تذكّر أن خلف كل شاشة إنسان حقيقي له مشاعر. تعامل مع الآخرين كما تحب أن يتعاملوا معك.</li>
+    <li><strong>احمِ معلوماتك الشخصية:</strong> لا تشارك عنوان منزلك أو رقم هاتفك أو اسم مدرستك مع غرباء على الإنترنت.</li>
+    <li><strong>أبلغ عن المحتوى الضار:</strong> إذا رأيت محتوى مُسيئاً أو خطيراً أو غير قانوني، استخدم أزرار الإبلاغ في المنصة فوراً.</li>
+</ul>
+
+<div class="summary-box">
+    <h3>📌 ملخص المستوى الثالث — السلامة على الإنترنت</h3>
+    <ul>
+        <li>الحسابات المزيفة لها علامات واضحة يمكن كشفها بالملاحظة</li>
+        <li>استخدم البحث العكسي للصور لكشف الصور المسروقة أو المُولّدة</li>
+        <li>رسائل التصيد تعتمد على الاستعجال والخوف — توقف وفكّر</li>
+        <li>لن يطلب منك بنك أو شركة حقيقية كلمة مرورك عبر البريد</li>
+        <li>آداب الإنترنت ليست اختيارية — هي أساس مجتمع رقمي آمن</li>
+        <li>بلّغ عن الحسابات المزيفة والمحتوى الضار لحماية نفسك والآخرين</li>
+    </ul>
+</div>
+
+<!-- ================= المستوى الرابع ================= -->
+<h2 style="color:#166534;border-bottom-color:#166534;">🔒 المستوى الرابع: حماية البيانات (Data Protection)</h2>
+
+<div class="info-card tip">
+    <div class="card-title">🎯 الفئة المستهدفة</div>
+    <p>هذا المستوى مُصمَّم للطلاب <strong>المتقدمين والمحترفين (Senior &amp; Professional)</strong>. يتناول مفاهيم متقدمة في تشفير البيانات وحمايتها.</p>
+</div>
+
+<p>بياناتك هي أثمن ما تملك في العالم الرقمي: صورك، مستنداتك، مشاريعك الدراسية، رسائلك الخاصة. في هذا المستوى ستتعلم كيف تحمي هذه البيانات بالتشفير، وكيف تضمن عدم فقدانها بالنسخ الاحتياطي، وكيف تخزّنها بأمان في السحابة.</p>
+
+<h3>🔹 المهمة 1: تشفير وفك تشفير الملفات</h3>
+
+<h4>ما هو التشفير؟</h4>
+<p><strong>التشفير (Encryption)</strong> هو عملية تحويل البيانات القابلة للقراءة إلى رموز غير مفهومة لا يستطيع فكّها إلا من يملك المفتاح الصحيح. إنه الأساس الذي يقوم عليه أمن البيانات في العالم الحديث.</p>
+
+<div class="info-card highlight">
+    <div class="card-title">💡 تشبيه بسيط</div>
+    <p>تخيّل أنك تريد إرسال رسالة سرية لصديقك. تضع الرسالة داخل <strong>صندوق معدني مُقفل</strong>. أنت وصديقك فقط تملكان نسخة من المفتاح. حتى لو سرق شخص الصندوق، لن يستطيع قراءة الرسالة بدون المفتاح. هذا بالضبط ما يفعله التشفير مع بياناتك الرقمية.</p>
+</div>
+
+<h4>أنواع التشفير</h4>
+<table class="data-table">
+    <thead>
+        <tr>
+            <th>النوع</th>
+            <th>الاسم بالإنجليزية</th>
+            <th>كيف يعمل</th>
+            <th>الاستخدام</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><strong>التشفير المتماثل</strong></td>
+            <td>Symmetric Encryption</td>
+            <td>مفتاح واحد للتشفير وفك التشفير — مثل مفتاح واحد يفتح ويُقفل الصندوق</td>
+            <td>تشفير الملفات المحلية، تشفير الأقراص</td>
+        </tr>
+        <tr>
+            <td><strong>التشفير غير المتماثل</strong></td>
+            <td>Asymmetric Encryption</td>
+            <td>مفتاحان: عام (للتشفير) وخاص (لفك التشفير) — مثل صندوق بريد يستطيع الجميع وضع رسائل فيه لكنك وحدك تفتحه</td>
+            <td>البريد الإلكتروني المُشفّر، HTTPS، التوقيع الرقمي</td>
+        </tr>
+        <tr>
+            <td><strong>تشفير القرص الكامل</strong></td>
+            <td>Full Disk Encryption</td>
+            <td>تشفير كل محتويات القرص الصلب — إذا سُرق الجهاز، لا يمكن قراءة أي ملف</td>
+            <td>حماية الأجهزة المحمولة والكمبيوترات</td>
+        </tr>
+    </tbody>
+</table>
+
+<h4>أمثلة حقيقية للتشفير في حياتك اليومية</h4>
+<ul class="custom-list success">
+    <li><strong>WhatsApp:</strong> يستخدم التشفير من الطرف للطرف (End-to-End) — حتى شركة واتساب نفسها لا تستطيع قراءة رسائلك</li>
+    <li><strong>HTTPS:</strong> عندما ترى القفل 🔒 بجوار عنوان الموقع، بياناتك مُشفّرة أثناء الانتقال بين جهازك والخادم</li>
+    <li><strong>BitLocker:</strong> أداة تشفير القرص الكامل في Windows — تحمي جميع ملفاتك إذا سُرق كمبيوترك المحمول</li>
+    <li><strong>FileVault:</strong> نظير BitLocker في أجهزة Mac من Apple</li>
+</ul>
+
+<h4>✍️ تمرين عملي: شيفرة قيصر (Caesar Cipher)</h4>
+<p>شيفرة قيصر هي من أقدم طرق التشفير في التاريخ. استخدمها يوليوس قيصر لإرسال رسائل عسكرية سرية. الفكرة بسيطة: نحرّك كل حرف عدداً ثابتاً من المواقع في الأبجدية.</p>
+
+<div class="info-card">
+    <div class="card-title">🔐 مثال: تشفير بإزاحة 3</div>
+    <p>النص الأصلي: <strong>HELLO</strong></p>
+    <p>H → K &nbsp;|&nbsp; E → H &nbsp;|&nbsp; L → O &nbsp;|&nbsp; L → O &nbsp;|&nbsp; O → R</p>
+    <p>النص المُشفّر: <strong>KHOOR</strong></p>
+    <p>لفك التشفير: نحرّك كل حرف 3 مواقع للخلف.</p>
+    <p><strong>جرّب بنفسك:</strong> شفّر كلمة "CYBER" بإزاحة 5. ما النتيجة؟</p>
+</div>
+
+<div class="did-you-know">
+    <div class="title">💡 هل تعلم؟</div>
+    <p>شيفرة قيصر سهلة الكسر اليوم (26 احتمالاً فقط!)، لكنها أساس فهم التشفير الحديث. خوارزميات اليوم مثل AES-256 تحتاج مليارات السنين لكسرها حتى بأسرع الحواسيب.</p>
+</div>
+
+<h3>🔹 المهمة 2: أهمية النسخ الاحتياطي</h3>
+
+<p>النسخ الاحتياطي (Backup) هو إنشاء نسخة إضافية من بياناتك المهمة وحفظها في مكان آمن منفصل. القاعدة الذهبية هي <strong>قاعدة 3-2-1</strong>: 3 نسخ من بياناتك، على 2 وسيطَين مختلفَين، ونسخة 1 واحدة في مكان خارجي.</p>
+
+<h4>أنواع النسخ الاحتياطي</h4>
+<table class="data-table">
+    <thead>
+        <tr>
+            <th>النوع</th>
+            <th>الوصف</th>
+            <th>المميزات</th>
+            <th>العيوب</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><strong>نسخ كامل (Full)</strong></td>
+            <td>نسخ جميع البيانات بالكامل في كل مرة</td>
+            <td>الاستعادة سهلة وسريعة</td>
+            <td>يحتاج مساحة كبيرة ووقتاً طويلاً</td>
+        </tr>
+        <tr>
+            <td><strong>نسخ تفاضلي (Differential)</strong></td>
+            <td>نسخ التغييرات منذ آخر نسخ كامل</td>
+            <td>أسرع من النسخ الكامل، استعادة معقولة</td>
+            <td>يكبر الحجم مع مرور الوقت</td>
+        </tr>
+        <tr>
+            <td><strong>نسخ تزايدي (Incremental)</strong></td>
+            <td>نسخ التغييرات منذ آخر نسخ من أي نوع</td>
+            <td>أصغر حجماً وأسرع تنفيذاً</td>
+            <td>الاستعادة أبطأ (تحتاج كل النسخ السابقة)</td>
+        </tr>
+    </tbody>
+</table>
+
+<h4>متى تحتاج النسخ الاحتياطي؟</h4>
+<ul class="custom-list danger">
+    <li><strong>هجوم فيروس الفدية (Ransomware):</strong> يُشفّر المهاجم جميع ملفاتك ويطلب فدية مالية. النسخة الاحتياطية تنقذك من دفع أي شيء.</li>
+    <li><strong>عطل في القرص الصلب:</strong> الأقراص الصلبة لها عمر افتراضي. قد تتعطل فجأة وتفقد كل بياناتك.</li>
+    <li><strong>حذف غير مقصود:</strong> الجميع يحذف ملفات بالخطأ أحياناً. النسخة الاحتياطية شبكة أمان ضد الأخطاء البشرية.</li>
+    <li><strong>سرقة الجهاز أو فقدانه:</strong> إذا سُرق هاتفك أو كمبيوترك، تضمن النسخة الاحتياطية أن بياناتك لا تضيع.</li>
+    <li><strong>الكوارث الطبيعية:</strong> حريق، فيضان، أو أي حدث يُدمّر أجهزتك. النسخة السحابية تظل سالمة.</li>
+</ul>
+
+<h3>🔹 المهمة 3: التخزين السحابي الآمن</h3>
+
+<h4>ما هو التخزين السحابي؟</h4>
+<p>التخزين السحابي (Cloud Storage) يعني حفظ ملفاتك على خوادم شركات متخصصة عبر الإنترنت بدلاً من جهازك فقط. يمكنك الوصول إلى ملفاتك من أي مكان وأي جهاز. لكن الراحة تأتي مع مسؤولية: يجب أن تتأكد من أن بياناتك محمية.</p>
+
+<h4>مقارنة بين خدمات التخزين السحابي</h4>
+<table class="data-table">
+    <thead>
+        <tr>
+            <th>الخدمة</th>
+            <th>المساحة المجانية</th>
+            <th>التشفير</th>
+            <th>المنصات</th>
+            <th>ملاحظات</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><strong>Google Drive</strong></td>
+            <td>15 جيجابايت</td>
+            <td>تشفير أثناء النقل والتخزين</td>
+            <td>جميع المنصات</td>
+            <td>متكامل مع Gmail وGoogle Docs</td>
+        </tr>
+        <tr>
+            <td><strong>OneDrive</strong></td>
+            <td>5 جيجابايت</td>
+            <td>تشفير أثناء النقل والتخزين</td>
+            <td>جميع المنصات</td>
+            <td>متكامل مع Windows وOffice 365</td>
+        </tr>
+        <tr>
+            <td><strong>iCloud</strong></td>
+            <td>5 جيجابايت</td>
+            <td>تشفير أثناء النقل والتخزين</td>
+            <td>Apple أساساً + ويب</td>
+            <td>الأفضل لمستخدمي أجهزة Apple</td>
+        </tr>
+    </tbody>
+</table>
+
+<h4>قواعد التخزين السحابي الآمن</h4>
+<ul class="check-list">
+    <li>فعّل المصادقة الثنائية (2FA) على حسابك السحابي</li>
+    <li>استخدم كلمة مرور قوية وفريدة لحسابك السحابي</li>
+    <li>شفّر الملفات الحساسة قبل رفعها إلى السحابة</li>
+    <li>راجع أذونات المشاركة بشكل دوري — من يستطيع الوصول لملفاتك؟</li>
+    <li>لا تحفظ كلمات مرور أو بيانات مصرفية في ملفات نصية عادية على السحابة</li>
+    <li>تحقق من نشاط الحساب — هل هناك تسجيل دخول من أجهزة غير معروفة؟</li>
+    <li>لا تعتمد على السحابة وحدها — احتفظ بنسخة محلية أيضاً</li>
+</ul>
+
+<div class="summary-box">
+    <h3>📌 ملخص المستوى الرابع — حماية البيانات</h3>
+    <ul>
+        <li>التشفير يحوّل بياناتك إلى رموز لا يفكّها إلا من يملك المفتاح</li>
+        <li>التشفير المتماثل يستخدم مفتاحاً واحداً، وغير المتماثل يستخدم مفتاحَين</li>
+        <li>النسخ الاحتياطي ينقذك من الفدية وأعطال الأجهزة والحذف بالخطأ</li>
+        <li>اتبع قاعدة 3-2-1 للنسخ الاحتياطي الآمن</li>
+        <li>التخزين السحابي مفيد لكن يحتاج إعدادات أمان صحيحة</li>
+        <li>شفّر الملفات الحساسة دائماً قبل رفعها إلى أي خدمة سحابية</li>
+    </ul>
+</div>
+
+<!-- ================= المستوى الخامس ================= -->
+<h2 style="color:#ea4335;border-bottom-color:#ea4335;">🚨 المستوى الخامس: الاستجابة للحوادث (Incident Response)</h2>
+
+<div class="info-card tip">
+    <div class="card-title">🎯 الفئة المستهدفة</div>
+    <p>هذا المستوى مُصمَّم <strong>للمحترفين فقط (Professional)</strong>. يتطلب فهماً جيداً للمستويات السابقة ويتناول مهارات متقدمة في التعامل مع الحوادث الأمنية.</p>
+</div>
+
+<p><strong>الاستجابة للحوادث (Incident Response)</strong> هي العملية المنظّمة للتعامل مع أي حادث أمني — سواء كان اختراقاً، أو تسريب بيانات، أو هجوم فدية، أو أي تهديد آخر. الهدف ليس فقط إيقاف الهجوم، بل أيضاً تقليل الأضرار واستعادة الأنظمة والتعلّم من التجربة لمنع تكرارها.</p>
+
+<div class="info-card highlight">
+    <div class="card-title">💡 تشبيه: فريق الإطفاء</div>
+    <p>تخيّل أن مبنى اشتعل فيه حريق. فريق الإطفاء لا يأتي ويرش الماء عشوائياً. لديهم <strong>خطة محكمة</strong>: يقيّمون الموقف أولاً، يُخلون المبنى، يحتوون النار لمنع انتشارها، يُطفئونها، ثم يتأكدون من أمان المبنى، وأخيراً يُحققون في السبب لمنع تكراره. الاستجابة للحوادث الأمنية تتبع نفس المنطق بالضبط.</p>
+</div>
+
+<h3>🔹 المهمة 1: الاستجابة لاختراق مُحاكى</h3>
+
+<p>ستتعلم في هذه المهمة المراحل الست للاستجابة للحوادث الأمنية وفق أفضل الممارسات العالمية. كل مرحلة لها أهداف محددة وإجراءات واضحة:</p>
+
+<h4>🔸 المرحلة 1: التحضير (Preparation)</h4>
+<p>التحضير هو أهم مرحلة لأنه يحدث <strong>قبل</strong> وقوع أي حادث. الفريق المُستعد يستجيب أسرع وأفضل.</p>
+<ul class="custom-list success">
+    <li><strong>إعداد فريق الاستجابة:</strong> تحديد الأشخاص المسؤولين وأدوارهم (من يتخذ القرارات؟ من يتواصل مع الإدارة؟ من يحلل تقنياً؟)</li>
+    <li><strong>كتابة خطة الاستجابة:</strong> وثيقة مكتوبة تحدد الإجراءات لكل نوع حادث محتمل</li>
+    <li><strong>تجهيز الأدوات:</strong> أدوات تحليل الشبكة، برامج فحص البرمجيات الخبيثة، أدوات النسخ الاحتياطي</li>
+    <li><strong>التدريب الدوري:</strong> تدريب الفريق على سيناريوهات مختلفة بشكل منتظم</li>
+    <li><strong>إعداد قنوات الاتصال:</strong> قنوات تواصل آمنة وبديلة (إذا تعطل البريد الإلكتروني أثناء الاختراق)</li>
+    <li><strong>توثيق البنية التحتية:</strong> خريطة لجميع الأنظمة والشبكات والأجهزة والبرمجيات المُستخدمة</li>
+</ul>
+
+<h4>🔸 المرحلة 2: التحديد والاكتشاف (Identification)</h4>
+<p>في هذه المرحلة، نُحدّد ما إذا كان قد وقع حادث أمني فعلاً ونفهم طبيعته ونطاقه.</p>
+<ul class="custom-list danger">
+    <li><strong>نشاط شبكي غير عادي:</strong> زيادة مفاجئة في حركة البيانات أو اتصالات بعناوين IP مشبوهة</li>
+    <li><strong>تنبيهات من أنظمة الحماية:</strong> إشعارات من جدار الحماية أو نظام كشف التسلل (IDS)</li>
+    <li><strong>سلوك غريب للأنظمة:</strong> بطء مفاجئ، ملفات مفقودة أو مُشفّرة، برامج تعمل دون إذنك</li>
+    <li><strong>محاولات تسجيل دخول فاشلة:</strong> عدد كبير من المحاولات الفاشلة لنفس الحساب أو من نفس العنوان</li>
+    <li><strong>بلاغات المستخدمين:</strong> موظفون أو طلاب يُبلّغون عن رسائل غريبة أو سلوك مشبوه</li>
+    <li><strong>تغييرات غير مصرّح بها:</strong> إعدادات تغيّرت، حسابات جديدة ظهرت، أذونات تبدّلت</li>
+</ul>
+
+<h4>🔸 المرحلة 3: الاحتواء (Containment)</h4>
+<p>الهدف هو منع الحادث من الانتشار أكثر مع الحفاظ على الأدلة للتحقيق.</p>
+
+<div class="comparison">
+    <div class="compare-card good">
+        <h4>🟢 الاحتواء قصير المدى</h4>
+        <p>إجراءات فورية لإيقاف الانتشار:</p>
+        <ul class="custom-list success">
+            <li>عزل الأجهزة المصابة عن الشبكة</li>
+            <li>تعطيل الحسابات المخترقة مؤقتاً</li>
+            <li>حظر عناوين IP المهاجمة</li>
+            <li>إيقاف الخدمات المتضررة</li>
+        </ul>
+    </div>
+    <div class="compare-card bad">
+        <h4>🔴 الاحتواء طويل المدى</h4>
+        <p>حلول مؤقتة حتى يتم القضاء على التهديد:</p>
+        <ul class="custom-list danger">
+            <li>تطبيق تحديثات أمنية عاجلة</li>
+            <li>تغيير كلمات المرور لجميع الحسابات</li>
+            <li>إعداد أنظمة بديلة مؤقتة</li>
+            <li>تعزيز المراقبة على الأنظمة السليمة</li>
+        </ul>
+    </div>
+</div>
+
+<div class="info-card warning">
+    <div class="card-title">⚠️ أخطاء شائعة في مرحلة الاحتواء</div>
+    <ul class="custom-list danger">
+        <li><strong>إيقاف الأجهزة بالكامل:</strong> قد يُدمّر أدلة مهمة في الذاكرة المؤقتة (RAM). الأفضل عزل الجهاز عن الشبكة دون إيقافه.</li>
+        <li><strong>إبلاغ المهاجم:</strong> إذا علم المهاجم أنك اكتشفته، قد يسرّع هجومه أو يُدمّر الأدلة.</li>
+        <li><strong>إهمال التوثيق:</strong> كل إجراء يجب توثيقه بالوقت والتفاصيل لأغراض التحقيق والتعلم.</li>
+        <li><strong>عدم التواصل:</strong> يجب إبلاغ الإدارة والفريق القانوني والمستخدمين المتضررين.</li>
+    </ul>
+</div>
+
+<h4>🔸 المرحلة 4: القضاء على التهديد (Eradication)</h4>
+<p>بعد احتواء الحادث، نُزيل التهديد بالكامل من جميع الأنظمة المتضررة.</p>
+<ul class="num-list">
+    <li><strong>تحديد نقطة الدخول:</strong> كيف دخل المهاجم؟ ثغرة برمجية؟ بريد تصيّد؟ كلمة مرور ضعيفة؟ يجب معرفة السبب الجذري.</li>
+    <li><strong>إزالة البرمجيات الخبيثة:</strong> فحص شامل لكل الأنظمة باستخدام أدوات متعددة وإزالة أي برمجيات خبيثة.</li>
+    <li><strong>سد الثغرة:</strong> تطبيق التحديثات الأمنية وإصلاح الثغرة التي استُغلّت في الهجوم.</li>
+    <li><strong>التحقق من عدم وجود أبواب خلفية:</strong> المهاجمون غالباً يتركون طرقاً بديلة للعودة. يجب فحص الأنظمة بدقة.</li>
+    <li><strong>إعادة تعيين بيانات الاعتماد:</strong> تغيير جميع كلمات المرور والشهادات والمفاتيح التي قد تكون تعرضت للخطر.</li>
+</ul>
+
+<h4>🔸 المرحلة 5: التعافي (Recovery)</h4>
+<p>الآن نعيد الأنظمة إلى العمل الطبيعي بحذر وتدريجياً.</p>
+<ul class="custom-list success">
+    <li><strong>استعادة الأنظمة:</strong> إعادة بناء الأنظمة المتضررة من نسخ احتياطية نظيفة (تمت قبل الاختراق)</li>
+    <li><strong>الاختبار الشامل:</strong> التأكد من عمل جميع الأنظمة بشكل صحيح قبل إعادتها للمستخدمين</li>
+    <li><strong>المراقبة المُكثّفة:</strong> مراقبة مشدّدة لعدة أسابيع للتأكد من عدم عودة المهاجم</li>
+    <li><strong>الإعادة التدريجية:</strong> إعادة الخدمات تدريجياً وليس دفعة واحدة</li>
+    <li><strong>التواصل مع المتضررين:</strong> إبلاغ المستخدمين بما حدث والإجراءات التي يجب عليهم اتخاذها (تغيير كلمات المرور مثلاً)</li>
+</ul>
+
+<h4>🔸 المرحلة 6: الدروس المستفادة (Lessons Learned)</h4>
+<p>أهم مرحلة للتطور والتحسين. بعد كل حادث، نعقد اجتماعاً شاملاً لتحليل ما حدث:</p>
+<ul class="custom-list purple">
+    <li><strong>ماذا حدث بالضبط؟</strong> تسلسل الأحداث من البداية للنهاية</li>
+    <li><strong>كيف اكتشفنا الحادث؟</strong> هل كان الاكتشاف سريعاً كفاية؟</li>
+    <li><strong>ما الذي نجح في استجابتنا؟</strong> نقاط القوة التي يجب تعزيزها</li>
+    <li><strong>ما الذي لم ينجح؟</strong> الأخطاء والتأخيرات وأسبابها</li>
+    <li><strong>ما الإجراءات الوقائية المطلوبة؟</strong> تغييرات في السياسات أو الأدوات أو التدريب</li>
+    <li><strong>تحديث خطة الاستجابة:</strong> تحديث الوثائق والإجراءات بناءً على الدروس المستفادة</li>
+    <li><strong>مشاركة المعرفة:</strong> توثيق الحادث ومشاركته مع الفرق الأخرى للاستفادة</li>
+</ul>
+
+<h3>🔹 المهمة 2: تمرين محاكاة (Tabletop Exercise)</h3>
+
+<p>تمرين المحاكاة المكتبية (Tabletop Exercise) هو سيناريو افتراضي يتدرب عليه الفريق دون تنفيذ فعلي، لاختبار جاهزية الخطة وقدرات الفريق. اقرأ السيناريو التالي وفكّر: ماذا ستفعل في كل مرحلة؟</p>
+
+<div class="info-card story">
+    <div class="card-title">📖 سيناريو: اختراق خادم المدرسة</div>
+    <p><strong>الموقف:</strong> صباح يوم الأحد، لاحظ مسؤول تقنية المعلومات في مدرسة "النجاح" أن الخادم الرئيسي للمدرسة يعمل ببطء شديد. عند الفحص، وجد رسالة على الشاشة: <em>"تم تشفير جميع ملفاتكم. ادفعوا 5000$ بعملة البتكوين خلال 48 ساعة لاسترجاعها."</em></p>
+    <p><strong>التفاصيل:</strong></p>
+    <ul class="custom-list danger">
+        <li>الخادم يحتوي على سجلات 1200 طالب ودرجاتهم</li>
+        <li>آخر نسخة احتياطية كاملة كانت قبل أسبوع</li>
+        <li>يبدو أن المهاجم دخل عبر حساب بريد إلكتروني لموظف ضغط على رابط تصيّد</li>
+        <li>3 أجهزة كمبيوتر أخرى على الشبكة تظهر نفس الأعراض</li>
+        <li>الامتحانات النهائية تبدأ بعد 5 أيام</li>
+    </ul>
+    <p><strong>أسئلة للتفكير:</strong> ما أول إجراء ستتخذه؟ هل ستدفع الفدية؟ كيف ستحتوي الانتشار؟ كيف ستستعيد البيانات؟ ما الدروس المستفادة؟</p>
+</div>
+
+<h3>🔹 المهمة 3: أفضل الممارسات في الاستجابة للحوادث</h3>
+
+<div class="info-card success">
+    <div class="card-title">🌟 أفضل 8 ممارسات</div>
+    <ul class="num-list">
+        <li><strong>الاستعداد المسبق:</strong> لا تنتظر الحادث ليحدث. جهّز خطة واختبرها دورياً.</li>
+        <li><strong>التوثيق المستمر:</strong> وثّق كل شيء أثناء الاستجابة — الوقت، الإجراءات، القرارات، الأدلة. هذا ضروري للتحقيق والتعلّم والمسائل القانونية.</li>
+        <li><strong>التواصل الفعّال:</strong> أبلغ الأطراف المعنية في الوقت المناسب — الإدارة، الفريق القانوني، المستخدمون، وأحياناً السلطات.</li>
+        <li><strong>عدم دفع الفدية:</strong> دفع الفدية لا يضمن استعادة بياناتك ويُشجّع المهاجمين على تكرار الهجمات.</li>
+        <li><strong>الحفاظ على الأدلة:</strong> لا تحذف أو تُعدّل أي شيء قبل جمع الأدلة الرقمية. الأدلة مهمة للتحقيق ولمنع الهجمات المستقبلية.</li>
+        <li><strong>التدريب المنتظم:</strong> أجرِ تمارين محاكاة (Tabletop Exercises) على الأقل مرتين سنوياً.</li>
+        <li><strong>مراجعة وتحديث الخطة:</strong> حدّث خطة الاستجابة بعد كل حادث حقيقي أو تمرين.</li>
+        <li><strong>التعاون والمشاركة:</strong> شارك مؤشرات الاختراق (IoC) مع المجتمع الأمني لمساعدة الآخرين في حماية أنفسهم.</li>
+    </ul>
+</div>
+
+<h4>أُطر عمل الاستجابة للحوادث العالمية</h4>
+<table class="data-table">
+    <thead>
+        <tr>
+            <th>الإطار</th>
+            <th>الجهة</th>
+            <th>عدد المراحل</th>
+            <th>الوصف</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><strong>NIST SP 800-61</strong></td>
+            <td>المعهد الوطني للمعايير (أمريكا)</td>
+            <td>4 مراحل</td>
+            <td>الإطار الأشهر عالمياً: التحضير، الاكتشاف، الاحتواء والقضاء والتعافي، الدروس المستفادة</td>
+        </tr>
+        <tr>
+            <td><strong>SANS Incident Handling</strong></td>
+            <td>معهد SANS</td>
+            <td>6 مراحل</td>
+            <td>تفصيل أكثر: التحضير، التحديد، الاحتواء، القضاء، التعافي، الدروس المستفادة</td>
+        </tr>
+        <tr>
+            <td><strong>ISO 27035</strong></td>
+            <td>المنظمة الدولية للتقييس</td>
+            <td>5 مراحل</td>
+            <td>معيار دولي شامل يركز على الحوكمة والامتثال إلى جانب الاستجابة التقنية</td>
+        </tr>
+    </tbody>
+</table>
+
+<div class="summary-box">
+    <h3>📌 ملخص المستوى الخامس — الاستجابة للحوادث</h3>
+    <ul>
+        <li>الاستجابة للحوادث عملية منظّمة من 6 مراحل وليست ردة فعل عشوائية</li>
+        <li>التحضير المسبق هو أهم مرحلة — الفريق المستعد يستجيب أفضل</li>
+        <li>احتوِ الحادث أولاً لمنع الانتشار قبل محاولة القضاء عليه</li>
+        <li>لا تدفع الفدية أبداً — استعد من النسخ الاحتياطية</li>
+        <li>وثّق كل شيء واحفظ الأدلة الرقمية</li>
+        <li>الدروس المستفادة هي ما يحول الحادث إلى فرصة للتطوير</li>
+    </ul>
+</div>
+
+<div class="quote">
+    "الأمن السيبراني رحلة مستمرة وليس وجهة نهائية. كل مستوى تتقنه يجعلك أقوى وأكثر استعداداً. ابدأ من حيث أنت، وتقدّم خطوة بخطوة — من مبتدئ يحمي كلمات مروره إلى محترف يستجيب للحوادث الأمنية بثقة واقتدار."
+</div>
+</div>
+    <div class="section" id="glossary"></div>
+</main>
+
+<button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:&#39;smooth&#39;})" style="display: none;">↑</button>
+<button class="print-btn" onclick="window.print()" title="طباعة المادة">🖨</button>
+
+<script src="./الأمن السيبراني للطلاب - دليل شامل_files/app.js.download"></script>
+
+
+<audio class="audio-output" style="display: none;"></audio><div id="volume-booster-visusalizer">
+                    <div class="sound">
+                        <div class="sound-icon"></div>
+                        <div class="sound-wave sound-wave_one"></div>
+                        <div class="sound-wave sound-wave_two"></div>
+                        <div class="sound-wave sound-wave_three"></div>
+                    </div>
+                    <div class="segments-box">
+                        <div data-range="1-20" class="segment"><span></span></div>
+                        <div data-range="21-40" class="segment"><span></span></div>
+                        <div data-range="41-60" class="segment"><span></span></div>
+                        <div data-range="61-80" class="segment"><span></span></div>
+                        <div data-range="81-100" class="segment"><span></span></div>
+                    </div>
+                </div></body></html>
