@@ -1,0 +1,1545 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CyberOps Academy — أكاديمية العمليات السيبرانية</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=JetBrains+Mono:wght@400;700&display=swap');
+
+:root {
+    --bg: #0a0e1a;
+    --bg2: #111827;
+    --bg3: #1a2035;
+    --neon-blue: #00d4ff;
+    --neon-green: #00ff88;
+    --neon-purple: #a855f7;
+    --neon-red: #ff3b5c;
+    --neon-yellow: #fbbf24;
+    --neon-orange: #f97316;
+    --text: #e2e8f0;
+    --text-dim: #64748b;
+    --card: rgba(17, 24, 39, 0.8);
+    --border: rgba(0, 212, 255, 0.15);
+    --radius: 16px;
+    --glow: 0 0 20px rgba(0, 212, 255, 0.3);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Cairo', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+.mono { font-family: 'JetBrains Mono', monospace; }
+
+/* ========== ANIMATIONS ========== */
+@keyframes glow { 0%,100%{opacity:.6} 50%{opacity:1} }
+@keyframes slideUp { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)} }
+@keyframes pulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.05)} }
+@keyframes typing { from{width:0} to{width:100%} }
+@keyframes blink { 50%{border-color:transparent} }
+@keyframes scanline { 0%{top:-100%} 100%{top:100%} }
+@keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+@keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-5px)} 75%{transform:translateX(5px)} }
+
+.animate-in { animation: slideUp 0.5s ease forwards; }
+.shake { animation: shake 0.4s ease; }
+
+/* ========== SCREENS ========== */
+.screen { display: none; min-height: 100vh; }
+.screen.active { display: block; }
+
+/* ========== INTRO SCREEN ========== */
+.intro-screen {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    background: radial-gradient(ellipse at center, #0f172a 0%, #020617 70%);
+    position: relative;
+    overflow: hidden;
+}
+
+.intro-screen::before {
+    content: '';
+    position: absolute;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(0,212,255,0.08) 0%, transparent 70%);
+    top: 50%; left: 50%;
+    transform: translate(-50%,-50%);
+    animation: glow 3s infinite;
+}
+
+.intro-logo {
+    font-size: 4rem;
+    margin-bottom: 20px;
+    animation: float 3s ease-in-out infinite;
+    position: relative;
+}
+
+.intro-title {
+    font-size: 2.5rem;
+    font-weight: 900;
+    background: linear-gradient(135deg, var(--neon-blue), var(--neon-purple));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 10px;
+    position: relative;
+}
+
+.intro-subtitle {
+    color: var(--text-dim);
+    font-size: 1.1rem;
+    margin-bottom: 40px;
+    position: relative;
+}
+
+.intro-btn {
+    background: linear-gradient(135deg, var(--neon-blue), var(--neon-purple));
+    color: white;
+    border: none;
+    padding: 16px 48px;
+    font-size: 1.2rem;
+    font-weight: 800;
+    font-family: 'Cairo', sans-serif;
+    border-radius: 50px;
+    cursor: pointer;
+    position: relative;
+    transition: all 0.3s;
+    box-shadow: 0 0 30px rgba(0,212,255,0.3);
+}
+
+.intro-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 50px rgba(0,212,255,0.5);
+}
+
+.intro-features {
+    display: flex;
+    gap: 30px;
+    margin-top: 50px;
+    position: relative;
+}
+
+.intro-feat {
+    text-align: center;
+    color: var(--text-dim);
+    font-size: 0.85rem;
+}
+
+.intro-feat .num {
+    font-size: 1.8rem;
+    font-weight: 900;
+    color: var(--neon-green);
+}
+
+/* ========== HQ SCREEN (MAIN DASHBOARD) ========== */
+.hq-screen { background: var(--bg); }
+
+.hq-header {
+    background: var(--bg2);
+    border-bottom: 1px solid var(--border);
+    padding: 16px 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(10px);
+}
+
+.hq-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 800;
+    font-size: 1.1rem;
+    color: var(--neon-blue);
+}
+
+.hq-stats {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.hq-stat {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.9rem;
+}
+
+.hq-stat .val {
+    font-weight: 800;
+    color: var(--neon-green);
+}
+
+.hq-rank {
+    background: linear-gradient(135deg, var(--neon-purple), var(--neon-blue));
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+.hq-body {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 24px;
+}
+
+.hq-welcome {
+    margin-bottom: 40px;
+}
+
+.hq-welcome h1 {
+    font-size: 1.8rem;
+    font-weight: 900;
+    margin-bottom: 8px;
+}
+
+.hq-welcome p {
+    color: var(--text-dim);
+    font-size: 1rem;
+}
+
+/* Progress Overview */
+.progress-overview {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px 30px;
+    margin-bottom: 40px;
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.progress-ring {
+    width: 80px;
+    height: 80px;
+    position: relative;
+    flex-shrink: 0;
+}
+
+.progress-ring svg {
+    transform: rotate(-90deg);
+    width: 80px;
+    height: 80px;
+}
+
+.progress-ring .bg { stroke: rgba(255,255,255,0.1); }
+.progress-ring .fg {
+    stroke: var(--neon-green);
+    stroke-linecap: round;
+    transition: stroke-dashoffset 0.8s ease;
+}
+
+.progress-ring .pct {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%,-50%);
+    font-size: 1.1rem;
+    font-weight: 900;
+    color: var(--neon-green);
+}
+
+.progress-info h3 { font-size: 1.1rem; margin-bottom: 4px; }
+.progress-info p { color: var(--text-dim); font-size: 0.9rem; }
+
+/* Level Cards */
+.levels-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+}
+
+.level-card {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    position: relative;
+    overflow: hidden;
+}
+
+.level-card::before {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 4px; height: 100%;
+    background: var(--level-color, var(--neon-blue));
+}
+
+.level-card:hover {
+    border-color: var(--level-color, var(--neon-blue));
+    transform: translateX(-4px);
+    box-shadow: 0 0 30px rgba(0,212,255,0.1);
+}
+
+.level-card.locked { opacity: 0.5; cursor: not-allowed; }
+.level-card.locked:hover { transform: none; box-shadow: none; }
+
+.level-icon {
+    width: 60px; height: 60px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    flex-shrink: 0;
+    background: rgba(0,212,255,0.1);
+}
+
+.level-info { flex: 1; }
+.level-info h3 { font-size: 1.15rem; font-weight: 800; margin-bottom: 4px; }
+.level-info p { color: var(--text-dim); font-size: 0.88rem; margin-bottom: 10px; }
+
+.level-progress {
+    height: 6px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.level-progress-fill {
+    height: 100%;
+    border-radius: 3px;
+    background: var(--level-color, var(--neon-blue));
+    transition: width 0.5s ease;
+}
+
+.level-badge {
+    font-size: 0.75rem;
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-weight: 700;
+    background: rgba(0,255,136,0.1);
+    color: var(--neon-green);
+    white-space: nowrap;
+}
+
+.level-badge.locked-badge {
+    background: rgba(255,255,255,0.05);
+    color: var(--text-dim);
+}
+
+/* ========== MISSION SCREEN ========== */
+.mission-screen { background: var(--bg); }
+
+.mission-header {
+    background: var(--bg2);
+    border-bottom: 1px solid var(--border);
+    padding: 16px 30px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.back-btn {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 8px 16px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-family: 'Cairo', sans-serif;
+    font-size: 0.9rem;
+    transition: all 0.2s;
+}
+
+.back-btn:hover { background: rgba(255,255,255,0.1); }
+
+.mission-title { font-weight: 800; font-size: 1.1rem; }
+
+.mission-body {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 40px 24px;
+}
+
+/* Challenge Cards */
+.challenge-list { display: grid; gap: 16px; }
+
+.challenge-card {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.challenge-card:hover {
+    border-color: var(--neon-blue);
+    transform: translateX(-3px);
+}
+
+.challenge-card.completed {
+    border-color: var(--neon-green);
+    background: rgba(0,255,136,0.03);
+}
+
+.challenge-card.completed .ch-status { color: var(--neon-green); }
+
+.ch-num {
+    width: 44px; height: 44px;
+    border-radius: 12px;
+    background: rgba(0,212,255,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    color: var(--neon-blue);
+    font-size: 1.1rem;
+    flex-shrink: 0;
+}
+
+.ch-info { flex: 1; }
+.ch-info h4 { font-size: 1rem; font-weight: 700; margin-bottom: 3px; }
+.ch-info p { color: var(--text-dim); font-size: 0.82rem; }
+
+.ch-status { font-size: 1.3rem; }
+.ch-pts {
+    font-size: 0.8rem;
+    color: var(--neon-yellow);
+    font-weight: 700;
+}
+
+/* ========== CHALLENGE SCREEN ========== */
+.challenge-screen { background: var(--bg); }
+
+.challenge-body {
+    max-width: 750px;
+    margin: 0 auto;
+    padding: 40px 24px;
+}
+
+.ch-header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.ch-header h2 {
+    font-size: 1.6rem;
+    font-weight: 900;
+    margin-bottom: 8px;
+}
+
+.ch-header p {
+    color: var(--text-dim);
+    font-size: 0.95rem;
+}
+
+.ch-content {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 30px;
+    margin-bottom: 24px;
+}
+
+.ch-scenario {
+    background: rgba(0,212,255,0.05);
+    border: 1px solid rgba(0,212,255,0.1);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 24px;
+    font-size: 0.95rem;
+    line-height: 1.9;
+}
+
+.ch-scenario .label {
+    color: var(--neon-blue);
+    font-weight: 700;
+    font-size: 0.82rem;
+    margin-bottom: 8px;
+    display: block;
+}
+
+/* Options */
+.ch-options { display: grid; gap: 12px; }
+
+.ch-option {
+    background: var(--bg2);
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 20px;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 0.95rem;
+}
+
+.ch-option:hover { border-color: var(--neon-blue); background: rgba(0,212,255,0.05); }
+.ch-option.selected { border-color: var(--neon-blue); background: rgba(0,212,255,0.1); }
+.ch-option.correct { border-color: var(--neon-green); background: rgba(0,255,136,0.1); }
+.ch-option.wrong { border-color: var(--neon-red); background: rgba(255,59,92,0.1); }
+
+.ch-option .marker {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    border: 2px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.ch-option.selected .marker { background: var(--neon-blue); border-color: var(--neon-blue); color: white; }
+.ch-option.correct .marker { background: var(--neon-green); border-color: var(--neon-green); color: white; }
+.ch-option.wrong .marker { background: var(--neon-red); border-color: var(--neon-red); color: white; }
+
+/* Input challenges */
+.ch-input-group {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.ch-input {
+    flex: 1;
+    background: var(--bg2);
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 18px;
+    color: var(--text);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.2s;
+    direction: ltr;
+    text-align: left;
+}
+
+.ch-input:focus { border-color: var(--neon-blue); }
+
+.password-meter {
+    height: 8px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 12px;
+}
+
+.password-meter-fill {
+    height: 100%;
+    border-radius: 4px;
+    transition: all 0.3s;
+    width: 0%;
+}
+
+.meter-label {
+    font-size: 0.85rem;
+    font-weight: 700;
+    margin-bottom: 16px;
+}
+
+/* Submit */
+.ch-submit {
+    background: linear-gradient(135deg, var(--neon-blue), var(--neon-purple));
+    color: white;
+    border: none;
+    padding: 14px 36px;
+    font-size: 1rem;
+    font-weight: 700;
+    font-family: 'Cairo', sans-serif;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: block;
+    margin: 20px auto 0;
+}
+
+.ch-submit:hover { transform: scale(1.03); box-shadow: var(--glow); }
+.ch-submit:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+/* Feedback */
+.ch-feedback {
+    display: none;
+    border-radius: 12px;
+    padding: 20px;
+    margin-top: 20px;
+    font-size: 0.95rem;
+    line-height: 1.8;
+}
+
+.ch-feedback.show { display: block; animation: slideUp 0.3s ease; }
+.ch-feedback.success { background: rgba(0,255,136,0.08); border: 1px solid rgba(0,255,136,0.2); }
+.ch-feedback.fail { background: rgba(255,59,92,0.08); border: 1px solid rgba(255,59,92,0.2); }
+
+.ch-feedback h4 {
+    font-size: 1.05rem;
+    margin-bottom: 8px;
+}
+
+.ch-feedback.success h4 { color: var(--neon-green); }
+.ch-feedback.fail h4 { color: var(--neon-red); }
+
+.ch-next-btn {
+    background: var(--neon-green);
+    color: #000;
+    border: none;
+    padding: 12px 30px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    font-family: 'Cairo', sans-serif;
+    border-radius: 10px;
+    cursor: pointer;
+    margin-top: 14px;
+    transition: all 0.2s;
+}
+
+.ch-next-btn:hover { transform: scale(1.03); }
+
+/* Phishing email simulation */
+.email-sim {
+    background: #1e293b;
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 20px;
+}
+
+.email-bar {
+    background: #334155;
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.8rem;
+    color: var(--text-dim);
+}
+
+.email-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+}
+
+.email-body-content {
+    padding: 20px;
+    font-size: 0.9rem;
+    line-height: 1.9;
+    direction: rtl;
+}
+
+.email-from { color: var(--neon-blue); font-weight: 700; margin-bottom: 4px; }
+.email-subject { font-weight: 700; margin-bottom: 12px; font-size: 1rem; }
+.email-link {
+    color: var(--neon-blue);
+    text-decoration: underline;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    direction: ltr;
+    display: inline-block;
+}
+
+/* Drag and drop sorting */
+.sort-items { display: grid; gap: 10px; margin-bottom: 20px; }
+
+.sort-item {
+    background: var(--bg2);
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 18px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: grab;
+    transition: all 0.2s;
+    user-select: none;
+}
+
+.sort-item:active { cursor: grabbing; }
+.sort-item:hover { border-color: var(--neon-blue); }
+.sort-item .order-num {
+    background: var(--neon-purple);
+    color: white;
+    width: 26px; height: 26px;
+    border-radius: 7px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+/* Toast/notification */
+.toast {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%) translateY(-100px);
+    background: var(--bg3);
+    border: 1px solid var(--neon-green);
+    border-radius: 12px;
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    z-index: 9999;
+    transition: transform 0.4s ease;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+}
+
+.toast.show { transform: translateX(-50%) translateY(0); }
+.toast .pts { color: var(--neon-yellow); }
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 768px) {
+    .intro-title { font-size: 1.8rem; }
+    .intro-features { flex-direction: column; gap: 16px; }
+    .hq-header { padding: 12px 16px; flex-wrap: wrap; gap: 10px; }
+    .hq-stats { gap: 12px; font-size: 0.8rem; }
+    .hq-body { padding: 24px 16px; }
+    .level-card { flex-direction: column; align-items: flex-start; text-align: right; }
+    .progress-overview { flex-direction: column; text-align: center; }
+    .mission-body, .challenge-body { padding: 24px 16px; }
+    .ch-input-group { flex-direction: column; }
+    .email-body-content { padding: 14px; }
+}
+</style>
+</head>
+<body>
+
+<!-- TOAST NOTIFICATION -->
+<div class="toast" id="toast">
+    <span>&#127942;</span>
+    <span id="toastMsg">+10 نقاط</span>
+</div>
+
+<!-- ===== INTRO SCREEN ===== -->
+<div class="screen active" id="introScreen">
+    <div class="intro-screen">
+        <div class="intro-logo">&#128737;&#65039;</div>
+        <h1 class="intro-title">CyberOps Academy</h1>
+        <p class="intro-subtitle">أكاديمية تدريب العمليات السيبرانية — هل أنت مستعد للمهمة؟</p>
+        <button class="intro-btn" onclick="startGame()">&#128640; ابدأ التدريب</button>
+        <div class="intro-features">
+            <div class="intro-feat"><div class="num">5</div>مستويات</div>
+            <div class="intro-feat"><div class="num">15+</div>تحدٍ تفاعلي</div>
+            <div class="intro-feat"><div class="num">&#9734;</div>شارات وإنجازات</div>
+        </div>
+    </div>
+</div>
+
+<!-- ===== HQ SCREEN ===== -->
+<div class="screen" id="hqScreen">
+    <header class="hq-header">
+        <div class="hq-brand">&#128737;&#65039; CyberOps</div>
+        <div class="hq-stats">
+            <div class="hq-stat">&#11088; <span class="val" id="totalPoints">0</span> نقطة</div>
+            <div class="hq-stat">&#127942; <span class="val" id="completedMissions">0</span>/15</div>
+            <div class="hq-rank" id="rankBadge">مجنّد جديد</div>
+        </div>
+    </header>
+    <div class="hq-body">
+        <div class="hq-welcome">
+            <h1>&#128075; مرحباً بك في مركز القيادة</h1>
+            <p>أكمل المهمات لتترقى من مجنّد إلى خبير أمن سيبراني. كل مستوى يحتوي تحديات عملية حقيقية.</p>
+        </div>
+
+        <div class="progress-overview">
+            <div class="progress-ring">
+                <svg viewBox="0 0 80 80">
+                    <circle class="bg" cx="40" cy="40" r="34" fill="none" stroke-width="6"/>
+                    <circle class="fg" id="progressCircle" cx="40" cy="40" r="34" fill="none" stroke-width="6" stroke-dasharray="213.6" stroke-dashoffset="213.6"/>
+                </svg>
+                <div class="pct" id="progressPct">0%</div>
+            </div>
+            <div class="progress-info">
+                <h3>تقدمك الكلي</h3>
+                <p id="progressDesc">أكمل التحديات لتفتح المستوى التالي وتكسب شارات جديدة</p>
+            </div>
+        </div>
+
+        <div class="levels-grid" id="levelsGrid"></div>
+    </div>
+</div>
+
+<!-- ===== MISSION SCREEN ===== -->
+<div class="screen" id="missionScreen">
+    <header class="mission-header">
+        <button class="back-btn" onclick="goToHQ()">&#8594; العودة</button>
+        <span class="mission-title" id="missionTitle"></span>
+    </header>
+    <div class="mission-body">
+        <div class="challenge-list" id="challengeList"></div>
+    </div>
+</div>
+
+<!-- ===== CHALLENGE SCREEN ===== -->
+<div class="screen" id="challengeScreen">
+    <header class="mission-header">
+        <button class="back-btn" id="challengeBackBtn">&#8594; العودة</button>
+        <span class="mission-title" id="challengeTitle"></span>
+        <span class="ch-pts" id="challengePts"></span>
+    </header>
+    <div class="challenge-body" id="challengeBody"></div>
+</div>
+
+<script>
+// ========== GAME STATE ==========
+let state = JSON.parse(localStorage.getItem('cyberops_state')) || {
+    points: 0,
+    completed: [],
+    unlockedLevels: [0]
+};
+
+function saveState() {
+    localStorage.setItem('cyberops_state', JSON.stringify(state));
+}
+
+// ========== GAME DATA ==========
+const LEVELS = [
+    {
+        id: 'passwords',
+        title: 'المستوى 1: حماية كلمات المرور',
+        subtitle: 'Password Protection — تعلم بناء دفاعك الأول',
+        icon: '&#128274;',
+        color: '#00d4ff',
+        difficulty: 'مبتدئ + متوسط',
+        challenges: [
+            {
+                id: 'pw1',
+                title: 'اختبر قوة كلمة المرور',
+                desc: 'أنشئ كلمة مرور لا يمكن كسرها',
+                points: 15,
+                type: 'password_create'
+            },
+            {
+                id: 'pw2',
+                title: 'اكتشف كلمة المرور الضعيفة',
+                desc: 'حدد أضعف كلمة مرور من القائمة',
+                points: 10,
+                type: 'mcq',
+                scenario: 'أنت خبير أمن، وعليك فحص كلمات مرور الموظفين. أي كلمة مرور هي الأضعف والأخطر؟',
+                options: [
+                    { text: 'MyD0g$Name_2024!', correct: false },
+                    { text: 'mohammed123', correct: true },
+                    { text: 'X#9kL!mP@2qW', correct: false },
+                    { text: 'أحب_القراءة_كل_يوم_2026!', correct: false }
+                ],
+                explanation: 'كلمة "mohammed123" ضعيفة جداً لأنها تحتوي اسماً شائعاً + أرقام متسلسلة. يمكن كسرها في ثوانٍ بهجوم القاموس (Dictionary Attack). الكلمات الأخرى تحتوي مزيجاً من الرموز والأحرف والطول الكافي.'
+            },
+            {
+                id: 'pw3',
+                title: 'ما هي المصادقة الثنائية؟ (2FA)',
+                desc: 'سيناريو: حسابك تحت الهجوم!',
+                points: 10,
+                type: 'mcq',
+                scenario: 'اكتشفت أن شخصاً حصل على كلمة مرورك! لكنه لا يستطيع الدخول لحسابك. لماذا؟',
+                options: [
+                    { text: 'لأن الحساب مغلق تلقائياً', correct: false },
+                    { text: 'لأن المصادقة الثنائية (2FA) تطلب رمزاً إضافياً من هاتفك', correct: true },
+                    { text: 'لأن الإنترنت كان بطيئاً', correct: false },
+                    { text: 'لأنك غيرت كلمة المرور مسبقاً', correct: false }
+                ],
+                explanation: 'المصادقة الثنائية (2FA) تعني أن الدخول يحتاج شيئين: شيء تعرفه (كلمة المرور) + شيء تملكه (رمز على هاتفك). حتى لو سُرقت كلمة المرور، المخترق لا يملك هاتفك! فعّلها على كل حساباتك المهمة.'
+            }
+        ]
+    },
+    {
+        id: 'networks',
+        title: 'المستوى 2: أمن الشبكات',
+        subtitle: 'Network Security — احمِ الطريق الذي تسافر عبره بياناتك',
+        icon: '&#128225;',
+        color: '#00ff88',
+        difficulty: 'مبتدئ + متوسط',
+        challenges: [
+            {
+                id: 'net1',
+                title: 'HTTP مقابل HTTPS',
+                desc: 'هل هذا الموقع آمن؟',
+                points: 10,
+                type: 'mcq',
+                scenario: 'تريد شراء لعبة من موقع جديد. نظرت إلى شريط العنوان ووجدت: http://buy-games-free.xyz/checkout — هل تُدخل بيانات بطاقتك؟',
+                options: [
+                    { text: 'نعم، الموقع يبدو طبيعياً', correct: false },
+                    { text: 'لا! الموقع يستخدم HTTP (بدون S) وعنوانه مشبوه', correct: true },
+                    { text: 'نعم، لكن أستخدم بطاقة فيها رصيد قليل', correct: false },
+                    { text: 'أنتظر وأحاول لاحقاً', correct: false }
+                ],
+                explanation: 'الموقع خطير لسببين: 1) يستخدم HTTP وليس HTTPS — بياناتك تُرسل بدون تشفير! 2) العنوان مشبوه (.xyz واسم مغرٍ جداً). دائماً تأكد من رمز القفل 🔒 و HTTPS قبل إدخال أي بيانات حساسة.'
+            },
+            {
+                id: 'net2',
+                title: 'شبكة Wi-Fi العامة',
+                desc: 'اتخذ القرار الصحيح في المقهى',
+                points: 10,
+                type: 'mcq',
+                scenario: 'أنت في مقهى ومتصل بشبكة Wi-Fi مجانية بدون كلمة مرور. صديقك يطلب منك تحويل مبلغ عبر تطبيق البنك. ماذا تفعل؟',
+                options: [
+                    { text: 'أحوّل المبلغ بسرعة وأخرج من التطبيق', correct: false },
+                    { text: 'أرفض وأنتظر حتى أتصل بشبكتي المنزلية الآمنة', correct: true },
+                    { text: 'أستخدم وضع التصفح المتخفي (Incognito) ثم أحوّل', correct: false },
+                    { text: 'أسأل صاحب المقهى إذا الشبكة آمنة', correct: false }
+                ],
+                explanation: 'الشبكات المفتوحة خطيرة! المخترق يمكنه تنفيذ هجوم "رجل في المنتصف" (MITM) والتنصت على بياناتك. وضع التصفح المتخفي لا يشفر اتصالك — هو فقط لا يحفظ التاريخ محلياً. القاعدة: لا تدخل حسابات بنكية أو حساسة على شبكة عامة أبداً.'
+            },
+            {
+                id: 'net3',
+                title: 'تحديث البرامج',
+                desc: 'لماذا التحديثات مهمة جداً؟',
+                points: 10,
+                type: 'mcq',
+                scenario: 'جهازك يُظهر إشعار "تحديث أمني مهم متوفر" منذ أسبوع. صديقك يقول: "تجاهله، التحديثات تبطئ الجهاز". ما رأيك؟',
+                options: [
+                    { text: 'صديقي محق — التحديثات مزعجة وغير مهمة', correct: false },
+                    { text: 'أحدّث فوراً! التحديثات الأمنية تسد ثغرات يستغلها المخترقون', correct: true },
+                    { text: 'أنتظر شهراً ثم أحدّث', correct: false },
+                    { text: 'أبحث عن التحديث على الإنترنت وأحمّله من موقع خارجي', correct: false }
+                ],
+                explanation: 'التحديثات الأمنية هي "رقع" تسد ثغرات اكتشفها المخترقون. تأجيل التحديث = ترك باب مفتوح للمخترقين. فعّل التحديث التلقائي دائماً. ولا تحمّل تحديثات من مواقع خارجية — فقط من النظام نفسه!'
+            }
+        ]
+    },
+    {
+        id: 'safety',
+        title: 'المستوى 3: السلامة على الإنترنت',
+        subtitle: 'Online Safety — اكتشف الخداع قبل أن يكتشفك',
+        icon: '&#127760;',
+        color: '#fbbf24',
+        difficulty: 'متوسط + محترف',
+        challenges: [
+            {
+                id: 'saf1',
+                title: 'اكتشف رسالة التصيد!',
+                desc: 'هل هذا البريد حقيقي أم مزيف؟',
+                points: 15,
+                type: 'phishing'
+            },
+            {
+                id: 'saf2',
+                title: 'التنمر الإلكتروني',
+                desc: 'ماذا تفعل إذا تعرض صديقك للتنمر؟',
+                points: 10,
+                type: 'mcq',
+                scenario: 'صديقك أخبرك أن شخصاً ينشر صوراً محرجة له في مجموعة واتساب ويضايقه يومياً. صديقك خائف ولا يريد إخبار أحد. ما أفضل تصرف؟',
+                options: [
+                    { text: 'أطلب منه أن يتجاهل الموضوع وسينتهي', correct: false },
+                    { text: 'أنتقم من المتنمر بنفس طريقته', correct: false },
+                    { text: 'أساعده بحفظ الأدلة (Screenshots) وأشجعه على إخبار شخص بالغ موثوق', correct: true },
+                    { text: 'أخرج من المجموعة فقط', correct: false }
+                ],
+                explanation: 'التنمر الإلكتروني جريمة! الخطوات الصحيحة: 1) احفظ الأدلة (Screenshots) 2) لا ترد على المتنمر 3) أخبر شخصاً بالغاً (أهل/معلم) 4) أبلغ المنصة 5) إذا لزم الأمر، أبلغ الشرطة. التجاهل لا يحل المشكلة والانتقام يزيدها.'
+            },
+            {
+                id: 'saf3',
+                title: 'الخصوصية على السوشيال ميديا',
+                desc: 'ما الآمن للنشر وما الخطير؟',
+                points: 15,
+                type: 'sort',
+                instruction: 'صنّف هذه المعلومات: ما الذي يمكن نشره بأمان ❓',
+                items: [
+                    { text: 'صورة مع عائلتي في رحلة (بعد العودة)', safe: true },
+                    { text: 'عنوان منزلي ورقم شقتي', safe: false },
+                    { text: 'اسم مدرستي + فصلي + جدولي الأسبوعي', safe: false },
+                    { text: 'هوايتي المفضلة (الرسم)', safe: true },
+                    { text: 'صورة جواز سفري', safe: false },
+                    { text: 'أنني فزت بمسابقة الرياضيات', safe: true }
+                ]
+            }
+        ]
+    },
+    {
+        id: 'data',
+        title: 'المستوى 4: حماية البيانات',
+        subtitle: 'Data Protection — بياناتك ذهب رقمي، احمها',
+        icon: '&#128272;',
+        color: '#a855f7',
+        difficulty: 'متوسط + محترف',
+        challenges: [
+            {
+                id: 'dat1',
+                title: 'برامج الفدية (Ransomware)',
+                desc: 'جهازك مُشفّر! ماذا تفعل؟',
+                points: 15,
+                type: 'mcq',
+                scenario: 'فتحت جهازك ووجدت رسالة: "تم تشفير كل ملفاتك! ادفع 500$ بعملة Bitcoin خلال 48 ساعة أو ستُحذف للأبد!" ماذا تفعل؟',
+                options: [
+                    { text: 'أدفع الفدية بسرعة قبل انتهاء المهلة!', correct: false },
+                    { text: 'أفصل الجهاز عن الإنترنت فوراً، وأخبر والديّ، ولا أدفع الفدية', correct: true },
+                    { text: 'أحاول حذف الرسالة وأكمل عملي', correct: false },
+                    { text: 'أعيد تشغيل الجهاز عدة مرات', correct: false }
+                ],
+                explanation: 'لا تدفع أبداً! 70% من الذين يدفعون لا يحصلون على ملفاتهم. الخطوات: 1) افصل الإنترنت فوراً لمنع الانتشار 2) أخبر شخصاً بالغاً 3) خذ الجهاز لمتخصص 4) استعد ملفاتك من النسخ الاحتياطي. هذا هو سبب أهمية Backup!'
+            },
+            {
+                id: 'dat2',
+                title: 'النسخ الاحتياطي (Backup)',
+                desc: 'ما أفضل استراتيجية؟',
+                points: 10,
+                type: 'mcq',
+                scenario: 'لديك مشروع تخرج عملت عليه 3 أشهر. ما أفضل طريقة لحمايته من الضياع؟',
+                options: [
+                    { text: 'أحفظه على سطح المكتب فقط', correct: false },
+                    { text: 'أرسله لنفسي على البريد الإلكتروني', correct: false },
+                    { text: 'قاعدة 3-2-1: ثلاث نسخ، على وسيطين مختلفين، واحدة على السحابة', correct: true },
+                    { text: 'أحفظه على فلاش ميموري واحدة', correct: false }
+                ],
+                explanation: 'قاعدة 3-2-1 هي المعيار الذهبي: 3 نسخ من ملفاتك، على 2 وسيط مختلف (مثلاً: جهازك + قرص خارجي)، و1 نسخة بعيدة (السحابة: Google Drive, OneDrive). فلاش واحدة أو البريد فقط = نقطة فشل واحدة!'
+            },
+            {
+                id: 'dat3',
+                title: 'مثلث CIA — أساس الأمن السيبراني',
+                desc: 'السرية، السلامة، التوافر',
+                points: 15,
+                type: 'mcq',
+                scenario: 'مخترق دخل نظام المدرسة وغيّر درجات بعض الطلاب. أي عنصر من مثلث CIA تم انتهاكه أساساً؟',
+                options: [
+                    { text: 'السرية (Confidentiality) — لأنه دخل بدون إذن', correct: false },
+                    { text: 'السلامة (Integrity) — لأنه غيّر البيانات وجعلها غير صحيحة', correct: true },
+                    { text: 'التوافر (Availability) — لأن النظام لم يعد متاحاً', correct: false },
+                    { text: 'الثلاثة معاً بنفس القدر', correct: false }
+                ],
+                explanation: 'مثلث CIA هو أساس الأمن السيبراني:\n• السرية (C): فقط المصرح لهم يرون البيانات\n• السلامة (I): البيانات لم تُعدَّل بشكل غير مصرح ✓ (هذا ما انتُهك هنا)\n• التوافر (A): الخدمة متاحة عند الحاجة\nتغيير الدرجات = انتهاك السلامة لأن البيانات لم تعد صحيحة.'
+            }
+        ]
+    },
+    {
+        id: 'incident',
+        title: 'المستوى 5: الاستجابة للحوادث',
+        subtitle: 'Incident Response — تصرّف كخبير أمن حقيقي',
+        icon: '&#128680;',
+        color: '#ff3b5c',
+        difficulty: 'محترف',
+        challenges: [
+            {
+                id: 'inc1',
+                title: 'الاختراق! رتّب خطوات الاستجابة',
+                desc: 'ما الترتيب الصحيح للتعامل مع حادثة أمنية؟',
+                points: 20,
+                type: 'order',
+                instruction: 'رتّب خطوات الاستجابة لحادثة أمنية بالترتيب الصحيح (من 1 إلى 6):',
+                items: [
+                    { text: 'التحضير المسبق (خطة + أدوات + تدريب)', order: 1 },
+                    { text: 'اكتشاف الحادثة وتحديد نوعها', order: 2 },
+                    { text: 'احتواء الضرر (فصل الأجهزة المصابة)', order: 3 },
+                    { text: 'القضاء على التهديد (إزالة البرمجيات الخبيثة)', order: 4 },
+                    { text: 'التعافي واستعادة الأنظمة من النسخ الاحتياطي', order: 5 },
+                    { text: 'توثيق الدروس المستفادة لمنع تكرار الحادثة', order: 6 }
+                ]
+            },
+            {
+                id: 'inc2',
+                title: 'سيناريو: اختراق خادم المدرسة',
+                desc: 'أنت مسؤول الأمن — اتخذ القرار!',
+                points: 15,
+                type: 'mcq',
+                scenario: 'أنت مسؤول تقنية المعلومات في مدرسة. صباح الأحد اكتشفت أن خادم الدرجات مُشفّر ببرنامج فدية. الامتحانات بعد أسبوع. ما أول إجراء تتخذه؟',
+                options: [
+                    { text: 'أعيد تشغيل الخادم عدة مرات', correct: false },
+                    { text: 'أفصل الخادم عن الشبكة فوراً لمنع انتشار الفيروس', correct: true },
+                    { text: 'أتصل بالمخترق وأتفاوض على الفدية', correct: false },
+                    { text: 'أحذف كل الملفات المشفرة وأبدأ من الصفر', correct: false }
+                ],
+                explanation: 'الخطوة الأولى دائماً: الاحتواء! افصل الجهاز عن الشبكة لمنع انتشار الفيروس لباقي الأجهزة. ثم: أبلغ الإدارة ← لا تدفع ← استعد من Backup ← أبلغ الجهات المختصة ← وثّق الحادثة.'
+            },
+            {
+                id: 'inc3',
+                title: 'الابتزاز الإلكتروني',
+                desc: 'كيف تتصرف إذا تعرضت أو تعرض صديقك للابتزاز؟',
+                points: 15,
+                type: 'mcq',
+                scenario: 'صديقك يخبرك بسرية أن شخصاً يهدده بنشر صور خاصة إذا لم يدفع له مالاً. صديقك خائف جداً ولا يريد إخبار أحد. ما نصيحتك؟',
+                options: [
+                    { text: 'يدفع المبلغ ليتخلص من الموضوع', correct: false },
+                    { text: 'يحظر المبتز وينسى الموضوع', correct: false },
+                    { text: 'يحفظ الأدلة، يتوقف عن التواصل مع المبتز، ويخبر والديه والشرطة فوراً', correct: true },
+                    { text: 'يهدد المبتز بالانتقام', correct: false }
+                ],
+                explanation: 'الابتزاز جريمة خطيرة! القواعد الذهبية:\n1) لا تدفع أبداً (سيعود ويطلب المزيد)\n2) لا تتواصل مع المبتز\n3) احفظ كل الأدلة (Screenshots)\n4) أخبر والديك فوراً — أنت الضحية وليس المخطئ\n5) أبلغ الشرطة (الرقم 100 في فلسطين)\n\nتذكر: الخجل هو سلاح المبتز!'
+            }
+        ]
+    }
+];
+
+const RANKS = [
+    { min: 0, name: 'مجنّد جديد', emoji: '&#127793;' },
+    { min: 30, name: 'مدافع مبتدئ', emoji: '&#128737;' },
+    { min: 80, name: 'محلل تهديدات', emoji: '&#128270;' },
+    { min: 130, name: 'خبير شبكات', emoji: '&#128225;' },
+    { min: 180, name: 'قائد عمليات سيبرانية', emoji: '&#127942;' }
+];
+
+// ========== NAVIGATION ==========
+function showScreen(id) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+}
+
+function startGame() { showScreen('hqScreen'); renderHQ(); }
+function goToHQ() { showScreen('hqScreen'); renderHQ(); }
+
+// ========== RENDER HQ ==========
+function renderHQ() {
+    document.getElementById('totalPoints').textContent = state.points;
+    document.getElementById('completedMissions').textContent = state.completed.length;
+
+    const rank = RANKS.slice().reverse().find(r => state.points >= r.min) || RANKS[0];
+    document.getElementById('rankBadge').innerHTML = `${rank.emoji} ${rank.name}`;
+
+    const totalChallenges = LEVELS.reduce((sum, l) => sum + l.challenges.length, 0);
+    const pct = Math.round((state.completed.length / totalChallenges) * 100);
+    document.getElementById('progressPct').textContent = pct + '%';
+    const circle = document.getElementById('progressCircle');
+    circle.style.strokeDashoffset = 213.6 - (213.6 * pct / 100);
+
+    if (pct === 100) {
+        document.getElementById('progressDesc').textContent = '&#127881; مبروك! أكملت كل التحديات وأصبحت خبير أمن سيبراني!';
+    }
+
+    const grid = document.getElementById('levelsGrid');
+    grid.innerHTML = '';
+
+    LEVELS.forEach((level, i) => {
+        const isUnlocked = i === 0 || state.completed.length >= i * 3;
+        const completedInLevel = level.challenges.filter(c => state.completed.includes(c.id)).length;
+        const progress = Math.round((completedInLevel / level.challenges.length) * 100);
+
+        if (isUnlocked && !state.unlockedLevels.includes(i)) {
+            state.unlockedLevels.push(i);
+            saveState();
+        }
+
+        const card = document.createElement('div');
+        card.className = `level-card ${isUnlocked ? '' : 'locked'}`;
+        card.style.setProperty('--level-color', level.color);
+        card.innerHTML = `
+            <div class="level-icon" style="background:${level.color}15;color:${level.color}">${level.icon}</div>
+            <div class="level-info">
+                <h3>${level.title}</h3>
+                <p>${level.subtitle}</p>
+                <div class="level-progress"><div class="level-progress-fill" style="width:${progress}%;background:${level.color}"></div></div>
+            </div>
+            <div>
+                <div class="level-badge ${isUnlocked ? '' : 'locked-badge'}">${isUnlocked ? level.difficulty : '&#128274; مقفل'}</div>
+                ${isUnlocked ? `<div style="text-align:center;margin-top:8px;font-size:0.8rem;color:${level.color}">${completedInLevel}/${level.challenges.length}</div>` : ''}
+            </div>
+        `;
+        if (isUnlocked) card.onclick = () => openLevel(i);
+        grid.appendChild(card);
+    });
+}
+
+// ========== LEVEL VIEW ==========
+function openLevel(levelIdx) {
+    const level = LEVELS[levelIdx];
+    showScreen('missionScreen');
+    document.getElementById('missionTitle').textContent = level.title;
+
+    const list = document.getElementById('challengeList');
+    list.innerHTML = '';
+
+    level.challenges.forEach((ch, i) => {
+        const done = state.completed.includes(ch.id);
+        const card = document.createElement('div');
+        card.className = `challenge-card ${done ? 'completed' : ''}`;
+        card.innerHTML = `
+            <div class="ch-num">${i + 1}</div>
+            <div class="ch-info">
+                <h4>${ch.title}</h4>
+                <p>${ch.desc}</p>
+            </div>
+            <div class="ch-pts">+${ch.points} &#11088;</div>
+            <div class="ch-status">${done ? '&#9989;' : '&#9654;&#65039;'}</div>
+        `;
+        if (!done) card.onclick = () => openChallenge(levelIdx, i);
+        list.appendChild(card);
+    });
+}
+
+// ========== CHALLENGE ENGINE ==========
+function openChallenge(levelIdx, chIdx) {
+    const level = LEVELS[levelIdx];
+    const ch = level.challenges[chIdx];
+    showScreen('challengeScreen');
+
+    document.getElementById('challengeTitle').textContent = ch.title;
+    document.getElementById('challengePts').textContent = `+${ch.points} نقطة`;
+    document.getElementById('challengeBackBtn').onclick = () => openLevel(levelIdx);
+
+    const body = document.getElementById('challengeBody');
+
+    if (ch.type === 'mcq') renderMCQ(body, ch, levelIdx, chIdx);
+    else if (ch.type === 'password_create') renderPasswordChallenge(body, ch, levelIdx, chIdx);
+    else if (ch.type === 'phishing') renderPhishing(body, ch, levelIdx, chIdx);
+    else if (ch.type === 'sort') renderSort(body, ch, levelIdx, chIdx);
+    else if (ch.type === 'order') renderOrder(body, ch, levelIdx, chIdx);
+}
+
+// ----- MCQ -----
+function renderMCQ(body, ch, levelIdx, chIdx) {
+    body.innerHTML = `
+        <div class="ch-header"><h2>${ch.title}</h2><p>${ch.desc}</p></div>
+        <div class="ch-content">
+            <div class="ch-scenario"><span class="label">&#128203; السيناريو</span>${ch.scenario}</div>
+            <div class="ch-options" id="mcqOptions"></div>
+            <button class="ch-submit" id="mcqSubmit" disabled onclick="checkMCQ(${levelIdx},${chIdx})">&#10004; تأكيد الإجابة</button>
+            <div class="ch-feedback" id="mcqFeedback"></div>
+        </div>
+    `;
+    const opts = document.getElementById('mcqOptions');
+    const letters = ['أ','ب','ج','د'];
+    ch.options.forEach((opt, i) => {
+        const el = document.createElement('div');
+        el.className = 'ch-option';
+        el.innerHTML = `<div class="marker">${letters[i]}</div><span>${opt.text}</span>`;
+        el.onclick = () => selectMCQ(el, i);
+        opts.appendChild(el);
+    });
+}
+
+let selectedMCQ = -1;
+function selectMCQ(el, idx) {
+    if (document.querySelector('.ch-option.correct') || document.querySelector('.ch-option.wrong')) return;
+    document.querySelectorAll('.ch-option').forEach(o => o.classList.remove('selected'));
+    el.classList.add('selected');
+    selectedMCQ = idx;
+    document.getElementById('mcqSubmit').disabled = false;
+}
+
+function checkMCQ(levelIdx, chIdx) {
+    const ch = LEVELS[levelIdx].challenges[chIdx];
+    const opts = document.querySelectorAll('.ch-option');
+    const correct = ch.options[selectedMCQ].correct;
+    const feedback = document.getElementById('mcqFeedback');
+    document.getElementById('mcqSubmit').style.display = 'none';
+
+    opts.forEach((o, i) => {
+        if (ch.options[i].correct) o.classList.add('correct');
+        else if (i === selectedMCQ && !correct) o.classList.add('wrong');
+    });
+
+    if (correct) {
+        awardPoints(ch.id, ch.points);
+        feedback.className = 'ch-feedback show success';
+        feedback.innerHTML = `<h4>&#9989; إجابة صحيحة! +${ch.points} نقطة</h4><p>${ch.explanation}</p>
+            <button class="ch-next-btn" onclick="advanceChallenge(${levelIdx},${chIdx})">&#8592; التالي</button>`;
+    } else {
+        feedback.className = 'ch-feedback show fail';
+        feedback.innerHTML = `<h4>&#10060; إجابة خاطئة</h4><p>${ch.explanation}</p>
+            <button class="ch-next-btn" onclick="advanceChallenge(${levelIdx},${chIdx})">&#8592; المتابعة</button>`;
+    }
+    selectedMCQ = -1;
+}
+
+// ----- PASSWORD -----
+function renderPasswordChallenge(body, ch, levelIdx, chIdx) {
+    body.innerHTML = `
+        <div class="ch-header"><h2>&#128274; تحدي كلمة المرور</h2><p>أنشئ كلمة مرور قوية تحقق الشروط أدناه. كلما كانت أقوى، كلما حصلت على نقاط أكثر!</p></div>
+        <div class="ch-content">
+            <div class="ch-scenario"><span class="label">&#127919; المهمة</span>أنشئ كلمة مرور قوية (12 حرفاً على الأقل) تحتوي: أحرف كبيرة وصغيرة + أرقام + رموز خاصة. لا تستخدم كلمات من القاموس!</div>
+            <div class="ch-input-group">
+                <input type="text" class="ch-input" id="pwInput" placeholder="اكتب كلمة المرور هنا..." oninput="checkPwStrength()">
+            </div>
+            <div class="password-meter"><div class="password-meter-fill" id="pwMeterFill"></div></div>
+            <div class="meter-label" id="pwLabel" style="color:var(--text-dim)">اكتب كلمة مرور...</div>
+            <div id="pwChecks" style="font-size:0.85rem;line-height:2;margin-bottom:16px;"></div>
+            <button class="ch-submit" id="pwSubmit" disabled onclick="submitPassword(${levelIdx},${chIdx})">&#10004; إرسال</button>
+            <div class="ch-feedback" id="pwFeedback"></div>
+        </div>
+    `;
+}
+
+function checkPwStrength() {
+    const pw = document.getElementById('pwInput').value;
+    const fill = document.getElementById('pwMeterFill');
+    const label = document.getElementById('pwLabel');
+    const checks = document.getElementById('pwChecks');
+    const btn = document.getElementById('pwSubmit');
+
+    const hasUpper = /[A-Z]/.test(pw);
+    const hasLower = /[a-z]/.test(pw);
+    const hasNum = /[0-9]/.test(pw);
+    const hasSymbol = /[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]/.test(pw);
+    const isLong = pw.length >= 12;
+
+    let score = 0;
+    if (hasUpper) score++;
+    if (hasLower) score++;
+    if (hasNum) score++;
+    if (hasSymbol) score++;
+    if (isLong) score++;
+
+    const colors = ['var(--neon-red)','var(--neon-red)','var(--neon-orange)','var(--neon-yellow)','var(--neon-green)','var(--neon-green)'];
+    const labels = ['ضعيفة جداً','ضعيفة','مقبولة','جيدة','قوية جداً!','قوية جداً!'];
+
+    fill.style.width = (score * 20) + '%';
+    fill.style.background = colors[score];
+    label.textContent = pw ? labels[score] : 'اكتب كلمة مرور...';
+    label.style.color = pw ? colors[score] : 'var(--text-dim)';
+
+    checks.innerHTML = `
+        <span style="color:${isLong?'var(--neon-green)':'var(--neon-red)'}">${isLong?'✓':'✗'} 12 حرفاً على الأقل (${pw.length})</span><br>
+        <span style="color:${hasUpper?'var(--neon-green)':'var(--neon-red)'}">${hasUpper?'✓':'✗'} حرف كبير (A-Z)</span><br>
+        <span style="color:${hasLower?'var(--neon-green)':'var(--neon-red)'}">${hasLower?'✓':'✗'} حرف صغير (a-z)</span><br>
+        <span style="color:${hasNum?'var(--neon-green)':'var(--neon-red)'}">${hasNum?'✓':'✗'} رقم (0-9)</span><br>
+        <span style="color:${hasSymbol?'var(--neon-green)':'var(--neon-red)'}">${hasSymbol?'✓':'✗'} رمز خاص (!@#$...)</span>
+    `;
+
+    btn.disabled = score < 4;
+}
+
+function submitPassword(levelIdx, chIdx) {
+    const ch = LEVELS[levelIdx].challenges[chIdx];
+    const pw = document.getElementById('pwInput').value;
+    const feedback = document.getElementById('pwFeedback');
+    document.getElementById('pwSubmit').style.display = 'none';
+
+    awardPoints(ch.id, ch.points);
+    feedback.className = 'ch-feedback show success';
+    feedback.innerHTML = `<h4>&#9989; أحسنت! كلمة مرور قوية! +${ch.points} نقطة</h4>
+        <p>كلمة المرور "${pw}" تحقق جميع الشروط. تذكر: استخدم كلمة مرور فريدة لكل حساب، وفعّل المصادقة الثنائية (2FA) لحماية إضافية. يمكنك استخدام مدير كلمات مرور مثل Bitwarden لحفظ كلماتك بأمان.</p>
+        <button class="ch-next-btn" onclick="advanceChallenge(${levelIdx},${chIdx})">&#8592; التالي</button>`;
+}
+
+// ----- PHISHING -----
+function renderPhishing(body, ch, levelIdx, chIdx) {
+    body.innerHTML = `
+        <div class="ch-header"><h2>&#127907; اكتشف رسالة التصيد!</h2><p>افحص هذا البريد الإلكتروني وحدد: هل هو حقيقي أم محاولة تصيد احتيالي (Phishing)؟</p></div>
+        <div class="ch-content">
+            <div class="email-sim">
+                <div class="email-bar">
+                    <div class="email-dot" style="background:#ff5f57"></div>
+                    <div class="email-dot" style="background:#ffbd2e"></div>
+                    <div class="email-dot" style="background:#28c840"></div>
+                    <span style="margin-right:12px">&#128231; البريد الإلكتروني</span>
+                </div>
+                <div class="email-body-content">
+                    <div class="email-from">من: security-alert@faceb00k-support.com</div>
+                    <div>إلى: أنت</div>
+                    <div class="email-subject">&#9888;&#65039; تنبيه أمني عاجل — سيتم إغلاق حسابك!</div>
+                    <hr style="border-color:rgba(255,255,255,0.1);margin:12px 0">
+                    <p>عزيزي المستخدم،</p>
+                    <p>لاحظنا نشاطاً مريبًا على حسابك. لقد تم الوصول إلى حسابك من جهاز غير معروف في موقع بعيد.</p>
+                    <p><strong>يجب عليك تأكيد هويتك خلال 24 ساعة وإلا سيتم إغلاق حسابك نهائيًا!</strong></p>
+                    <p>اضغط على الرابط أدناه لتأكيد هويتك:</p>
+                    <p><span class="email-link">http://faceb00k-security-verify.xyz/confirm?id=839271</span></p>
+                    <p>مع تحيات،<br>فريق الدعم الفنّي</p>
+                </div>
+            </div>
+            <div class="ch-options" id="phishOptions">
+                <div class="ch-option" onclick="selectMCQ(this, 0)"><div class="marker">أ</div><span>بريد حقيقي — يجب أن أضغط الرابط فوراً!</span></div>
+                <div class="ch-option" onclick="selectMCQ(this, 1)"><div class="marker">ب</div><span>تصيد احتيالي (Phishing)! لن أضغط.</span></div>
+            </div>
+            <button class="ch-submit" id="mcqSubmit" disabled onclick="checkPhishing(${levelIdx},${chIdx})">&#10004; تأكيد إجابتي</button>
+            <div class="ch-feedback" id="mcqFeedback"></div>
+        </div>
+    `;
+}
+
+function checkPhishing(levelIdx, chIdx) {
+    const ch = LEVELS[levelIdx].challenges[chIdx];
+    const correct = selectedMCQ === 1;
+    const opts = document.querySelectorAll('.ch-option');
+    const feedback = document.getElementById('mcqFeedback');
+    document.getElementById('mcqSubmit').style.display = 'none';
+
+    opts[1].classList.add('correct');
+    if (!correct) opts[0].classList.add('wrong');
+
+    const explanation = `هذا تصيد احتيالي! العلامات:\n• العنوان مزيف: "faceb00k" (بأصفار) وليس "facebook"\n• الرابط يستخدم HTTP وليس HTTPS ونطاق .xyz مشبوه\n• لغة التخويف والإلحاح: "خلال 24 ساعة!"\n• فيسبوك الحقيقي لن يطلب تأكيد الهوية عبر رابط بريدي\n\nالقاعدة: إذا شككت، افتح الموقع مباشرة من المتصفح ولا تضغط على روابط البريد.`;
+
+    if (correct) {
+        awardPoints(ch.id, ch.points);
+        feedback.className = 'ch-feedback show success';
+        feedback.innerHTML = `<h4>&#9989; أحسنت! اكتشفت التصيد! +${ch.points} نقطة</h4><p style="white-space:pre-line">${explanation}</p>
+            <button class="ch-next-btn" onclick="advanceChallenge(${levelIdx},${chIdx})">&#8592; التالي</button>`;
+    } else {
+        feedback.className = 'ch-feedback show fail';
+        feedback.innerHTML = `<h4>&#10060; كان يجب الانتباه!</h4><p style="white-space:pre-line">${explanation}</p>
+            <button class="ch-next-btn" onclick="advanceChallenge(${levelIdx},${chIdx})">&#8592; المتابعة</button>`;
+    }
+    selectedMCQ = -1;
+}
+
+// ----- SORT (Safe/Unsafe) -----
+function renderSort(body, ch, levelIdx, chIdx) {
+    body.innerHTML = `
+        <div class="ch-header"><h2>${ch.title}</h2><p>${ch.instruction}</p></div>
+        <div class="ch-content">
+            <p style="margin-bottom:16px;color:var(--text-dim);font-size:0.9rem">اضغط على كل عنصر لتصنيفه: <span style="color:var(--neon-green)">&#9989; آمن للنشر</span> أو <span style="color:var(--neon-red)">&#10060; خطير</span></p>
+            <div id="sortItems"></div>
+            <button class="ch-submit" id="sortSubmit" onclick="checkSort(${levelIdx},${chIdx})">&#10004; تأكيد التصنيف</button>
+            <div class="ch-feedback" id="sortFeedback"></div>
+        </div>
+    `;
+    const container = document.getElementById('sortItems');
+    ch.items.forEach((item, i) => {
+        const el = document.createElement('div');
+        el.className = 'sort-item';
+        el.dataset.idx = i;
+        el.dataset.choice = '';
+        el.innerHTML = `<span style="flex:1">${item.text}</span><span class="sort-toggle" style="font-size:1.3rem;cursor:pointer">&#10067;</span>`;
+        el.onclick = () => toggleSort(el);
+        container.appendChild(el);
+    });
+}
+
+function toggleSort(el) {
+    const toggle = el.querySelector('.sort-toggle');
+    if (el.dataset.choice === '') {
+        el.dataset.choice = 'safe';
+        toggle.textContent = '✅';
+        el.style.borderColor = 'var(--neon-green)';
+    } else if (el.dataset.choice === 'safe') {
+        el.dataset.choice = 'unsafe';
+        toggle.textContent = '❌';
+        el.style.borderColor = 'var(--neon-red)';
+    } else {
+        el.dataset.choice = '';
+        toggle.innerHTML = '&#10067;';
+        el.style.borderColor = 'var(--border)';
+    }
+}
+
+function checkSort(levelIdx, chIdx) {
+    const ch = LEVELS[levelIdx].challenges[chIdx];
+    const items = document.querySelectorAll('#sortItems .sort-item');
+    let allCorrect = true;
+
+    items.forEach((el, i) => {
+        const expected = ch.items[i].safe ? 'safe' : 'unsafe';
+        if (el.dataset.choice !== expected) allCorrect = false;
+        el.style.borderColor = (el.dataset.choice === expected) ? 'var(--neon-green)' : 'var(--neon-red)';
+    });
+
+    const feedback = document.getElementById('sortFeedback');
+    document.getElementById('sortSubmit').style.display = 'none';
+
+    if (allCorrect) {
+        awardPoints(ch.id, ch.points);
+        feedback.className = 'ch-feedback show success';
+        feedback.innerHTML = `<h4>&#9989; ممتاز! تصنيف صحيح! +${ch.points} نقطة</h4>
+            <p>أحسنت! لا تنشر أبداً: عنوانك، جدولك، وثائقك الرسمية. البيانات التي تبدو بسيطة يمكن أن يجمعها المخترق ليكوّن صورة كاملة عنك!</p>
+            <button class="ch-next-btn" onclick="advanceChallenge(${levelIdx},${chIdx})">&#8592; التالي</button>`;
+    } else {
+        feedback.className = 'ch-feedback show fail';
+        feedback.innerHTML = `<h4>&#10060; بعض التصنيفات خاطئة</h4>
+            <p>تذكر: لا تنشر ما يكشف موقعك أو هويتك الكاملة (عنوان، مدرسة+فصل، جواز سفر). يمكنك نشر اهتماماتك وإنجازاتك العامة بحذر.</p>
+            <button class="ch-next-btn" onclick="advanceChallenge(${levelIdx},${chIdx})">&#8592; المتابعة</button>`;
+    }
+}
+
+// ----- ORDER -----
+function renderOrder(body, ch, levelIdx, chIdx) {
+    const shuffled = [...ch.items].sort(() => Math.random() - 0.5);
+    body.innerHTML = `
+        <div class="ch-header"><h2>${ch.title}</h2><p>${ch.instruction}</p></div>
+        <div class="ch-content">
+            <p style="margin-bottom:16px;color:var(--text-dim);font-size:0.9rem">اسحب العناصر أو اضغط الأسهم لترتيبها من 1 (الأول) إلى ${ch.items.length} (الأخير):</p>
+            <div class="sort-items" id="orderItems"></div>
+            <button class="ch-submit" onclick="checkOrder(${levelIdx},${chIdx})">&#10004; تأكيد الترتيب</button>
+            <div class="ch-feedback" id="orderFeedback"></div>
+        </div>
+    `;
+    const container = document.getElementById('orderItems');
+    shuffled.forEach((item, i) => {
+        const el = document.createElement('div');
+        el.className = 'sort-item';
+        el.dataset.order = item.order;
+        el.innerHTML = `
+            <span class="order-num">${i + 1}</span>
+            <span style="flex:1">${item.text}</span>
+            <span style="cursor:pointer;font-size:1.2rem" onclick="moveItem(this.parentElement,-1);event.stopPropagation()">&#9650;</span>
+            <span style="cursor:pointer;font-size:1.2rem" onclick="moveItem(this.parentElement,1);event.stopPropagation()">&#9660;</span>
+        `;
+        container.appendChild(el);
+    });
+}
+
+function moveItem(el, dir) {
+    const parent = el.parentElement;
+    const sibling = dir === -1 ? el.previousElementSibling : el.nextElementSibling;
+    if (!sibling) return;
+    if (dir === -1) parent.insertBefore(el, sibling);
+    else parent.insertBefore(sibling, el);
+    updateOrderNums();
+}
+
+function updateOrderNums() {
+    document.querySelectorAll('#orderItems .sort-item').forEach((el, i) => {
+        el.querySelector('.order-num').textContent = i + 1;
+    });
+}
+
+function checkOrder(levelIdx, chIdx) {
+    const ch = LEVELS[levelIdx].challenges[chIdx];
+    const items = document.querySelectorAll('#orderItems .sort-item');
+    let correct = true;
+    items.forEach((el, i) => {
+        if (parseInt(el.dataset.order) !== i + 1) correct = false;
+        el.style.borderColor = (parseInt(el.dataset.order) === i + 1) ? 'var(--neon-green)' : 'var(--neon-red)';
+    });
+
+    const feedback = document.getElementById('orderFeedback');
+    document.querySelector('#orderItems + .ch-submit').style.display = 'none';
+
+    if (correct) {
+        awardPoints(ch.id, ch.points);
+        feedback.className = 'ch-feedback show success';
+        feedback.innerHTML = `<h4>&#9989; ترتيب صحيح! +${ch.points} نقطة</h4>
+            <p>أحسنت! هذه المراحل الست هي إطار NIST للاستجابة للحوادث — المعيار العالمي المتبع. التحضير المسبق هو نصف الحل!</p>
+            <button class="ch-next-btn" onclick="advanceChallenge(${levelIdx},${chIdx})">&#8592; التالي</button>`;
+    } else {
+        feedback.className = 'ch-feedback show fail';
+        feedback.innerHTML = `<h4>&#10060; الترتيب غير صحيح</h4>
+            <p>الترتيب الصحيح: تحضير ← اكتشاف ← احتواء ← قضاء ← تعافي ← دروس مستفادة. تذكر: الاحتواء يأتي قبل القضاء — أوقف الانتشار أولاً!</p>
+            <button class="ch-next-btn" onclick="advanceChallenge(${levelIdx},${chIdx})">&#8592; المتابعة</button>`;
+    }
+}
+
+// ========== POINTS & PROGRESS ==========
+function awardPoints(challengeId, points) {
+    if (state.completed.includes(challengeId)) return;
+    state.points += points;
+    state.completed.push(challengeId);
+    saveState();
+    showToast(`+${points} نقطة!`);
+}
+
+function showToast(msg) {
+    const toast = document.getElementById('toast');
+    document.getElementById('toastMsg').textContent = msg;
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 2500);
+}
+
+function advanceChallenge(levelIdx, chIdx) {
+    const level = LEVELS[levelIdx];
+    if (chIdx + 1 < level.challenges.length) {
+        openChallenge(levelIdx, chIdx + 1);
+    } else {
+        openLevel(levelIdx);
+    }
+}
+
+// ========== INIT ==========
+renderHQ();
+</script>
+</body>
+</html>

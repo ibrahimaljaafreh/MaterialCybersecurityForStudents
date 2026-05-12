@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الأمن السيبراني للطلاب - دليل شامل</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+    <button class="menu-toggle" onclick="toggleSidebar()">&#9776;</button>
+    <div class="header-logo">
+        <div class="shield">&#128737;</div>
+        <span>الأمن السيبراني للطلاب</span>
+    </div>
+    <div class="header-search">
+        <span class="search-icon">&#128269;</span>
+        <input type="text" id="searchInput" placeholder="ابحث في المادة التعليمية..." oninput="handleSearch(this.value)">
+    </div>
+    <div class="font-controls">
+        <button class="font-btn" onclick="changeFontSize(-1)" title="تصغير الخط">أ-</button>
+        <button class="font-btn" onclick="changeFontSize(1)" title="تكبير الخط">أ+</button>
+    </div>
+    <div class="header-progress">
+        <span id="progressText">0%</span>
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <span>تقدم القراءة</span>
+    </div>
+</header>
+
+<!-- SIDEBAR -->
+<div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
+<nav class="sidebar" id="sidebar">
+    <div class="sidebar-section">المحتوى التعليمي</div>
+    <a class="nav-item active" data-section="home" onclick="showSection('home')">
+        <div class="nav-icon" style="background:#e8f0fe;color:#1a73e8;">&#127968;</div>
+        <span>الصفحة الرئيسية</span>
+        <span class="check-mark">&#10003;</span>
+    </a>
+    <a class="nav-item" data-section="sec1" onclick="showSection('sec1')">
+        <div class="nav-icon" style="background:#e8f0fe;color:#1a73e8;">&#128274;</div>
+        <span>ما هو الأمن السيبراني؟</span>
+        <span class="check-mark">&#10003;</span>
+    </a>
+    <a class="nav-item" data-section="sec2" onclick="showSection('sec2')">
+        <div class="nav-icon" style="background:#fef2f2;color:#ea4335;">&#9888;</div>
+        <span>أنواع التهديدات الإلكترونية</span>
+        <span class="check-mark">&#10003;</span>
+    </a>
+    <a class="nav-item" data-section="sec3" onclick="showSection('sec3')">
+        <div class="nav-icon" style="background:#f0fdf4;color:#34a853;">&#128737;</div>
+        <span>كيف نحمي أنفسنا؟</span>
+        <span class="check-mark">&#10003;</span>
+    </a>
+    <a class="nav-item" data-section="sec4" onclick="showSection('sec4')">
+        <div class="nav-icon" style="background:#faf5ff;color:#7c3aed;">&#128065;</div>
+        <span>الخصوصية على الإنترنت</span>
+        <span class="check-mark">&#10003;</span>
+    </a>
+    <a class="nav-item" data-section="sec5" onclick="showSection('sec5')">
+        <div class="nav-icon" style="background:#ecfdf5;color:#0d9488;">&#127760;</div>
+        <span>الأمان أثناء التصفح</span>
+        <span class="check-mark">&#10003;</span>
+    </a>
+    <a class="nav-item" data-section="sec6" onclick="showSection('sec6')">
+        <div class="nav-icon" style="background:#fff7ed;color:#f97316;">&#127917;</div>
+        <span>الهندسة الاجتماعية</span>
+        <span class="check-mark">&#10003;</span>
+    </a>
+    <a class="nav-item" data-section="sec7" onclick="showSection('sec7')">
+        <div class="nav-icon" style="background:#fef2f2;color:#ea4335;">&#9878;</div>
+        <span>الجرائم الإلكترونية والقانون</span>
+        <span class="check-mark">&#10003;</span>
+    </a>
+    <a class="nav-item" data-section="sec8" onclick="showSection('sec8')">
+        <div class="nav-icon" style="background:#f0f7ff;color:#1557b0;">&#129302;</div>
+        <span>مستقبل الأمن السيبراني</span>
+        <span class="check-mark">&#10003;</span>
+    </a>
+
+    <div class="sidebar-section">محاور إضافية</div>
+    <a class="nav-item" data-section="sec9" onclick="showSection('sec9')">
+        <div class="nav-icon" style="background:#fce7f3;color:#ec4899;">&#128241;</div>
+        <span>أمن الأجهزة المحمولة</span>
+        <span class="check-mark">&#10003;</span>
+    </a>
+    <a class="nav-item" data-section="sec10" onclick="showSection('sec10')">
+        <div class="nav-icon" style="background:#fef9c3;color:#ca8a04;">&#127918;</div>
+        <span>أمان الألعاب الإلكترونية</span>
+        <span class="check-mark">&#10003;</span>
+    </a>
+    <a class="nav-item" data-section="sec11" onclick="showSection('sec11')">
+        <div class="nav-icon" style="background:#e0f2fe;color:#0284c7;">&#128295;</div>
+        <span>التصرف عند الاختراق</span>
+        <span class="check-mark">&#10003;</span>
+    </a>
+    <a class="nav-item" data-section="sec12" onclick="showSection('sec12')">
+        <div class="nav-icon" style="background:#f0fdf4;color:#15803d;">&#127793;</div>
+        <span>الصحة الرقمية والمواطنة</span>
+        <span class="check-mark">&#10003;</span>
+    </a>
+    <a class="nav-item" data-section="sec13" onclick="showSection('sec13')">
+        <div class="nav-icon" style="background:#fef2f2;color:#dc2626;">&#127758;</div>
+        <span>إنترنت الأشياء (IoT)</span>
+        <span class="check-mark">&#10003;</span>
+    </a>
+    <a class="nav-item" data-section="sec14" onclick="showSection('sec14')">
+        <div class="nav-icon" style="background:#ede9fe;color:#7c3aed;">&#128218;</div>
+        <span>التفكير النقدي والأخبار الكاذبة</span>
+        <span class="check-mark">&#10003;</span>
+    </a>
+
+    <div class="sidebar-section">مستويات التطبيق العملي</div>
+    <a class="nav-item" data-section="levels" onclick="showSection('levels')">
+        <div class="nav-icon" style="background:#fef3c7;color:#d97706;">&#127942;</div>
+        <span>المستويات التطبيقية الخمسة</span>
+        <span class="check-mark">&#10003;</span>
+    </a>
+
+    <div class="sidebar-section">ملحقات</div>
+    <a class="nav-item" data-section="glossary" onclick="showSection('glossary')">
+        <div class="nav-icon" style="background:#f0f7ff;color:#1a73e8;">&#128214;</div>
+        <span>قاموس المصطلحات</span>
+        <span class="check-mark">&#10003;</span>
+    </a>
+</nav>
+
+<!-- SEARCH RESULTS -->
+<div class="search-results" id="searchResults">
+    <h2>&#128269; نتائج البحث</h2>
+    <p id="searchCount" style="color:var(--text-light);margin-bottom:20px;"></p>
+    <div id="searchResultsList"></div>
+</div>
+
+<!-- MAIN CONTENT -->
+<main class="main" id="mainContent">
+    <div class="section active" id="home"></div>
+    <div class="section" id="sec1"></div>
+    <div class="section" id="sec2"></div>
+    <div class="section" id="sec3"></div>
+    <div class="section" id="sec4"></div>
+    <div class="section" id="sec5"></div>
+    <div class="section" id="sec6"></div>
+    <div class="section" id="sec7"></div>
+    <div class="section" id="sec8"></div>
+    <div class="section" id="sec9"></div>
+    <div class="section" id="sec10"></div>
+    <div class="section" id="sec11"></div>
+    <div class="section" id="sec12"></div>
+    <div class="section" id="sec13"></div>
+    <div class="section" id="sec14"></div>
+    <div class="section" id="levels"></div>
+    <div class="section" id="glossary"></div>
+</main>
+
+<button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">&#8593;</button>
+<button class="print-btn" onclick="window.print()" title="طباعة المادة">&#128424;</button>
+
+<script src="js/app.js"></script>
+</body>
+</html>
