@@ -13,6 +13,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const readSections = new Set(['home']);
 
+  const heroSection = document.getElementById('hero-section');
+
   function switchSection(sectionId) {
     sections.forEach(s => s.classList.remove('active'));
     navItems.forEach(n => n.classList.remove('active'));
@@ -22,6 +24,10 @@ document.addEventListener('DOMContentLoaded', () => {
       target.classList.add('active');
       target.scrollIntoView({ behavior: 'instant', block: 'start' });
       window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    if (heroSection) {
+      heroSection.style.display = sectionId === 'home' ? '' : 'none';
     }
 
     navItems.forEach(n => {
